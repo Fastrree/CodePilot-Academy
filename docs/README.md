@@ -53,6 +53,7 @@ here.
 | [`adr/ADR-0004-isolated-code-execution.md`](engineering/adr/ADR-0004-isolated-code-execution.md) | Isolated execution service for untrusted C# | Security-critical |
 | [`adr/ADR-0005-i18n-and-brand.md`](engineering/adr/ADR-0005-i18n-brand-theming.md) | EN-canonical i18n + centralized brand/theming | Cross-cutting UI |
 | [`adr/ADR-0006-solution-layout.md`](engineering/adr/ADR-0006-solution-layout.md) | Solution layout, project boundaries and test strategy | Realizes ADR-0001/0002 |
+| [`adr/ADR-0007-database-access-and-migrations.md`](engineering/adr/ADR-0007-database-access-and-migrations.md) | Database access, connection strings and migration policy | Security-critical |
 
 ## 3. Product (`docs/product/`)
 
@@ -81,6 +82,7 @@ here.
 
 | Document | Purpose | Relationship |
 |---|---|---|
+| [`operations/local-development.md`](operations/local-development.md) | Local setup: PostgreSQL, connection string, migrations, tests | Executes ADR-0007 |
 | [`operations/release-readiness.md`](operations/release-readiness.md) | Pre-release verification sequence | Executes Quality Gates for a release |
 
 ## 7. Audit (`docs/audit/`)

@@ -42,6 +42,20 @@ the modules. Modules do not reference each other or the API.
   development default is the Vite dev origin (`http://localhost:5173`).
 - Default local HTTP endpoint: `http://localhost:5080`.
 
+## Database
+
+- PostgreSQL via Npgsql; `CodePilotDbContext` lives in the `CodePilot.Database`
+  module; `CodePilot.Api` is the composition root and registers it.
+- The connection string comes only from configuration/environment
+  (`ConnectionStrings__CodePilot`); it is never committed, and the app fails fast
+  if it is missing.
+- Migrations live in `src/CodePilot.Database/Migrations` and are applied as a
+  controlled step (`dotnet ef database update`); there is **no** automatic
+  migration at startup. Details: ADR-0007, `docs/operations/local-development.md`.
+- Health: `GET /health` is liveness (no database); `GET /healthz` is readiness and
+  includes the database check (returns `503` when the database is unavailable).
+- Local database: `docker compose up -d db` (PostgreSQL, bound to `127.0.0.1`).
+
 ## Frontend
 
 - `src/CodePilot.Web` is a React + TypeScript + Vite application (strict TS).

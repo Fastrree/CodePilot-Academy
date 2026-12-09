@@ -5,22 +5,22 @@
 > [`checklist.manifest.json`](checklist.manifest.json) by
 > `node scripts/checklist/generate-status.mjs`.
 
-**Updated:** 2026-12-09
+**Updated:** 2026-12-10
 
 ## Summary
 
 | Status | Count |
 |---|---:|
-| ✅ Implemented | 24 |
-| ◐ Partial | 6 |
-| ○ Open | 157 |
+| ✅ Implemented | 26 |
+| ◐ Partial | 9 |
+| ○ Open | 152 |
 | ⏸ Deferred | 0 |
 | — N/A | 0 |
 | **Total** | **187** |
 
 Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, PERF, PRD, TEST.
 
-- **P0:** 89 items — 18 implemented, 71 open/partial.
+- **P0:** 89 items — 20 implemented, 69 open/partial.
 - **P1:** 98 items — 6 implemented, 92 open/partial.
 
 ## P0 open items
@@ -37,9 +37,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-PRD-008 | Curriculum scope and levels defined | ○ Open | Phase 1 |  |
 | CP-PRD-009 | Content targets (modules/lessons/questions/projects) | ○ Open | Phase 1 |  |
 | CP-PRD-010 | Competitive/reference analysis | ○ Open | Phase 1 |  |
-| CP-DB-001 | PostgreSQL configured | ○ Open | Phase 1 |  |
-| CP-DB-002 | EF Core model and mappings | ○ Open | Phase 1 |  |
-| CP-DB-003 | Explicit migrations | ○ Open | Phase 1 |  |
+| CP-DB-002 | EF Core model and mappings | ◐ Partial | Phase 1 | Infrastructure schema_info table only; product model later |
 | CP-DB-004 | Indexes and constraints | ○ Open | Phase 1 |  |
 | CP-DB-005 | Transactions for critical operations | ○ Open | Phase 1 |  |
 | CP-DB-006 | Concurrency handling | ○ Open | Phase 1 |  |
@@ -129,7 +127,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-PRD-009 | Content targets (modules/lessons/questions/projects) | P0 | ○ Open | Phase 1 |  |
 | CP-PRD-010 | Competitive/reference analysis | P0 | ○ Open | Phase 1 |  |
 | CP-ARCH-001 | Architecture overview documented | P1 | ✅ Implemented | Phase 1 | docs/architecture/overview.md |
-| CP-ARCH-002 | Modular monolith boundaries | P1 | ◐ Partial | Phase 1 | Module projects (Api/AI/Execution/Database) exist as seams; behavior later |
+| CP-ARCH-002 | Modular monolith boundaries | P1 | ◐ Partial | Phase 1 | Module projects (Api/AI/Execution/Database) exist; Database now has real content |
 | CP-ARCH-003 | Clean Architecture dependency rule | P1 | ◐ Partial | Phase 1 | Api is composition root; full Domain/Application/Infrastructure rules later |
 | CP-ARCH-004 | SOLID principles applied | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-005 | Architecture Decision Records | P1 | ○ Open | Phase 1 |  |
@@ -160,13 +158,13 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-BE-006 | DTOs (entities never exposed directly) | P1 | ○ Open | Phase 1 |  |
 | CP-BE-007 | Async/await correctness and cancellation | P1 | ○ Open | Phase 1 |  |
 | CP-BE-008 | Rate limiting and abuse protection | P1 | ○ Open | Phase 1 |  |
-| CP-BE-009 | Health checks | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs (/health, /healthz); tests/CodePilot.Api.Tests/HealthEndpointTests.cs |
+| CP-BE-009 | Health checks | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs (/health, /healthz incl. DB check); tests/CodePilot.Api.Tests/* |
 | CP-BE-010 | API documentation (OpenAPI) | P1 | ○ Open | Phase 1 |  |
 | CP-BE-011 | Background jobs / job queue | P1 | ○ Open | Phase 1 |  |
-| CP-BE-012 | Configuration and secrets via environment | P1 | ◐ Partial | Phase 1 | appsettings configuration; no secrets introduced |
-| CP-DB-001 | PostgreSQL configured | P0 | ○ Open | Phase 1 |  |
-| CP-DB-002 | EF Core model and mappings | P0 | ○ Open | Phase 1 |  |
-| CP-DB-003 | Explicit migrations | P0 | ○ Open | Phase 1 |  |
+| CP-BE-012 | Configuration and secrets via environment | P1 | ◐ Partial | Phase 1 | Connection string from environment (fail-fast); no secret store/rotation yet |
+| CP-DB-001 | PostgreSQL configured | P0 | ✅ Implemented | Phase 1 | docker-compose.yml; src/CodePilot.Database (Npgsql); ADR-0007 |
+| CP-DB-002 | EF Core model and mappings | P0 | ◐ Partial | Phase 1 | Infrastructure schema_info table only; product model later |
+| CP-DB-003 | Explicit migrations | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Database/Migrations; .github/workflows/ci.yml (drift check) |
 | CP-DB-004 | Indexes and constraints | P0 | ○ Open | Phase 1 |  |
 | CP-DB-005 | Transactions for critical operations | P0 | ○ Open | Phase 1 |  |
 | CP-DB-006 | Concurrency handling | P0 | ○ Open | Phase 1 |  |
@@ -248,7 +246,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AUTH-012 | Account deletion and consent | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-001 | Test strategy / pyramid | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-002 | Backend unit tests | P0 | ○ Open | Phase 1 |  |
-| CP-TEST-003 | Backend integration tests (real PostgreSQL) | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/HealthEndpointTests.cs (WebApplicationFactory) |
+| CP-TEST-003 | Backend integration tests (real PostgreSQL) | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/DatabaseIntegrationTests.cs (real PostgreSQL) |
 | CP-TEST-004 | API and authorization tests | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-005 | Frontend component tests | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Web/src/App.test.tsx (Vitest + Testing Library) |
 | CP-TEST-006 | Frontend E2E tests (critical flows) | P0 | ○ Open | Phase 1 |  |
@@ -278,8 +276,8 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-PERF-006 | Execution queueing and isolation | P1 | ○ Open | Phase 9 |  |
 | CP-PERF-007 | Load testing with thresholds | P1 | ○ Open | Phase 9 |  |
 | CP-PERF-008 | Observability (metrics and health) | P1 | ○ Open | Phase 9 |  |
-| CP-OPS-001 | Docker / Compose for local development | P1 | ○ Open | Phase 1 |  |
-| CP-OPS-002 | Environment configuration | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-001 | Docker / Compose for local development | P1 | ◐ Partial | Phase 1 | Compose defines the db service only; application container later |
+| CP-OPS-002 | Environment configuration | P1 | ◐ Partial | Phase 1 | Environment-based configuration documented; secret store later |
 | CP-OPS-003 | Database init and migrations on deploy | P1 | ○ Open | Phase 1 |  |
 | CP-OPS-004 | Health checks and readiness | P1 | ○ Open | Phase 1 |  |
 | CP-OPS-005 | Backup and recovery | P1 | ○ Open | Phase 1 |  |

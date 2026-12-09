@@ -74,6 +74,19 @@ npm run test
 npm run build
 ```
 
+## Database (local development)
+
+```powershell
+cp .env.example .env          # set POSTGRES_PASSWORD in .env (git-ignored)
+docker compose up -d db
+$env:ConnectionStrings__CodePilot = "Host=localhost;Port=5432;Database=codepilot;Username=codepilot;Password=<your .env password>"
+dotnet tool restore
+dotnet ef database update --project src/CodePilot.Database
+```
+
+Migrations are a controlled step (never automatic at startup). Full guide:
+[`docs/operations/local-development.md`](docs/operations/local-development.md).
+
 ## Documentation
 
 - Canonical docs (English): [`docs/README.md`](docs/README.md)

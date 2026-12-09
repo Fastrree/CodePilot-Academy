@@ -12,6 +12,23 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: codepilot
+          POSTGRES_USER: codepilot
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U codepilot -d codepilot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # No password: the service uses trust auth and is reachable on localhost only.
+      CODEPILOT_TEST_POSTGRES: "Host=localhost;Port=5432;Database=codepilot;Username=codepilot"
     steps:
       - uses: actions/checkout@v7
 
@@ -20,8 +37,14 @@ jobs:
         with:
           global-json-file: global.json
 
+      - name: Restore tools
+        run: dotnet tool restore
+
       - name: Restore
         run: dotnet restore CodePilot.sln
+
+      - name: Migration drift check
+        run: dotnet ef migrations has-pending-model-changes --project src/CodePilot.Database
 
       - name: Build
         run: dotnet build CodePilot.sln -c Release --no-restore
