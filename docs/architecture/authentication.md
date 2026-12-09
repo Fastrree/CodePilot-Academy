@@ -1,19 +1,21 @@
 # Authentication (Cookie-based, ASP.NET Core Identity)
 
 **Last updated:** 2026-12-10
-**Related:** ADR-0001, ADR-0007, `docs/architecture/identity.md`,
-`docs/architecture/api.md`, `docs/security/threat-model.md`
+**Related:** ADR-0001, ADR-0007, ADR-0008, `docs/architecture/identity.md`,
+`docs/architecture/api.md`, `docs/security/threat-model.md`,
+`docs/operations/local-development.md`
 
-Milestone 3.4 provides **cookie-based authentication** for the initial React SPA
-using ASP.NET Core Identity. **JWT and refresh tokens are explicitly deferred** to a
-future ADR/milestone.
+Cookie-based authentication for the initial React SPA using ASP.NET Core Identity.
+**JWT and refresh tokens are explicitly deferred** to a future ADR/milestone.
 
 ## Components and boundaries
 
-- **`CodePilot.Identity`** (module) owns `ApplicationUser`, `RoleNames`, and the
-  Identity policy options (password/lockout/sign-in).
+- **`CodePilot.Identity`** (module) owns `ApplicationUser`, `RoleNames`, the Identity
+  policy options (password/lockout/sign-in), and the email-sender abstraction
+  (`IEmailSender`, `DevelopmentEmailSender`, `UnconfiguredEmailSender`).
 - **`CodePilot.Api`** (composition root) registers the Identity EF stores against the
-  single `CodePilotDbContext`, the application cookie, and antiforgery
+  single `CodePilotDbContext`, the application cookie, antiforgery, the email sender
+  (by environment), and the rate-limiter policies
   (`src/CodePilot.Api/Identity/ApiIdentityExtensions.cs`).
 - One PostgreSQL database and one `CodePilotDbContext` (ADR-0007); no second context.
 
@@ -22,41 +24,61 @@ future ADR/milestone.
 | Method | Route | Auth | CSRF | Purpose |
 |---|---|---|---|---|
 | GET | `/api/v1/auth/antiforgery/token` | anonymous | — | Issue CSRF token; set antiforgery cookie |
-| POST | `/api/v1/auth/register` | anonymous | no | Register a learner (uniform response) |
-| POST | `/api/v1/auth/login` | anonymous | **yes** | Sign in; set authentication cookie |
+| POST | `/api/v1/auth/register` | anonymous | no | Register an **unverified** learner (uniform response) |
+| POST | `/api/v1/auth/login` | anonymous | **yes** | Sign in (requires a **confirmed email**) |
 | POST | `/api/v1/auth/logout` | required | **yes** | Sign out; clear cookie |
 | GET | `/api/v1/auth/me` | required | — | Safe profile of the current user |
+| POST | `/api/v1/auth/verify-email` | anonymous | no¹ | Confirm an email with a one-time token |
+| POST | `/api/v1/auth/resend-verification` | anonymous | no¹ | Resend the confirmation (uniform response) |
+| POST | `/api/v1/auth/forgot-password` | anonymous | no¹ | Request a password reset (uniform response) |
+| POST | `/api/v1/auth/reset-password` | anonymous | no¹ | Complete a reset with a one-time token |
 
-`/health` and `/healthz` remain at the root (unchanged).
+> ¹ The verification/reset endpoints carry an explicit one-time token and do not rely
+> on ambient cookie authority, so antiforgery is not applied (see "CSRF" below). They
+> are rate-limited and token-validated.
 
-## Registration
+## Confirmed-email policy (M3.5 transition)
 
-- Accepts only `email`, `password`, `displayName`, `preferredLanguage` (`en`/`tr`,
-  default `en`).
-- Enforces the configured password policy; new users get **only the `learner` role**.
-- Does **not** claim email verification; email is unconfirmed.
-- **Enumeration resistance:** success and duplicate both return `202 Accepted` with
-  the same body. Only locally verifiable problems (invalid fields, password policy)
-  return `400 ValidationProblemDetails`.
+- `SignIn.RequireConfirmedEmail = true`. Login is only allowed for **confirmed**
+  accounts; unconfirmed accounts receive the same uniform `401` (no distinguishing
+  signal). Login does not increment lockout for unconfirmed accounts (the pre-sign-in
+  check runs first).
+- Registration still creates an **unverified** account and sends a confirmation email.
+- **No user is silently marked verified.** Accounts created before this policy was
+  enabled remain unverified and must confirm their email (via resend) before signing in.
+- **Compatibility implication:** this is a behavior change from M3.4 — previously any
+  registered account could sign in; now email confirmation is required.
 
-## Login
+## Email verification
 
-- `PasswordSignInAsync(..., lockoutOnFailure: true)`.
-- **Uniform failure:** wrong password, unknown account, locked account and
-  not-allowed all return `401` with `"Invalid email or password."` — no distinguishing
-  signals.
-- `LastLoginAtUtc` is updated **only** after a successful sign-in.
-- Passwords are never logged.
+- Token: `UserManager.GenerateEmailConfirmationTokenAsync` / `ConfirmEmailAsync`
+  (ASP.NET Core Identity data-protection tokens; no custom crypto).
+- The confirmation link is `{App:FrontendBaseUrl}/verify-email?userId=..&token=..`
+  (URL-encoded). The SPA completes it via `POST /api/v1/auth/verify-email`.
+- Invalid or expired tokens return a localized `400`; the account stays unverified.
+- Repeated confirmation with a still-valid token is idempotent (the account stays
+  verified; no unintended state transition).
 
-## Logout
+## Password reset
 
-- `SignInManager.SignOutAsync()` clears the authentication cookie.
-- Requires an authenticated session **and** a valid CSRF token.
+- Token: `UserManager.GeneratePasswordResetTokenAsync` / `ResetPasswordAsync`.
+- `POST /api/v1/auth/forgot-password` returns a **uniform `202`** for both existing and
+  unknown accounts (no enumeration via status, body or avoidable timing).
+- The reset link is `{App:FrontendBaseUrl}/reset-password?email=..&token=..`.
+- The password is changed **only** when the token is valid; the password policy is
+  enforced by Identity (violations return `400 ValidationProblemDetails`, invalid/expired
+  tokens return `400`).
 
-## Current user (`/me`)
+## Session revocation after password reset
 
-Returns only: `userId`, `email`, `displayName`, `preferredLanguage`, `roles`.
-The `ApplicationUser`/Identity entity is never serialized.
+- On success the endpoint calls `UserManager.UpdateSecurityStampAsync`.
+- `SecurityStampValidatorOptions.ValidationInterval` is set to **zero**, so the cookie's
+  security stamp is revalidated on every request and a password reset **immediately**
+  invalidates existing cookies. **This behaviour is verified by
+  `PasswordResetTests.PasswordReset_RevokesExistingSessions`** (a pre-reset cookie gets
+  `401` on `/me` after the reset) — the claim is not made without that test.
+- Trade-off: one extra user lookup per authenticated request. This can be tuned (raise the
+  interval) if performance requires it.
 
 ## Cookie configuration (`ConfigureApplicationCookie`)
 
@@ -71,53 +93,48 @@ The `ApplicationUser`/Identity entity is never serialized.
 | Sliding | `true` (configurable) | `Auth:Cookie:SlidingExpiration` |
 | Redirects | disabled | API clients get `401`/`403`, never HTML login redirects |
 
-**Origin arrangement:** in development the SPA (`http://localhost:5173`) and API
-(`http://localhost:5080`) are the **same site** (localhost), so `SameSite=Lax` works
-with cross-origin (credentialed) CORS. Production is assumed same-site; if the SPA and
-API are ever served from different registrable domains, use `SameSite=None` **with**
-`Secure` and exact trusted CORS origins. Credentialed CORS never uses wildcard origins.
+## CSRF strategy
 
-## CSRF strategy (double-submit)
+- Double-submit antiforgery (cookie + `X-CSRF-TOKEN` header) on the state-changing
+  **cookie** endpoints: login and logout (`AntiforgeryValidationFilter`).
+- **Anonymous token endpoints** (verify-email, resend, forgot, reset) are **not**
+  antiforgery-protected: they do not rely on ambient cookie authority; the one-time
+  token in the request body is the capability being proven. They are rate-limited and
+  fully validated. CSRF ≠ CORS; CORS controls readable origins, not state changes.
 
-- `AddAntiforgery` sets `HeaderName = X-CSRF-TOKEN` and a `CodePilot.Antiforgery`
-  cookie (HttpOnly; `Secure` on HTTPS).
-- State-changing cookie endpoints (login, logout) validate the token via
-  `AntiforgeryValidationFilter` (`IAntiforgery.ValidateRequestAsync`) and return
-  `400` ProblemDetails when the token is missing or invalid.
-- Login is protected too, so unauthenticated state-changing requests are covered
-  (login CSRF), not only already-authenticated requests.
-- CSRF is **not** CORS: CORS controls which origins may read responses; CSRF tokens
-  authorize the state change itself.
+## Client request sequence (SPA)
 
-### Client request sequence (SPA)
+1. `GET /api/v1/auth/antiforgery/token` → cookie set, token returned (store in memory).
+2. `POST /api/v1/auth/register` (no CSRF header).
+3. Complete verification: open the emailed link → `POST /api/v1/auth/verify-email`.
+4. `POST /api/v1/auth/login` with `X-CSRF-TOKEN` and credentials → cookie set.
+5. `GET /api/v1/auth/me` (cookie sent automatically).
+6. `POST /api/v1/auth/logout` with `X-CSRF-TOKEN`.
+7. Forgot/reset: `POST /api/v1/auth/forgot-password`, then `POST /api/v1/auth/reset-password`.
 
-1. `GET /api/v1/auth/antiforgery/token` → cookie set, token returned; store the
-   token in memory (not localStorage).
-2. `POST /api/v1/auth/register` (no CSRF header needed).
-3. `POST /api/v1/auth/login` with `X-CSRF-TOKEN: <token>` and credentials →
-   authentication cookie set (`HttpOnly`).
-4. `GET /api/v1/auth/me` (cookie sent automatically).
-5. `POST /api/v1/auth/logout` with `X-CSRF-TOKEN` (re-fetch the token if it expired).
+## Email sender abstraction
+
+- `IEmailSender` in `CodePilot.Identity`.
+- **Development:** `DevelopmentEmailSender` logs the message body (including the
+  verification/reset link) so it can be used for local testing. Development only.
+- **Non-Development:** `UnconfiguredEmailSender` **fails safe** — it does not send, does
+  not log the body or tokens, and does not claim delivery. Production delivery requires a
+  separately approved provider integration (future milestone).
 
 ## Rate limiting and lockout
 
-- **Per-IP fixed-window rate limiting** (`AddApiRateLimiting`) on login (default
-  10/min) and register (default 5/min; configurable) → `429` ProblemDetails. The
-  partition key is the server-observed remote address, not client-supplied headers.
-- **Identity lockout** (per account): `MaxFailedAccessAttempts = 5`, lockout 15 min.
-- The two are conceptually separate: rate limiting protects the endpoint; lockout
-  protects the account.
+- Per-IP fixed-window rate limiting (configurable): login 10/min, register 5/min,
+  verify 10/min, resend 3/min, forgot 3/min, reset 5/min → `429` ProblemDetails.
+  Partition key is the server-observed remote address.
+- Identity lockout (per account): 5 failed attempts → 15 min. Separate from rate limiting.
 
 ## Authorization boundary
 
-- Public: registration, login, antiforgery bootstrap.
-- Authenticated: `/me`; logout requires an authenticated session.
-- **Intended direction:** future API endpoints default to **deny** (require
-  authorization) unless explicitly public. The global fallback authorization policy is
-  implemented in **M3.7**; this milestone does not make all endpoints public.
+Public: registration, login, antiforgery bootstrap, and the anonymous token endpoints.
+Authenticated: `/me`; logout requires a session. **Default-deny fallback policy** for all
+future endpoints is implemented in **M3.7**.
 
 ## Not in this milestone
 
-JWT/refresh tokens, password reset, email verification, SMTP, MFA, OAuth/social
-login, frontend auth screens, the full role/permission policy framework, and
-administrator provisioning.
+JWT/refresh tokens, real SMTP/external email delivery, MFA, OAuth/social login, frontend
+auth screens, the full role/permission policy framework, and administrator provisioning.

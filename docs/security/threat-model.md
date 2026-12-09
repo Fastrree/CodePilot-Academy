@@ -88,6 +88,22 @@ OAuth, and the full role/permission policy framework (M3.7). **Default-deny
 authorization direction:** all future API endpoints require authorization unless
 explicitly public; the global fallback policy is added in M3.7.
 
+## 4c. Email verification and password reset (Milestone 3.5)
+
+| Threat | Control |
+|---|---|
+| Account enumeration (forgot-password) | Uniform `202` for existing and unknown accounts (status, body, timing) |
+| Token brute force / abuse | Per-IP rate limiting on verify/resend/forgot/reset; Identity tokens are high-entropy and time-limited |
+| Token leakage in logs | Tokens logged **only** by the Development-only sender; the production sender never logs the body/tokens and never claims delivery |
+| Token in API responses | Verify/reset responses contain no tokens (verified by tests) |
+| Expired/invalid token | Rejected with a localized `400`; no state change |
+| Token reuse | Confirmation is idempotent (no unintended transition); reset changes the password only with a valid, unconsumed token |
+| Session fixation after reset | Security stamp revalidated on every request (`ValidationInterval = 0`) → existing cookies are invalidated immediately (verified by test) |
+| Silent verification | No account is ever marked verified without successful token validation |
+
+Production email delivery is **not** configured in this milestone; the fail-safe sender
+requires a separately approved provider integration.
+
 ## 5. Out of scope / limits
 
 - Third-party providers' internal infrastructure is not assessed; the integration

@@ -25,6 +25,7 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending · `[!]` deferred/block
 - [x] PostgreSQL + EF Core foundation, first migration, database health check
 - [x] API foundations/conventions (`/api/v1`, ProblemDetails, validation, correlation, localization, OpenAPI)
 - [x] Authentication endpoints (register/login/logout/me) with cookie session and CSRF
+- [x] Email verification and password reset (log-only email in development; provider deferred)
 - [ ] Authorization policy framework and default-deny fallback (M3.7)
 - [ ] Build the design system (brand tokens, light/dark/system)
 - [ ] Add i18n (EN + TR) architecture

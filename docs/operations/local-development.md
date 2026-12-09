@@ -74,6 +74,23 @@ dotnet test CodePilot.sln -c Release
 
 Without the variable, those tests are reported as **skipped** (not failed).
 
+## 6. Email verification and password reset (development)
+
+No real email provider is configured. In **Development** a log-only sender is used, so
+generated links are available for local testing without exposing them in API responses.
+
+1. `POST /api/v1/auth/register` → the confirmation link is written to the application
+   log as `[DEV EMAIL — NOT SENT] ... Link: http://localhost:5173/verify-email?userId=..&token=..`.
+2. Complete verification: open the link, or call `POST /api/v1/auth/verify-email`
+   with `{ "userId": "...", "token": "..." }`.
+3. `POST /api/v1/auth/forgot-password` → the reset link is logged; complete with
+   `POST /api/v1/auth/reset-password` `{ "email": "...", "token": "...", "newPassword": "..." }`.
+4. Login requires a **confirmed** account (`RequireConfirmedEmail = true`).
+
+**Production:** no provider is integrated in this milestone. The fail-safe sender does
+**not** send and does **not** log tokens; production email delivery requires an approved
+provider integration (later step). Raw tokens are never returned by the API.
+
 ## Security notes
 
 - Connection strings and passwords are **never** committed; `.env` is ignored.

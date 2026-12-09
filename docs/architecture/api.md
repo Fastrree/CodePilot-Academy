@@ -98,8 +98,9 @@ Example (validation 400):
 
 ## Authentication endpoints
 
-Cookie-based authentication (registration, login, logout, current user, antiforgery
-bootstrap) is implemented in Milestone 3.4. See
-[`authentication.md`](authentication.md) for the endpoints, cookie configuration and
-the CSRF client sequence. Password reset, email verification, MFA, OAuth and
-JWT/refresh remain out of scope.
+Cookie-based authentication is implemented in Milestones 3.4–3.5: registration, login,
+logout, current user, antiforgery bootstrap, **email verification** (verify/resend) and
+**password reset** (forgot/reset). Email confirmation is required for sign-in. See
+[`authentication.md`](authentication.md) for the endpoints, cookie/CSRF configuration,
+session revocation and the client sequence. MFA, OAuth and JWT/refresh remain out of scope;
+real email delivery requires an approved provider (later step).

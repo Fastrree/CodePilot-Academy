@@ -7,7 +7,7 @@
 - **Product:** CodePilot Academy
 - **Repository:** `codepilot-academy`
 - **Current phase:** Phase 1 — Core foundation
-- **Current milestone:** **M3.4 — Cookie authentication and core Identity endpoints — DONE**
+- **Current milestone:** **M3.5 — Email verification and password reset — DONE**
 - **Last updated:** 2026-12-10
 
 ---
@@ -16,60 +16,60 @@
 
 | Step | Scope | Status |
 |---|---|---|
-| M3.1 | `CodePilot.Identity` module skeleton + dependency-direction check | Done |
-| M3.2 | ASP.NET Core Identity foundation and database schema | Done |
-| M3.3 | API foundations (versioning, errors, validation, correlation, localization, OpenAPI) | Done |
-| M3.4 | Cookie authentication and core Identity endpoints (register/login/logout/me, CSRF) | Done |
-| M3.5+ | Password reset, email verification, authorization policy, hardening | Not started (awaiting approval) |
+| M3.1 | `CodePilot.Identity` module skeleton | Done |
+| M3.2 | Identity foundation and database schema | Done |
+| M3.3 | API foundations | Done |
+| M3.4 | Cookie authentication and core Identity endpoints | Done |
+| M3.5 | Email verification and password reset | Done |
+| M3.6+ | Authorization policy framework, hardening | Not started (awaiting approval) |
 
-### M3.4 deliverables
+### M3.5 deliverables
 
 | Deliverable | Evidence |
 |---|---|
-| Identity services + explicit cookie + antiforgery | `src/CodePilot.Api/Identity/ApiIdentityExtensions.cs` |
-| Identity policy options (password/lockout) | `src/CodePilot.Identity/IdentityModuleServiceCollectionExtensions.cs` |
-| Endpoints: register/login/logout/me/antiforgery | `src/CodePilot.Api/Endpoints/AuthEndpoints.cs` |
-| CSRF filter | `src/CodePilot.Api/Validation/AntiforgeryValidationFilter.cs` |
-| Per-IP rate limiting | `src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs` |
-| Auth architecture + ADR | `docs/architecture/authentication.md`, `ADR-0008` |
-| Threat model update | `docs/security/threat-model.md` |
+| Email-sender abstraction (dev log + prod fail-safe) | `src/CodePilot.Identity/IEmailSender.cs`, `DevelopmentEmailSender.cs`, `UnconfiguredEmailSender.cs` |
+| Email verification + resend endpoints | `src/CodePilot.Api/Endpoints/AuthEndpoints.cs` |
+| Forgot + reset password endpoints | `src/CodePilot.Api/Endpoints/AuthEndpoints.cs` |
+| Confirmed-email policy (`RequireConfirmedEmail=true`) + session revocation | `src/CodePilot.Identity/IdentityModuleServiceCollectionExtensions.cs`, `src/CodePilot.Api/Identity/ApiIdentityExtensions.cs` |
+| Rate limiting for new endpoints | `src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs` |
+| Localized messages (en/tr) | `src/CodePilot.Api/Localization/SharedResource*.resx` |
+| Documentation + ADR | `docs/architecture/authentication.md`, `ADR-0008`, `docs/security/threat-model.md` |
 
 ### Verified commands (real results)
 
 | Command | Result |
 |---|---|
 | `dotnet build CodePilot.sln -c Release` | 0 warnings, 0 errors |
-| `dotnet test CodePilot.sln -c Release` (isolated PostgreSQL) | **36 passed, 0 skipped** |
-| `dotnet test CodePilot.sln -c Release` (no DB) | 18 passed, 18 skipped |
+| `dotnet test CodePilot.sln -c Release` (isolated PostgreSQL) | **55 passed, 0 skipped** |
+| `dotnet test CodePilot.sln -c Release` (no DB) | 22 passed, 33 skipped |
 | `node scripts/architecture/check-dependencies.mjs` | OK — no cycles |
 
 ## How to resume
 
 1. Read `AGENTS.md`, then `docs/README.md`.
 2. Read `docs/architecture/authentication.md`, `identity.md`, `api.md`,
-   `docs/operations/local-development.md`.
+   `docs/security/threat-model.md`, `docs/operations/local-development.md`.
 3. Build/test and run the repo checks (`scripts/checklist`, `scripts/opencode`,
    `scripts/docs`, `scripts/architecture`).
 
 ## Open items / known limitations
 
-- **Deferred by decision:** JWT/refresh tokens, password reset, email verification,
-  SMTP, MFA, OAuth, frontend auth screens, and the full authorization policy framework
-  (M3.7).
-- **Authorization:** `/me` and logout require authentication; the **global deny-by-default
-  fallback policy** for all future endpoints is implemented in M3.7.
-- **Production cookie/CSRF requires HTTPS** (`Secure` cookies). Verified locally over
-  HTTP with scheme-following cookie policy; **deployment-time HTTPS must be confirmed**.
-- **Email is unconfirmed** (`SignIn.RequireConfirmedEmail = false`); M3.5 will require a
-  confirmed email and add verification.
-- **Test infrastructure note:** the database test suite is serialized
-  (`xunit.runner.json`) because the throwaway local PostgreSQL was overwhelmed by
-  parallel hosts; CI uses a managed service container.
-- **`CodePilot.Docs` (open decision)** — docs remain Markdown under `docs/` (ADR-0006).
-- **Local env note:** a stale `MSBuildSDKsPath` breaks `.NET` builds locally; clear it
-  (`Remove-Item Env:MSBuildSDKsPath`).
+- **Email confirmation is required to sign in.** Accounts created before M3.5 are
+  unverified and must confirm (via resend) before logging in.
+- **No real email delivery.** Development logs the link; production uses a fail-safe
+  sender that does not send. **Production email requires an approved provider
+  integration and deployment verification** — not claimed production-ready.
+- **Session revocation after password reset is verified by test** (security stamp
+  revalidated every request). This adds one user lookup per authenticated request.
+- **Deferred by decision:** JWT/refresh tokens, MFA, OAuth, frontend auth screens, and
+  the global default-deny authorization policy (M3.7).
+- **Production cookie/CSRF requires HTTPS** (`Secure` cookies); confirm at deployment.
+- **Test infrastructure:** the local database suite is serialized (`xunit.runner.json`);
+  the throwaway local PostgreSQL must be started in the same command as the tests (its
+  process ends with the parent shell).
+- **Local env note:** a stale `MSBuildSDKsPath` breaks `.NET` builds locally.
 
 ## Next step
 
-Await owner approval to begin **M3.5 — email verification and password reset** (or the
-next approved step). Do not start without explicit approval.
+Await owner approval to begin **M3.6 / M3.7** (authorization policy framework and
+hardening). Do not start without explicit approval.

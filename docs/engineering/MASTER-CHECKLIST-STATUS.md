@@ -11,16 +11,16 @@
 
 | Status | Count |
 |---|---:|
-| ✅ Implemented | 35 |
+| ✅ Implemented | 36 |
 | ◐ Partial | 14 |
-| ○ Open | 138 |
+| ○ Open | 137 |
 | ⏸ Deferred | 0 |
 | — N/A | 0 |
 | **Total** | **187** |
 
 Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, PERF, PRD, TEST.
 
-- **P0:** 89 items — 24 implemented, 65 open/partial.
+- **P0:** 89 items — 25 implemented, 64 open/partial.
 - **P1:** 98 items — 11 implemented, 87 open/partial.
 
 ## P0 open items
@@ -73,7 +73,6 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AI-012 | Usage/cost tracking and rate limits | ○ Open | Phase 6 |  |
 | CP-AI-013 | Privacy controls and data minimization | ○ Open | Phase 6 |  |
 | CP-AI-014 | AI evaluation suite (not self-graded only) | ○ Open | Phase 6 |  |
-| CP-AUTH-002 | Password reset and email verification | ○ Open | Phase 1 |  |
 | CP-AUTH-005 | Server-side authorization | ◐ Partial | Phase 1 | RequireAuthorization on /me and logout; global deny-by-default fallback policy in M3.7 |
 | CP-AUTH-006 | Role separation (learner/editor/admin) | ◐ Partial | Phase 1 | Roles defined; new users get learner only; policy enforcement in M3.7 |
 | CP-AUTH-007 | Cross-user data isolation | ○ Open | Phase 1 |  |
@@ -229,7 +228,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AI-013 | Privacy controls and data minimization | P0 | ○ Open | Phase 6 |  |
 | CP-AI-014 | AI evaluation suite (not self-graded only) | P0 | ○ Open | Phase 6 |  |
 | CP-AUTH-001 | Registration / login / logout | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs, AuthLoginTests.cs, AuthSessionTests.cs |
-| CP-AUTH-002 | Password reset and email verification | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-002 | Password reset and email verification | P0 | ✅ Implemented | Phase 1 | Email verification + password reset: src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/EmailVerificationTests.cs, PasswordResetTests.cs |
 | CP-AUTH-003 | Secure password hashing | P0 | ✅ Implemented | Phase 1 | ASP.NET Core Identity PBKDF2 hashing; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs |
 | CP-AUTH-004 | Secure session management | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Identity/ApiIdentityExtensions.cs; tests/CodePilot.Api.Tests/CookieTests.cs |
 | CP-AUTH-005 | Server-side authorization | P0 | ◐ Partial | Phase 1 | RequireAuthorization on /me and logout; global deny-by-default fallback policy in M3.7 |
