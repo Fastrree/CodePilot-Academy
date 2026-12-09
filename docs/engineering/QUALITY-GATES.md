@@ -96,8 +96,10 @@ npm run typecheck
 npm run lint
 npm test
 
-# Docs / checklist consistency
+# Docs / checklist / config consistency
+node scripts/checklist/verify.mjs
 node scripts/checklist/generate-status.mjs --check
+node scripts/opencode/validate-config.mjs
 ```
 
 ---

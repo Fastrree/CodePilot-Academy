@@ -3,9 +3,11 @@
 **Last updated:** 2026-12-09
 **Location:** `.opencode/skills/`
 
-This is the inventory of skills available to the development agents. Twenty-three
-skills ship with the global OpenCode environment and are always discoverable; the
-skills below are **project-specific** and live in this repository.
+This is the inventory of skills available to the development agents. The global
+OpenCode environment also exposes additional general skills that are discoverable
+on demand; the skills below are **project-specific** and live in this repository.
+(No fixed count of global skills is stated here, because it changes independently
+of this repository.)
 
 For the full catalog (purpose, when to load, required inputs), see
 [`../development/SKILLS_CATALOG.md`](../development/SKILLS_CATALOG.md).

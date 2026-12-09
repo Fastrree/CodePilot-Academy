@@ -215,19 +215,25 @@ performance measurements, deployment + restore drill records.
 
 ## Phase 0 Gate Report (2026-12-09)
 
-> Filled in after running the verification commands. Evidence is recorded below.
+**Result:** `PASS` (after remediation)
 
-**Result:** `PASS`
+Phase 0 initially **FAILED** an independent audit
+([`docs/audit/2026-12-09-phase0-audit.md`](../audit/2026-12-09-phase0-audit.md))
+because (a) the agent permission model overrode the project's own safety rules,
+(b) the checklist parser silently dropped the 10 `A11Y` items, and (c) agent
+`color` values violated the schema. All were remediated and independently
+re-verified from the running tool.
 
 **Verification evidence (executed 2026-12-09 on the working tree):**
 
 | Check | Command | Result |
 |---|---|---|
-| Checklist consistency | `node scripts/checklist/generate-status.mjs --check` | OK — 177 items, 15 manifest entries; Implemented 15 / Open 162 |
-| Status matrix generated | `node scripts/checklist/generate-status.mjs` | Wrote `docs/engineering/MASTER-CHECKLIST-STATUS.md` |
+| Checklist parser test | `node scripts/checklist/verify.mjs` | OK — 187 items, 16 domains (incl. A11Y), all IDs unique |
+| Checklist consistency | `node scripts/checklist/generate-status.mjs --check` | OK — 187 items, 16 domains |
+| OpenCode config/frontmatter | `node scripts/opencode/validate-config.mjs` | OK — agents=9, commands=5, permissions=55, policies=9 |
+| Effective permissions (runtime) | `opencode debug agents` | all agents: `rm`/`docker`/force-push → `ask`; `.env` → `ask`; `secrets/` → policy `deny`; build/test → `allow` |
+| Policies loaded | `opencode debug config` | 9 `tool.use` hard-deny statements present |
 | Relative link check | `node scripts/docs/check-links.mjs` | OK — 53 Markdown files, 0 broken links |
-| `opencode.jsonc` parse | JSONC parse (comments stripped) | parsed OK; `default_agent=lead`; 41 permission rules |
-| Frontmatter validation | (local check) | 20 `.opencode` Markdown files, 0 invalid |
 | OpenCode version | `opencode --version` | v2.5.0 |
 
 **Deliverables:** all 15 `GOV` checklist items are `Implemented`
@@ -240,7 +246,14 @@ phases; none block Phase 0.
 
 **Open P1:** none within Phase 0 scope.
 
-**Known limitations:** no MCP servers enabled (Phase 1); CI runs documentation
-checks only until code exists; product checklist items are intentionally `Open`.
+**Known limitations:** no MCP servers enabled (Phase 1); CI runs documentation and
+config checks until code exists; runtime permission merging was verified with
+`opencode debug agents` (the API path), not by executing a model tool-call.
+
+**B-08 (separate, still open):** the local repository has **no `origin` remote**,
+and the provided URL `https://github.com/Fastrree/CodePilot-Academy` returned
+**404** to an unauthenticated request. This remediation does not resolve it and it
+does not affect Phase 0 governance; it must be confirmed by the owner (correct
+URL / access) before any push. See `PROJECT_STATUS.md`.
 
 **Condition to start Phase 1:** met — Phase 0 is `PASS`.

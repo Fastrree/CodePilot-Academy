@@ -81,6 +81,7 @@ here.
 | Document | Purpose | Relationship |
 |---|---|---|
 | [`audit/AUDIT-METHODOLOGY.md`](audit/AUDIT-METHODOLOGY.md) | Independent audit method and finding format | Produces dated reports in `docs/audit/` |
+| [`audit/2026-12-09-phase0-audit.md`](audit/2026-12-09-phase0-audit.md) | Phase 0 independent audit + remediation report | Evidence for the Phase 0 gate |
 
 ## 8. Templates (`docs/templates/`)
 

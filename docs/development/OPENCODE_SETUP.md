@@ -96,16 +96,20 @@ server.
 
 1. `opencode --version` → v2.5.0+.
 2. Parse `opencode.jsonc` (valid JSONC; matches schema).
-3. Confirm agents/commands/skills are discovered.
-4. After adding an MCP server, `opencode mcp list` shows it connected.
-5. Record the result in this file's "Verification log" below.
+3. `node scripts/opencode/validate-config.mjs` → config + every agent/command/skill
+   frontmatter is valid, and no agent widens `read`/`glob`/`grep`/`shell` beyond
+   the global rules.
+4. Confirm agents/commands/skills are discovered (`opencode debug agents`).
+5. After adding an MCP server, `opencode mcp list` shows it connected.
+6. Record the result in this file's "Verification log" below.
 
 ### Verification log
 
 | Date | Check | Result |
 |---|---|---|
 | 2026-12-09 | `opencode --version` | v2.5.0 |
-| 2026-12-09 | `opencode.jsonc` parsed by `scripts/checklist` JSON check | pending run |
+| 2026-12-09 | `node scripts/opencode/validate-config.mjs` | OK — agents=9, commands=5, permissions=55, policies=9 |
+| 2026-12-09 | `opencode debug agents` | agents loaded; effective permissions verified |
 | 2026-12-09 | Agents/skills/commands discovered | see Phase 0 gate report |
 
 ## 7. Troubleshooting
