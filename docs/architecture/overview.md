@@ -1,10 +1,10 @@
 # Architecture Overview
 
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-10
 **Related:** ADR-0001 (modular monolith), ADR-0002 (stack), ADR-0006 (solution
 layout), `docs/engineering/QUALITY-GATES.md`
 
-## Solution layout (Phase 1 / Milestone 1)
+## Solution layout (Phase 1)
 
 ```text
 CodePilot.sln
@@ -12,16 +12,17 @@ CodePilot.sln
 │   ├── CodePilot.Api         ASP.NET Core Web API — composition root (net10.0)
 │   ├── CodePilot.AI          AI module seam (class library)
 │   ├── CodePilot.Execution   isolated code-execution seam (class library)
-│   ├── CodePilot.Database    data-access seam (class library)
+│   ├── CodePilot.Database    data-access module (EF Core; class library)
+│   ├── CodePilot.Identity    identity/auth module seam (class library)
 │   └── CodePilot.Web         React + TypeScript + Vite frontend
 └── tests/
     └── CodePilot.Api.Tests   xUnit integration tests (WebApplicationFactory)
 ```
 
-The three class libraries are **module seams**: they exist so module boundaries
-are visible in the solution graph (ADR-0001). In Milestone 1 they contain only a
-stable `Name` constant; behavior arrives in later milestones (AI: Phase 6;
-Execution: Phase 4; Database: Phase 1).
+The class libraries are **modules**: they exist so module boundaries are visible
+in the solution graph (ADR-0001). They hold a stable `Name` constant until their
+milestone (AI: Phase 6; Execution: Phase 4; Database: Phase 1; Identity:
+Phase 1 / Milestone 3).
 
 ## Dependency direction
 
@@ -29,10 +30,17 @@ Execution: Phase 4; Database: Phase 1).
 CodePilot.Api  ──▶  CodePilot.AI
                ──▶  CodePilot.Database
                ──▶  CodePilot.Execution
+               ──▶  CodePilot.Identity
+
+CodePilot.Database  ──▶  CodePilot.Identity   (DbContext hosts the Identity stores)
 ```
 
-`CodePilot.Api` is the composition root: it is the only project that references
-the modules. Modules do not reference each other or the API.
+`CodePilot.Api` is the composition root. Modules never reference the API. The only
+module-to-module reference is `CodePilot.Database → CodePilot.Identity`: the EF
+Core `DbContext` (in Database) hosts the Identity stores and therefore needs the
+Identity user type. `CodePilot.Identity` must **never** reference
+`CodePilot.Database` (that would be a cycle). This is enforced by
+`scripts/architecture/check-dependencies.mjs`.
 
 ## Runtime
 

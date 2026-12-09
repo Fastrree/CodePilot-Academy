@@ -9,4 +9,10 @@
     </PackageReference>
   </ItemGroup>
 
+  <!-- Direction: Database -> Identity. The DbContext hosts the Identity stores and
+       needs the Identity user type. Identity must never reference Database. -->
+  <ItemGroup>
+    <ProjectReference Include="..\CodePilot.Identity\CodePilot.Identity.csproj" />
+  </ItemGroup>
+
 </Project>
