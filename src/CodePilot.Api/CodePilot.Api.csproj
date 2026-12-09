@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\CodePilot.AI\CodePilot.AI.csproj" />
+    <ProjectReference Include="..\CodePilot.Database\CodePilot.Database.csproj" />
+    <ProjectReference Include="..\CodePilot.Execution\CodePilot.Execution.csproj" />
+  </ItemGroup>
+
+</Project>
