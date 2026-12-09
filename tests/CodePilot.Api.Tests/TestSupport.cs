@@ -1,9 +1,12 @@
 using System.Net.Http.Json;
 using System.Text.Json;
 using CodePilot.Database;
+using CodePilot.Identity;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CodePilot.Api.Tests;
 
@@ -87,6 +90,7 @@ public sealed class AuthDatabaseFixture : IAsyncLifetime
 internal static class AuthTestClient
 {
     public const string ValidPassword = "Str0ngPassword!";
+    public const string NewPassword = "N3wStr0ngPass!";
 
     public static string NewEmail() => $"user-{Guid.NewGuid():N}@example.com";
 
@@ -120,5 +124,58 @@ internal static class AuthTestClient
         using var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/auth/logout");
         request.Headers.Add("X-CSRF-TOKEN", token);
         return await client.SendAsync(request);
+    }
+
+    public static Task<HttpResponseMessage> VerifyEmailAsync(HttpClient client, Guid userId, string token) =>
+        client.PostAsJsonAsync("/api/v1/auth/verify-email", new { userId, token });
+
+    public static Task<HttpResponseMessage> ResendVerificationAsync(HttpClient client, string email) =>
+        client.PostAsJsonAsync("/api/v1/auth/resend-verification", new { email });
+
+    public static Task<HttpResponseMessage> ForgotPasswordAsync(HttpClient client, string email) =>
+        client.PostAsJsonAsync("/api/v1/auth/forgot-password", new { email });
+
+    public static Task<HttpResponseMessage> ResetPasswordAsync(HttpClient client, string email, string token, string newPassword) =>
+        client.PostAsJsonAsync("/api/v1/auth/reset-password", new { email, token, newPassword });
+
+    /// <summary>
+    /// Registers a user and marks the email confirmed (via UserManager) for test
+    /// setup. The email-confirmation endpoint itself is exercised separately in
+    /// EmailVerificationTests; this keeps setup independent of token lifespan.
+    /// </summary>
+    public static async Task RegisterAndConfirmAsync(
+        HttpClient client, WebApplicationFactory<Program> app, string email, string password, string displayName = "Test User")
+    {
+        (await RegisterAsync(client, email, password, displayName)).EnsureSuccessStatusCode();
+
+        using var scope = app.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await userManager.FindByEmailAsync(email) ?? throw new InvalidOperationException($"User {email} not found.");
+        user.EmailConfirmed = true;
+        await userManager.UpdateAsync(user);
+    }
+
+    public static async Task<Guid> GetUserIdAsync(WebApplicationFactory<Program> app, string email)
+    {
+        using var scope = app.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await userManager.FindByEmailAsync(email) ?? throw new InvalidOperationException($"User {email} not found.");
+        return user.Id;
+    }
+
+    public static async Task<string> GenerateEmailConfirmationTokenAsync(WebApplicationFactory<Program> app, string email)
+    {
+        using var scope = app.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await userManager.FindByEmailAsync(email) ?? throw new InvalidOperationException($"User {email} not found.");
+        return await userManager.GenerateEmailConfirmationTokenAsync(user);
+    }
+
+    public static async Task<string> GeneratePasswordResetTokenAsync(WebApplicationFactory<Program> app, string email)
+    {
+        using var scope = app.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await userManager.FindByEmailAsync(email) ?? throw new InvalidOperationException($"User {email} not found.");
+        return await userManager.GeneratePasswordResetTokenAsync(user);
     }
 }

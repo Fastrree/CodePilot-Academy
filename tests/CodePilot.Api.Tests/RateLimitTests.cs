@@ -32,7 +32,7 @@ public sealed class RateLimitTests : IClassFixture<AuthDatabaseFixture>
             "Development",
             new Dictionary<string, string?> { ["Auth:RateLimit:Login:PermitLimit"] = "1" });
         using var client = app.CreateClient();
-        await AuthTestClient.RegisterAsync(client, email, AuthTestClient.ValidPassword);
+        await AuthTestClient.RegisterAndConfirmAsync(client, app, email, AuthTestClient.ValidPassword);
 
         var first = await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword);
         var second = await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword);

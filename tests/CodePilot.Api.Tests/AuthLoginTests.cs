@@ -14,7 +14,7 @@ public sealed class AuthLoginTests : IClassFixture<AuthDatabaseFixture>
         var email = AuthTestClient.NewEmail();
         using var app = TestApp.Create(TestConnectionStrings.Database!, "Development");
         using var client = app.CreateClient();
-        await AuthTestClient.RegisterAsync(client, email, AuthTestClient.ValidPassword, "Ada");
+        await AuthTestClient.RegisterAndConfirmAsync(client, app, email, AuthTestClient.ValidPassword, "Ada");
 
         var response = await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword);
 
@@ -34,7 +34,7 @@ public sealed class AuthLoginTests : IClassFixture<AuthDatabaseFixture>
         var email = AuthTestClient.NewEmail();
         using var app = TestApp.Create(TestConnectionStrings.Database!, "Development");
         using var client = app.CreateClient();
-        await AuthTestClient.RegisterAsync(client, email, AuthTestClient.ValidPassword);
+        await AuthTestClient.RegisterAndConfirmAsync(client, app, email, AuthTestClient.ValidPassword);
 
         var wrongPassword = await AuthTestClient.LoginAsync(client, email, "Wrong-Password-123");
         var unknownAccount = await AuthTestClient.LoginAsync(client, AuthTestClient.NewEmail(), AuthTestClient.ValidPassword);
@@ -42,10 +42,8 @@ public sealed class AuthLoginTests : IClassFixture<AuthDatabaseFixture>
         Assert.Equal(HttpStatusCode.Unauthorized, wrongPassword.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, unknownAccount.StatusCode);
 
-        var a = await wrongPassword.Content.ReadAsStringAsync();
-        var b = await unknownAccount.Content.ReadAsStringAsync();
-        Assert.Contains("Invalid email or password.", a);
-        Assert.Contains("Invalid email or password.", b);
+        Assert.Contains("Invalid email or password.", await wrongPassword.Content.ReadAsStringAsync());
+        Assert.Contains("Invalid email or password.", await unknownAccount.Content.ReadAsStringAsync());
     }
 
     [DatabaseFact]
@@ -54,16 +52,16 @@ public sealed class AuthLoginTests : IClassFixture<AuthDatabaseFixture>
         var email = AuthTestClient.NewEmail();
         using var app = TestApp.Create(TestConnectionStrings.Database!, "Development");
         using var client = app.CreateClient();
-        await AuthTestClient.RegisterAsync(client, email, AuthTestClient.ValidPassword);
+        await AuthTestClient.RegisterAndConfirmAsync(client, app, email, AuthTestClient.ValidPassword);
 
         for (var i = 0; i < 5; i++)
         {
-            var failed = await AuthTestClient.LoginAsync(client, email, "Wrong-Password-123");
-            Assert.Equal(HttpStatusCode.Unauthorized, failed.StatusCode);
+            Assert.Equal(HttpStatusCode.Unauthorized,
+                (await AuthTestClient.LoginAsync(client, email, "Wrong-Password-123")).StatusCode);
         }
 
-        var locked = await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword);
-        Assert.Equal(HttpStatusCode.Unauthorized, locked.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized,
+            (await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword)).StatusCode);
     }
 
     [DatabaseFact]
@@ -72,19 +70,17 @@ public sealed class AuthLoginTests : IClassFixture<AuthDatabaseFixture>
         var email = AuthTestClient.NewEmail();
         using var app = TestApp.Create(TestConnectionStrings.Database!, "Development");
         using var client = app.CreateClient();
-        await AuthTestClient.RegisterAsync(client, email, AuthTestClient.ValidPassword);
+        await AuthTestClient.RegisterAndConfirmAsync(client, app, email, AuthTestClient.ValidPassword);
 
         await using (var before = TestDatabase.CreateContext())
         {
-            var user = await before.Users.SingleAsync(u => u.Email == email);
-            Assert.Null(user.LastLoginAtUtc);
+            Assert.Null((await before.Users.SingleAsync(u => u.Email == email)).LastLoginAtUtc);
         }
 
-        var response = await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword);
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(HttpStatusCode.OK,
+            (await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword)).StatusCode);
 
         await using var after = TestDatabase.CreateContext();
-        var loggedIn = await after.Users.SingleAsync(u => u.Email == email);
-        Assert.NotNull(loggedIn.LastLoginAtUtc);
+        Assert.NotNull((await after.Users.SingleAsync(u => u.Email == email)).LastLoginAtUtc);
     }
 }

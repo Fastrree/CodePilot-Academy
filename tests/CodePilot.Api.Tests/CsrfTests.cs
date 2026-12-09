@@ -44,7 +44,7 @@ public sealed class CsrfTests : IClassFixture<AuthDatabaseFixture>
         var email = AuthTestClient.NewEmail();
         using var app = TestApp.Create(TestConnectionStrings.Database!, "Development");
         using var client = app.CreateClient();
-        await AuthTestClient.RegisterAsync(client, email, AuthTestClient.ValidPassword);
+        await AuthTestClient.RegisterAndConfirmAsync(client, app, email, AuthTestClient.ValidPassword);
         await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword);
 
         // Authenticated (cookie present) but no CSRF header → rejected.

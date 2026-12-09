@@ -24,7 +24,7 @@ public sealed class AuthSessionTests : IClassFixture<AuthDatabaseFixture>
         var email = AuthTestClient.NewEmail();
         using var app = TestApp.Create(TestConnectionStrings.Database!, "Development");
         using var client = app.CreateClient();
-        await AuthTestClient.RegisterAsync(client, email, AuthTestClient.ValidPassword, "Ada");
+        await AuthTestClient.RegisterAndConfirmAsync(client, app, email, AuthTestClient.ValidPassword, "Ada");
         await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword);
 
         var response = await client.GetAsync("/api/v1/auth/me");
@@ -38,7 +38,6 @@ public sealed class AuthSessionTests : IClassFixture<AuthDatabaseFixture>
         Assert.True(root.TryGetProperty("userId", out _));
         Assert.True(root.TryGetProperty("roles", out _));
 
-        // Never leak sensitive Identity fields.
         Assert.DoesNotContain("passwordHash", body, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("securityStamp", body, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("concurrencyStamp", body, StringComparison.OrdinalIgnoreCase);
@@ -50,14 +49,11 @@ public sealed class AuthSessionTests : IClassFixture<AuthDatabaseFixture>
         var email = AuthTestClient.NewEmail();
         using var app = TestApp.Create(TestConnectionStrings.Database!, "Development");
         using var client = app.CreateClient();
-        await AuthTestClient.RegisterAsync(client, email, AuthTestClient.ValidPassword);
+        await AuthTestClient.RegisterAndConfirmAsync(client, app, email, AuthTestClient.ValidPassword);
         await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword);
 
-        var logout = await AuthTestClient.LogoutAsync(client);
-        Assert.Equal(HttpStatusCode.NoContent, logout.StatusCode);
-
-        var me = await client.GetAsync("/api/v1/auth/me");
-        Assert.Equal(HttpStatusCode.Unauthorized, me.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await AuthTestClient.LogoutAsync(client)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/v1/auth/me")).StatusCode);
     }
 
     [Fact]

@@ -30,7 +30,7 @@ public sealed class CookieTests : IClassFixture<AuthDatabaseFixture>
         var email = AuthTestClient.NewEmail();
         using var app = TestApp.Create(TestConnectionStrings.Database!, environment);
         using var client = app.CreateClient();
-        await AuthTestClient.RegisterAsync(client, email, AuthTestClient.ValidPassword);
+        await AuthTestClient.RegisterAndConfirmAsync(client, app, email, AuthTestClient.ValidPassword);
 
         var response = await AuthTestClient.LoginAsync(client, email, AuthTestClient.ValidPassword);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
