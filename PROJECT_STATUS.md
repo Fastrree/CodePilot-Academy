@@ -61,9 +61,12 @@ Delivered and verified:
 
 ## Open items / known limitations
 
-- **B-08 (owner action):** no `origin` remote is configured and the provided URL
-  `https://github.com/Fastrree/CodePilot-Academy` returned 404 (unauthenticated).
-  Confirm the correct URL/access before any push.
+- **B-08 — RESOLVED (2026-12-09):** `origin` was added
+  (`https://github.com/Fastrree/CodePilot-Academy.git`). The GitHub repository is
+  **private** and was created with the **SHA-256** object format, which cannot
+  interoperate with a SHA-1 repository; the local repository was converted from
+  SHA-1 to **SHA-256** (history preserved, 9 commits) and pushed. `main` tracks
+  and is in sync with `origin/main`.
 - **`CodePilot.Docs` (open decision):** the product spec lists a `CodePilot.Docs`
   project; Milestone 1 kept documentation as Markdown under `docs/` and did **not**
   create an empty project (see ADR-0006, decision 5). Confirm whether a dedicated
