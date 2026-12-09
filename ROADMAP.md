@@ -23,7 +23,8 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending · `[!]` deferred/block
 - [x] Health-check endpoint + integration tests
 - [x] CI build/test pipeline
 - [x] PostgreSQL + EF Core foundation, first migration, database health check
-- [ ] Configure authentication (secure defaults) and API conventions
+- [x] API foundations/conventions (`/api/v1`, ProblemDetails, validation, correlation, localization, OpenAPI)
+- [ ] Configure authentication endpoints and authorization (secure defaults)
 - [ ] Build the design system (brand tokens, light/dark/system)
 - [ ] Add i18n (EN + TR) architecture
 - [ ] Introduces first MCP integrations, verified (`docs/development/OPENCODE_SETUP.md`)

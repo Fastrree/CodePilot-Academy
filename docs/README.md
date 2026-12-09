@@ -43,6 +43,7 @@ here.
 |---|---|---|
 | [`architecture/overview.md`](architecture/overview.md) | Solution layout, modules, dependency direction, runtime, build/test | Realizes ADR-0001, ADR-0002, ADR-0006 |
 | [`architecture/identity.md`](architecture/identity.md) | Identity schema (tables, roles) and the migration procedure | Realizes ADR-0007 |
+| [`architecture/api.md`](architecture/api.md) | API conventions: versioning, errors, validation, correlation, localization, OpenAPI | Foundation for Identity endpoints |
 
 ## 2b. Architecture decision records (`docs/engineering/adr/`)
 

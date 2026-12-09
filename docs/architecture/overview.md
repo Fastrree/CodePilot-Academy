@@ -49,6 +49,9 @@ Identity user type. `CodePilot.Identity` must **never** reference
 - CORS allowed origins are read from configuration (`Cors:AllowedOrigins`); the
   development default is the Vite dev origin (`http://localhost:5173`).
 - Default local HTTP endpoint: `http://localhost:5080`.
+- Versioned API surface under `/api/v1` (Minimal APIs, typed results); OpenAPI at
+  `/openapi/v1.json`. Errors are RFC 9457 ProblemDetails; requests carry an
+  `X-Correlation-ID`; responses are localized (en/tr). Details: [`api.md`](api.md).
 
 ## Database
 

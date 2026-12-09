@@ -11,9 +11,9 @@
 
 | Status | Count |
 |---|---:|
-| ✅ Implemented | 26 |
-| ◐ Partial | 9 |
-| ○ Open | 152 |
+| ✅ Implemented | 30 |
+| ◐ Partial | 10 |
+| ○ Open | 147 |
 | ⏸ Deferred | 0 |
 | — N/A | 0 |
 | **Total** | **187** |
@@ -21,7 +21,7 @@
 Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, PERF, PRD, TEST.
 
 - **P0:** 89 items — 20 implemented, 69 open/partial.
-- **P1:** 98 items — 6 implemented, 92 open/partial.
+- **P1:** 98 items — 10 implemented, 88 open/partial.
 
 ## P0 open items
 
@@ -37,7 +37,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-PRD-008 | Curriculum scope and levels defined | ○ Open | Phase 1 |  |
 | CP-PRD-009 | Content targets (modules/lessons/questions/projects) | ○ Open | Phase 1 |  |
 | CP-PRD-010 | Competitive/reference analysis | ○ Open | Phase 1 |  |
-| CP-DB-002 | EF Core model and mappings | ◐ Partial | Phase 1 | Infrastructure schema_info table only; product model later |
+| CP-DB-002 | EF Core model and mappings | ◐ Partial | Phase 1 | EF Core model + mappings for schema_info and Identity (ApplicationUser/roles); product domain model later |
 | CP-DB-004 | Indexes and constraints | ○ Open | Phase 1 |  |
 | CP-DB-005 | Transactions for critical operations | ○ Open | Phase 1 |  |
 | CP-DB-006 | Concurrency handling | ○ Open | Phase 1 |  |
@@ -133,8 +133,8 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-ARCH-005 | Architecture Decision Records | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-006 | Architecture trade-off analysis | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-007 | Architecture fitness functions (dependency/layer checks) | P1 | ○ Open | Phase 1 |  |
-| CP-ARCH-008 | Cross-cutting concerns (logging/config/errors) | P1 | ○ Open | Phase 1 |  |
-| CP-ARCH-009 | API versioning strategy | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-008 | Cross-cutting concerns (logging/config/errors) | P1 | ◐ Partial | Phase 1 | Centralized errors + correlation + structured logging; full observability later |
+| CP-ARCH-009 | API versioning strategy | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Endpoints/ApiV1Endpoints.cs (/api/v1); tests/CodePilot.Api.Tests/ApiV1RoutingTests.cs |
 | CP-ARCH-010 | Background processing model | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-011 | Extensibility for new languages/learning paths | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-012 | Deployment topology documented | P1 | ○ Open | Phase 1 |  |
@@ -153,17 +153,17 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-BE-001 | ASP.NET Core Web API on .NET 10 LTS | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/CodePilot.Api.csproj; ADR-0002 |
 | CP-BE-002 | Dependency injection and composition root | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs |
 | CP-BE-003 | Structured logging | P1 | ◐ Partial | Phase 1 | Default ASP.NET Core logging; structured logging later |
-| CP-BE-004 | Centralized exception handling and error envelope | P1 | ○ Open | Phase 1 |  |
-| CP-BE-005 | Request validation | P1 | ○ Open | Phase 1 |  |
+| CP-BE-004 | Centralized exception handling and error envelope | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/ErrorHandling/GlobalExceptionHandler.cs; tests/CodePilot.Api.Tests/ProblemDetailsTests.cs |
+| CP-BE-005 | Request validation | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Validation/ValidationFilter.cs; tests/CodePilot.Api.Tests/ValidationTests.cs |
 | CP-BE-006 | DTOs (entities never exposed directly) | P1 | ○ Open | Phase 1 |  |
 | CP-BE-007 | Async/await correctness and cancellation | P1 | ○ Open | Phase 1 |  |
 | CP-BE-008 | Rate limiting and abuse protection | P1 | ○ Open | Phase 1 |  |
 | CP-BE-009 | Health checks | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs (/health, /healthz incl. DB check); tests/CodePilot.Api.Tests/* |
-| CP-BE-010 | API documentation (OpenAPI) | P1 | ○ Open | Phase 1 |  |
+| CP-BE-010 | API documentation (OpenAPI) | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs (AddOpenApi/MapOpenApi → /openapi/v1.json) |
 | CP-BE-011 | Background jobs / job queue | P1 | ○ Open | Phase 1 |  |
 | CP-BE-012 | Configuration and secrets via environment | P1 | ◐ Partial | Phase 1 | Connection string from environment (fail-fast); no secret store/rotation yet |
 | CP-DB-001 | PostgreSQL configured | P0 | ✅ Implemented | Phase 1 | docker-compose.yml; src/CodePilot.Database (Npgsql); ADR-0007 |
-| CP-DB-002 | EF Core model and mappings | P0 | ◐ Partial | Phase 1 | Infrastructure schema_info table only; product model later |
+| CP-DB-002 | EF Core model and mappings | P0 | ◐ Partial | Phase 1 | EF Core model + mappings for schema_info and Identity (ApplicationUser/roles); product domain model later |
 | CP-DB-003 | Explicit migrations | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Database/Migrations; .github/workflows/ci.yml (drift check) |
 | CP-DB-004 | Indexes and constraints | P0 | ○ Open | Phase 1 |  |
 | CP-DB-005 | Transactions for critical operations | P0 | ○ Open | Phase 1 |  |

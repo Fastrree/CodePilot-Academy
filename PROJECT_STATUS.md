@@ -7,7 +7,7 @@
 - **Product:** CodePilot Academy
 - **Repository:** `codepilot-academy`
 - **Current phase:** Phase 1 — Core foundation
-- **Current milestone:** **M3.2 — Identity foundation and database schema — DONE**
+- **Current milestone:** **M3.3 — API Foundations — DONE**
 - **Last updated:** 2026-12-10
 
 ---
@@ -18,59 +18,57 @@
 |---|---|---|
 | M3.1 | `CodePilot.Identity` module skeleton + dependency-direction check | Done |
 | M3.2 | ASP.NET Core Identity foundation and database schema | Done |
-| M3.3+ | API foundation, endpoints, authorization, hardening, docs | Not started (awaiting approval) |
+| M3.3 | API foundations (versioning, errors, validation, correlation, localization, OpenAPI) | Done |
+| M3.4+ | Identity endpoints, authorization, hardening | Not started (awaiting approval) |
 
-### M3.2 deliverables
+### M3.3 deliverables
 
 | Deliverable | Evidence |
 |---|---|
-| `ApplicationUser : IdentityUser<Guid>` | `src/CodePilot.Identity/ApplicationUser.cs` |
-| Role names (`learner`, `content-editor`, `administrator`) | `src/CodePilot.Identity/RoleNames.cs` |
-| Single `CodePilotDbContext` (`IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>`) | `src/CodePilot.Database/CodePilotDbContext.cs` |
-| Identity entity mappings/constraints | `src/CodePilot.Database/Configurations/ApplicationUserConfiguration.cs` |
-| Deterministic, idempotent role seed (no users) | `src/CodePilot.Database/Configurations/IdentityRoleConfiguration.cs` |
-| `AddIdentitySchema` migration | `src/CodePilot.Database/Migrations/20261209220809_AddIdentitySchema.cs` |
-| Schema + migration documentation | `docs/architecture/identity.md` |
-| Architecture check wired into CI | `.github/workflows/docs-check.yml` |
+| `/api/v1` route group (Minimal APIs, typed results) | `src/CodePilot.Api/Endpoints/ApiV1Endpoints.cs` |
+| Centralized errors + RFC 9457 ProblemDetails (safe 500) | `src/CodePilot.Api/ErrorHandling/GlobalExceptionHandler.cs` |
+| Validation (DataAnnotations + endpoint filter; FluentValidation evaluated/deferred) | `src/CodePilot.Api/Validation/ValidationFilter.cs`, `docs/architecture/api.md` |
+| OpenAPI for the versioned API | `/openapi/v1.json` (AddOpenApi/MapOpenApi) |
+| Correlation id + structured logging | `src/CodePilot.Api/Middleware/CorrelationIdMiddleware.cs` |
+| Localization foundation (en default, tr, safe fallback) | `Localization/SharedResource*.resx`, `docs/architecture/api.md` |
+| API-to-Identity composition reference | `src/CodePilot.Api/CodePilot.Api.csproj` |
+| API documentation | `docs/architecture/api.md` |
 
 ### Verified commands (real results)
 
 | Command | Result |
 |---|---|
 | `dotnet build CodePilot.sln -c Release` | 0 warnings, 0 errors |
-| `dotnet ef migrations has-pending-model-changes --project src/CodePilot.Database` | no drift |
-| Isolated PostgreSQL 18: `dotnet ef database update` on a **clean** DB | applied `InitialCreate` + `AddIdentitySchema` |
-| Clean DB inspection | 7 `AspNet*` tables + `schema_info`; roles seeded; `schema_info` intact |
-| `dotnet test CodePilot.sln -c Release` (no DB) | 2 passed, 2 skipped |
-| `dotnet test CodePilot.sln -c Release` (clean DB) | 4 passed, 0 skipped |
+| `dotnet test CodePilot.sln -c Release` (no DB) | 15 passed, 2 skipped |
+| `dotnet test CodePilot.sln -c Release` (isolated PostgreSQL) | 17 passed, 0 skipped |
 | `node scripts/architecture/check-dependencies.mjs` | OK — no cycles |
 
 ## How to resume
 
 1. Read `AGENTS.md`, then `docs/README.md`.
-2. Read `docs/architecture/identity.md` and `docs/operations/local-development.md`.
+2. Read `docs/architecture/api.md`, `docs/architecture/identity.md`,
+   `docs/operations/local-development.md`.
 3. Build and test:
    `dotnet build CodePilot.sln -c Release`, `dotnet test CodePilot.sln -c Release`,
-   plus the repo checks:
-   `node scripts/checklist/verify.mjs`,
-   `node scripts/checklist/generate-status.mjs --check`,
-   `node scripts/opencode/validate-config.mjs`,
-   `node scripts/docs/check-links.mjs`,
-   `node scripts/architecture/check-dependencies.mjs`.
+   plus repo checks (`scripts/checklist`, `scripts/opencode`, `scripts/docs`,
+   `scripts/architecture`).
 
 ## Open items / known limitations
 
-- **Deferred by decision:** JWT/refresh tokens, real SMTP, MFA, OAuth, and
-  login/register frontend screens are out of scope for M3.
-- **Auth endpoints/services not yet implemented** (M3.3+); Identity tables exist but
-  no application uses them yet. No user accounts are seeded.
-- **`CodePilot.Docs` (open decision):** documentation stays as Markdown under `docs/`
-  (ADR-0006).
-- **No auto-migrate** at startup (ADR-0007); migrations are a controlled step.
-- **Local env note:** a stale `MSBuildSDKsPath` on this machine breaks `.NET` builds;
-  clear it (`Remove-Item Env:MSBuildSDKsPath`). CI is unaffected.
+- **Deferred by decision:** Identity endpoints, JWT/refresh tokens, real SMTP, MFA,
+  OAuth, and login/register frontend screens.
+- **Authentication/authorization not implemented yet** (M3.4+); `/api/v1` currently
+  exposes only non-sensitive `info`/`echo` endpoints.
+- **Localization:** API-level (en/tr) only; frontend localization is out of scope here.
+- **FluentValidation:** evaluated and deferred (DataAnnotations + filter used); revisit
+  when validation rules grow complex.
+- **`CodePilot.Docs` (open decision)** — docs remain Markdown under `docs/` (ADR-0006).
+- **No auto-migrate** at startup (ADR-0007).
+- **Local env note:** a stale `MSBuildSDKsPath` breaks `.NET` builds locally; clear it
+  (`Remove-Item Env:MSBuildSDKsPath`). CI is unaffected.
 
 ## Next step
 
-Await owner approval to begin **M3.3 — API foundation (ProblemDetails, validation,
-endpoint conventions)**. Do not start without explicit approval.
+Await owner approval to begin **M3.4 — Identity endpoints (register/login/logout,
+password reset, email verification) and authorization**. Do not start without explicit
+approval.
