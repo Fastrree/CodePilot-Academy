@@ -15,4 +15,19 @@
   <data name="ApiReady" xml:space="preserve">
     <value>The API is ready.</value>
   </data>
+  <data name="EmailConfirmed" xml:space="preserve">
+    <value>Your email has been confirmed.</value>
+  </data>
+  <data name="ConfirmationSent" xml:space="preserve">
+    <value>If the address is registered, a confirmation email has been sent.</value>
+  </data>
+  <data name="PasswordResetSent" xml:space="preserve">
+    <value>If the address is registered, a password reset email has been sent.</value>
+  </data>
+  <data name="PasswordReset" xml:space="preserve">
+    <value>Your password has been reset.</value>
+  </data>
+  <data name="InvalidOrExpiredToken" xml:space="preserve">
+    <value>The token is invalid or has expired.</value>
+  </data>
 </root>

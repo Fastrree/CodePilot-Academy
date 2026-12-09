@@ -82,6 +82,27 @@ internal static class ApiIdentityExtensions
             options.Cookie.SecurePolicy = antiforgerySecurePolicy;
         });
 
+        // Email confirmation / password reset token lifespan (data-protection tokens).
+        services.Configure<DataProtectionTokenProviderOptions>(options =>
+            options.TokenLifespan = TimeSpan.FromSeconds(configuration.GetValue("Auth:Token:LifespanSeconds", 86400)));
+
+        // Revalidate the security stamp on every request so a password reset revokes
+        // existing cookies immediately (behaviour is verified by tests; see
+        // docs/architecture/authentication.md).
+        services.Configure<SecurityStampValidatorOptions>(options =>
+            options.ValidationInterval = TimeSpan.Zero);
+
+        // Email sender: Development logs the link (local testing); every other
+        // environment fails safe and never claims delivery without a provider.
+        if (environment.IsDevelopment())
+        {
+            services.AddSingleton<IEmailSender, DevelopmentEmailSender>();
+        }
+        else
+        {
+            services.AddSingleton<IEmailSender, UnconfiguredEmailSender>();
+        }
+
         services.AddAuthorization();
         return services;
     }

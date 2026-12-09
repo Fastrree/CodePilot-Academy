@@ -30,8 +30,9 @@ public static class IdentityModuleServiceCollectionExtensions
             options.Lockout.MaxFailedAccessAttempts = 5;
             options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
 
-            // No email verification yet (M3.5 will require a confirmed email).
-            options.SignIn.RequireConfirmedEmail = false;
+            // Email verification is required for sign-in (M3.5). Accounts created
+            // before this policy was enabled are unverified and must verify first.
+            options.SignIn.RequireConfirmedEmail = true;
             options.SignIn.RequireConfirmedAccount = false;
 
             configure?.Invoke(options);

@@ -15,4 +15,19 @@
   <data name="ApiReady" xml:space="preserve">
     <value>API hazır.</value>
   </data>
+  <data name="EmailConfirmed" xml:space="preserve">
+    <value>E-posta adresiniz doğrulandı.</value>
+  </data>
+  <data name="ConfirmationSent" xml:space="preserve">
+    <value>Adres kayıtlıysa, bir doğrulama e-postası gönderilmiştir.</value>
+  </data>
+  <data name="PasswordResetSent" xml:space="preserve">
+    <value>Adres kayıtlıysa, bir parola sıfırlama e-postası gönderilmiştir.</value>
+  </data>
+  <data name="PasswordReset" xml:space="preserve">
+    <value>Parolanız sıfırlandı.</value>
+  </data>
+  <data name="InvalidOrExpiredToken" xml:space="preserve">
+    <value>Belirteç geçersiz veya süresi dolmuş.</value>
+  </data>
 </root>

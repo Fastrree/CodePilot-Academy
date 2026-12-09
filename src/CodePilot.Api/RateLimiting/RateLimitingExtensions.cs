@@ -18,14 +18,13 @@ internal static class RateLimitingExtensions
 {
     public const string LoginPolicy = "auth-login";
     public const string RegisterPolicy = "auth-register";
+    public const string VerifyPolicy = "auth-verify";
+    public const string ResendPolicy = "auth-resend";
+    public const string ForgotPolicy = "auth-forgot";
+    public const string ResetPolicy = "auth-reset";
 
     public static IServiceCollection AddApiRateLimiting(this IServiceCollection services, IConfiguration configuration)
     {
-        var loginLimit = configuration.GetValue("Auth:RateLimit:Login:PermitLimit", 10);
-        var loginWindow = configuration.GetValue("Auth:RateLimit:Login:WindowSeconds", 60);
-        var registerLimit = configuration.GetValue("Auth:RateLimit:Register:PermitLimit", 5);
-        var registerWindow = configuration.GetValue("Auth:RateLimit:Register:WindowSeconds", 60);
-
         services.AddRateLimiter(options =>
         {
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -40,8 +39,8 @@ internal static class RateLimitingExtensions
                         ((int)retryAfter.TotalSeconds).ToString(CultureInfo.InvariantCulture);
                 }
 
-                // Write ProblemDetails with the shared service so the content type,
-                // correlation trace id and formatting match every other error response.
+                // Use the shared ProblemDetails service so the content type, correlation
+                // trace id and formatting match every other error response.
                 var problemDetails = httpContext.RequestServices.GetRequiredService<IProblemDetailsService>();
                 await problemDetails.TryWriteAsync(new ProblemDetailsContext
                 {
@@ -55,26 +54,35 @@ internal static class RateLimitingExtensions
                 });
             };
 
-            options.AddPolicy(LoginPolicy, httpContext => RateLimitPartition.GetFixedWindowLimiter(
-                PartitionKey(httpContext),
-                _ => new FixedWindowRateLimiterOptions
-                {
-                    PermitLimit = loginLimit,
-                    Window = TimeSpan.FromSeconds(loginWindow),
-                    QueueLimit = 0,
-                }));
-
-            options.AddPolicy(RegisterPolicy, httpContext => RateLimitPartition.GetFixedWindowLimiter(
-                PartitionKey(httpContext),
-                _ => new FixedWindowRateLimiterOptions
-                {
-                    PermitLimit = registerLimit,
-                    Window = TimeSpan.FromSeconds(registerWindow),
-                    QueueLimit = 0,
-                }));
+            AddIpPolicy(options, LoginPolicy, configuration, "Login", 10);
+            AddIpPolicy(options, RegisterPolicy, configuration, "Register", 5);
+            AddIpPolicy(options, VerifyPolicy, configuration, "Verify", 10);
+            AddIpPolicy(options, ResendPolicy, configuration, "Resend", 3);
+            AddIpPolicy(options, ForgotPolicy, configuration, "Forgot", 3);
+            AddIpPolicy(options, ResetPolicy, configuration, "Reset", 5);
         });
 
         return services;
+    }
+
+    private static void AddIpPolicy(
+        RateLimiterOptions options,
+        string policyName,
+        IConfiguration configuration,
+        string section,
+        int defaultPermit)
+    {
+        var permit = configuration.GetValue($"Auth:RateLimit:{section}:PermitLimit", defaultPermit);
+        var windowSeconds = configuration.GetValue($"Auth:RateLimit:{section}:WindowSeconds", 60);
+
+        options.AddPolicy(policyName, httpContext => RateLimitPartition.GetFixedWindowLimiter(
+            PartitionKey(httpContext),
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = permit,
+                Window = TimeSpan.FromSeconds(windowSeconds),
+                QueueLimit = 0,
+            }));
     }
 
     private static string PartitionKey(HttpContext context) =>

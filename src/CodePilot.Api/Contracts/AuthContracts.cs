@@ -35,6 +35,51 @@ public sealed class LoginRequest
     public bool RememberMe { get; set; }
 }
 
+/// <summary>Email confirmation request (anonymous, one-time token).</summary>
+public sealed class VerifyEmailRequest
+{
+    public Guid UserId { get; set; }
+
+    [Required]
+    [StringLength(4096, MinimumLength = 1)]
+    public string Token { get; set; } = string.Empty;
+}
+
+/// <summary>Resend email confirmation request.</summary>
+public sealed class ResendVerificationRequest
+{
+    [Required]
+    [EmailAddress]
+    public string Email { get; set; } = string.Empty;
+}
+
+/// <summary>Forgot-password request.</summary>
+public sealed class ForgotPasswordRequest
+{
+    [Required]
+    [EmailAddress]
+    public string Email { get; set; } = string.Empty;
+}
+
+/// <summary>Password-reset completion request (anonymous, one-time token).</summary>
+public sealed class ResetPasswordRequest
+{
+    [Required]
+    [EmailAddress]
+    public string Email { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(4096, MinimumLength = 1)]
+    public string Token { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(128, MinimumLength = 8)]
+    public string NewPassword { get; set; } = string.Empty;
+}
+
+/// <summary>Generic message response (never contains tokens).</summary>
+public sealed record MessageResponse(string Message);
+
 /// <summary>Uniform registration acknowledgement (does not reveal account existence).</summary>
 public sealed record RegisterResponse(string Message);
 
