@@ -18,4 +18,14 @@
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
   </PropertyGroup>
 
+  <!--
+    The SourceLink provider bundled with the .NET SDK rejects SHA-256 commit ids
+    (it validates a 40-char SHA-1 hash). This repository uses the SHA-256 object
+    format, so SourceLink is disabled until the SDK supports it. It is only needed
+    for NuGet symbol publishing, which this application does not use yet.
+  -->
+  <PropertyGroup>
+    <EnableSourceLink>false</EnableSourceLink>
+  </PropertyGroup>
+
 </Project>

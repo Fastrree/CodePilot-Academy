@@ -62,11 +62,18 @@ Delivered and verified:
 ## Open items / known limitations
 
 - **B-08 — RESOLVED (2026-12-09):** `origin` was added
-  (`https://github.com/Fastrree/CodePilot-Academy.git`). The GitHub repository is
-  **private** and was created with the **SHA-256** object format, which cannot
+  (`https://github.com/Fastrree/CodePilot-Academy.git`). The repository was
+  created with the **SHA-256** object format and is now **public**, which cannot
   interoperate with a SHA-1 repository; the local repository was converted from
   SHA-1 to **SHA-256** (history preserved, 9 commits) and pushed. `main` tracks
   and is in sync with `origin/main`.
+- **SHA-256 repository caveat:** the GitHub Actions `checkout` action was updated
+  to **v7** (v4 cannot fetch SHA-256 commits) and the SDK's bundled **SourceLink**
+  is disabled (`Directory.Build.props`) because it only validates SHA-1 commit
+  ids. Re-enable SourceLink when the SDK supports SHA-256 repositories.
+- **CI billing:** the account's included GitHub Actions minutes were exhausted
+  (`$12/$12`); the repository was made **public**, where Actions minutes are free,
+  so CI now runs.
 - **`CodePilot.Docs` (open decision):** the product spec lists a `CodePilot.Docs`
   project; Milestone 1 kept documentation as Markdown under `docs/` and did **not**
   create an empty project (see ADR-0006, decision 5). Confirm whether a dedicated
