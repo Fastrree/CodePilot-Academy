@@ -46,6 +46,12 @@ Check for model/migration drift:
 dotnet ef migrations has-pending-model-changes --project src/CodePilot.Database
 ```
 
+Migrations in this repository:
+
+- `InitialCreate` — infrastructure `schema_info` table.
+- `AddIdentitySchema` — ASP.NET Core Identity tables + role seed (`learner`,
+  `content-editor`, `administrator`). No user accounts are seeded.
+
 ## 4. Run the API
 
 ```powershell

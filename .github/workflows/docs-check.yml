@@ -29,6 +29,9 @@ jobs:
       - name: Validate OpenCode config & agent/command/skill frontmatter
         run: node scripts/opencode/validate-config.mjs
 
+      - name: Architecture dependency check
+        run: node scripts/architecture/check-dependencies.mjs
+
       - name: Relative link check
         run: node scripts/docs/check-links.mjs
 

@@ -63,6 +63,9 @@ Identity user type. `CodePilot.Identity` must **never** reference
 - Health: `GET /health` is liveness (no database); `GET /healthz` is readiness and
   includes the database check (returns `503` when the database is unavailable).
 - Local database: `docker compose up -d db` (PostgreSQL, bound to `127.0.0.1`).
+- Identity: ASP.NET Core Identity (Guid keys) is stored in the same `CodePilotDbContext`
+  (`IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>`); the three roles are
+  seeded by the `AddIdentitySchema` migration. See [`identity.md`](identity.md).
 
 ## Frontend
 

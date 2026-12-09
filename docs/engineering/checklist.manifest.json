@@ -30,7 +30,7 @@
     "CP-BE-012": { "status": "Partial", "note": "Connection string from environment (fail-fast); no secret store/rotation yet" },
 
     "CP-DB-001": { "status": "Implemented", "evidence": "docker-compose.yml; src/CodePilot.Database (Npgsql); ADR-0007" },
-    "CP-DB-002": { "status": "Partial", "note": "Infrastructure schema_info table only; product model later" },
+    "CP-DB-002": { "status": "Partial", "note": "EF Core model + mappings for schema_info and Identity (ApplicationUser/roles); product domain model later" },
     "CP-DB-003": { "status": "Implemented", "evidence": "src/CodePilot.Database/Migrations; .github/workflows/ci.yml (drift check)" },
 
     "CP-FE-001": { "status": "Implemented", "evidence": "src/CodePilot.Web/package.json; src/CodePilot.Web/tsconfig.json" },

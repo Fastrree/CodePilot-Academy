@@ -42,6 +42,7 @@ here.
 | Document | Purpose | Relationship |
 |---|---|---|
 | [`architecture/overview.md`](architecture/overview.md) | Solution layout, modules, dependency direction, runtime, build/test | Realizes ADR-0001, ADR-0002, ADR-0006 |
+| [`architecture/identity.md`](architecture/identity.md) | Identity schema (tables, roles) and the migration procedure | Realizes ADR-0007 |
 
 ## 2b. Architecture decision records (`docs/engineering/adr/`)
 
