@@ -29,6 +29,7 @@ we rejected, and what we put at risk"** — answerable six months later.
 | [ADR-0003](ADR-0003-ai-provider-abstraction.md) | AI provider abstraction; DeepSeek first; dev ≠ runtime AI | Accepted | 2026-12-09 |
 | [ADR-0004](ADR-0004-isolated-code-execution.md) | Isolated service for untrusted code execution | Accepted | 2026-12-09 |
 | [ADR-0005](ADR-0005-i18n-brand-theming.md) | EN-canonical i18n + centralized brand/theming | Accepted | 2026-12-09 |
+| [ADR-0006](ADR-0006-solution-layout.md) | Solution layout, project boundaries and test strategy | Accepted | 2026-12-09 |
 
 ## When an ADR is written
 

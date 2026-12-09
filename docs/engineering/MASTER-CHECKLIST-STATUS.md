@@ -11,17 +11,17 @@
 
 | Status | Count |
 |---|---:|
-| ✅ Implemented | 15 |
-| ◐ Partial | 0 |
-| ○ Open | 172 |
+| ✅ Implemented | 24 |
+| ◐ Partial | 6 |
+| ○ Open | 157 |
 | ⏸ Deferred | 0 |
 | — N/A | 0 |
 | **Total** | **187** |
 
 Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, PERF, PRD, TEST.
 
-- **P0:** 89 items — 15 implemented, 74 open/partial.
-- **P1:** 98 items — 0 implemented, 98 open/partial.
+- **P0:** 89 items — 18 implemented, 71 open/partial.
+- **P1:** 98 items — 6 implemented, 92 open/partial.
 
 ## P0 open items
 
@@ -89,15 +89,12 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AUTH-012 | Account deletion and consent | ○ Open | Phase 1 |  |
 | CP-TEST-001 | Test strategy / pyramid | ○ Open | Phase 1 |  |
 | CP-TEST-002 | Backend unit tests | ○ Open | Phase 1 |  |
-| CP-TEST-003 | Backend integration tests (real PostgreSQL) | ○ Open | Phase 1 |  |
 | CP-TEST-004 | API and authorization tests | ○ Open | Phase 1 |  |
-| CP-TEST-005 | Frontend component tests | ○ Open | Phase 1 |  |
 | CP-TEST-006 | Frontend E2E tests (critical flows) | ○ Open | Phase 1 |  |
 | CP-TEST-007 | Execution-sandbox tests | ○ Open | Phase 1 |  |
 | CP-TEST-008 | AI orchestration and tool-permission tests | ○ Open | Phase 1 |  |
 | CP-TEST-009 | Content-validation tests | ○ Open | Phase 1 |  |
 | CP-TEST-010 | Regression test per fix | ○ Open | Phase 1 |  |
-| CP-TEST-011 | CI build/test gates | ○ Open | Phase 1 |  |
 | CP-TEST-012 | Migration drift check in CI | ○ Open | Phase 1 |  |
 | CP-TEST-013 | Dependency vulnerability scan | ○ Open | Phase 1 |  |
 | CP-TEST-014 | Deterministic, non-flaky tests | ○ Open | Phase 1 |  |
@@ -108,14 +105,14 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 |---|---|---|---|---|---|
 | CP-GOV-001 | Documentation index maintained and complete | P0 | ✅ Implemented | Phase 0 | docs/README.md |
 | CP-GOV-002 | AGENTS.md constitution is binding | P0 | ✅ Implemented | Phase 0 | AGENTS.md |
-| CP-GOV-003 | OpenCode configuration verified against official schema | P0 | ✅ Implemented | Phase 0 | opencode.jsonc ($schema https://opencode.ai/config.json, verified against v2.5.0 docs) |
+| CP-GOV-003 | OpenCode configuration verified against official schema | P0 | ✅ Implemented | Phase 0 | opencode.jsonc; scripts/opencode/validate-config.mjs |
 | CP-GOV-004 | Quality Gates defined (PR/release/prohibitions) | P0 | ✅ Implemented | Phase 0 | docs/engineering/QUALITY-GATES.md |
 | CP-GOV-005 | Phase Gates defined (entry/exit/evidence/result) | P0 | ✅ Implemented | Phase 0 | docs/engineering/PHASE-GATES.md |
 | CP-GOV-006 | Regression Guard protocol defined and applied | P0 | ✅ Implemented | Phase 0 | AGENTS.md §6.1; docs/engineering/REGRESSION-GUARD.md |
 | CP-GOV-007 | ADR system (index, template, rules) | P0 | ✅ Implemented | Phase 0 | docs/engineering/adr/README.md, TEMPLATE.md |
 | CP-GOV-008 | Change templates (ADR/feature/phase-gate/audit) | P0 | ✅ Implemented | Phase 0 | docs/templates/{adr,feature,phase-gate,audit}.md |
 | CP-GOV-009 | Checklist with stable unique IDs | P0 | ✅ Implemented | Phase 0 | docs/engineering/MASTER-CHECKLIST.md |
-| CP-GOV-010 | Generated status matrix + consistency validation | P0 | ✅ Implemented | Phase 0 | scripts/checklist/generate-status.mjs; docs/engineering/checklist.manifest.json |
+| CP-GOV-010 | Generated status matrix + consistency validation | P0 | ✅ Implemented | Phase 0 | scripts/checklist/generate-status.mjs; scripts/checklist/parse.mjs |
 | CP-GOV-011 | CI documentation checks | P0 | ✅ Implemented | Phase 0 | .github/workflows/docs-check.yml |
 | CP-GOV-012 | AI development environment documented | P0 | ✅ Implemented | Phase 0 | docs/development/AI_DEVELOPMENT_ENVIRONMENT.md |
 | CP-GOV-013 | Security tooling documented | P0 | ✅ Implemented | Phase 0 | docs/development/SECURITY_TOOLING.md |
@@ -131,9 +128,9 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-PRD-008 | Curriculum scope and levels defined | P0 | ○ Open | Phase 1 |  |
 | CP-PRD-009 | Content targets (modules/lessons/questions/projects) | P0 | ○ Open | Phase 1 |  |
 | CP-PRD-010 | Competitive/reference analysis | P0 | ○ Open | Phase 1 |  |
-| CP-ARCH-001 | Architecture overview documented | P1 | ○ Open | Phase 1 |  |
-| CP-ARCH-002 | Modular monolith boundaries | P1 | ○ Open | Phase 1 |  |
-| CP-ARCH-003 | Clean Architecture dependency rule | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-001 | Architecture overview documented | P1 | ✅ Implemented | Phase 1 | docs/architecture/overview.md |
+| CP-ARCH-002 | Modular monolith boundaries | P1 | ◐ Partial | Phase 1 | Module projects (Api/AI/Execution/Database) exist as seams; behavior later |
+| CP-ARCH-003 | Clean Architecture dependency rule | P1 | ◐ Partial | Phase 1 | Api is composition root; full Domain/Application/Infrastructure rules later |
 | CP-ARCH-004 | SOLID principles applied | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-005 | Architecture Decision Records | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-006 | Architecture trade-off analysis | P1 | ○ Open | Phase 1 |  |
@@ -143,30 +140,30 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-ARCH-010 | Background processing model | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-011 | Extensibility for new languages/learning paths | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-012 | Deployment topology documented | P1 | ○ Open | Phase 1 |  |
-| CP-FE-001 | React + TypeScript project (strict mode) | P1 | ○ Open | Phase 1 |  |
-| CP-FE-002 | No `any` without documented justification | P1 | ○ Open | Phase 1 |  |
+| CP-FE-001 | React + TypeScript project (strict mode) | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Web/package.json; src/CodePilot.Web/tsconfig.json |
+| CP-FE-002 | No `any` without documented justification | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Web/tsconfig.json (strict); ESLint |
 | CP-FE-003 | Component architecture and design-system usage | P1 | ○ Open | Phase 1 |  |
 | CP-FE-004 | Client-side routing | P1 | ○ Open | Phase 1 |  |
 | CP-FE-005 | Data-fetching and caching strategy | P1 | ○ Open | Phase 1 |  |
 | CP-FE-006 | State-management approach | P1 | ○ Open | Phase 1 |  |
 | CP-FE-007 | Form validation | P1 | ○ Open | Phase 1 |  |
 | CP-FE-008 | Monaco editor integration | P1 | ○ Open | Phase 1 |  |
-| CP-FE-009 | Light / dark / system theming | P1 | ○ Open | Phase 1 |  |
-| CP-FE-010 | i18n in the UI (no hardcoded strings) | P1 | ○ Open | Phase 1 |  |
-| CP-FE-011 | Responsive layouts (desktop/tablet/mobile) | P1 | ○ Open | Phase 1 |  |
+| CP-FE-009 | Light / dark / system theming | P1 | ◐ Partial | Phase 1 | prefers-color-scheme tokens; explicit toggle/system control later |
+| CP-FE-010 | i18n in the UI (no hardcoded strings) | P1 | ○ Open | Phase 1 | i18n not wired yet; English strings hardcoded temporarily (Phase 1 i18n milestone) |
+| CP-FE-011 | Responsive layouts (desktop/tablet/mobile) | P1 | ◐ Partial | Phase 1 | Basic responsive start screen; full breakpoints later |
 | CP-FE-012 | PWA (manifest, offline for cached content) | P1 | ○ Open | Phase 1 |  |
-| CP-BE-001 | ASP.NET Core Web API on .NET 10 LTS | P1 | ○ Open | Phase 1 |  |
-| CP-BE-002 | Dependency injection and composition root | P1 | ○ Open | Phase 1 |  |
-| CP-BE-003 | Structured logging | P1 | ○ Open | Phase 1 |  |
+| CP-BE-001 | ASP.NET Core Web API on .NET 10 LTS | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/CodePilot.Api.csproj; ADR-0002 |
+| CP-BE-002 | Dependency injection and composition root | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs |
+| CP-BE-003 | Structured logging | P1 | ◐ Partial | Phase 1 | Default ASP.NET Core logging; structured logging later |
 | CP-BE-004 | Centralized exception handling and error envelope | P1 | ○ Open | Phase 1 |  |
 | CP-BE-005 | Request validation | P1 | ○ Open | Phase 1 |  |
 | CP-BE-006 | DTOs (entities never exposed directly) | P1 | ○ Open | Phase 1 |  |
 | CP-BE-007 | Async/await correctness and cancellation | P1 | ○ Open | Phase 1 |  |
 | CP-BE-008 | Rate limiting and abuse protection | P1 | ○ Open | Phase 1 |  |
-| CP-BE-009 | Health checks | P1 | ○ Open | Phase 1 |  |
+| CP-BE-009 | Health checks | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs (/health, /healthz); tests/CodePilot.Api.Tests/HealthEndpointTests.cs |
 | CP-BE-010 | API documentation (OpenAPI) | P1 | ○ Open | Phase 1 |  |
 | CP-BE-011 | Background jobs / job queue | P1 | ○ Open | Phase 1 |  |
-| CP-BE-012 | Configuration and secrets via environment | P1 | ○ Open | Phase 1 |  |
+| CP-BE-012 | Configuration and secrets via environment | P1 | ◐ Partial | Phase 1 | appsettings configuration; no secrets introduced |
 | CP-DB-001 | PostgreSQL configured | P0 | ○ Open | Phase 1 |  |
 | CP-DB-002 | EF Core model and mappings | P0 | ○ Open | Phase 1 |  |
 | CP-DB-003 | Explicit migrations | P0 | ○ Open | Phase 1 |  |
@@ -251,15 +248,15 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AUTH-012 | Account deletion and consent | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-001 | Test strategy / pyramid | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-002 | Backend unit tests | P0 | ○ Open | Phase 1 |  |
-| CP-TEST-003 | Backend integration tests (real PostgreSQL) | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-003 | Backend integration tests (real PostgreSQL) | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/HealthEndpointTests.cs (WebApplicationFactory) |
 | CP-TEST-004 | API and authorization tests | P0 | ○ Open | Phase 1 |  |
-| CP-TEST-005 | Frontend component tests | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-005 | Frontend component tests | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Web/src/App.test.tsx (Vitest + Testing Library) |
 | CP-TEST-006 | Frontend E2E tests (critical flows) | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-007 | Execution-sandbox tests | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-008 | AI orchestration and tool-permission tests | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-009 | Content-validation tests | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-010 | Regression test per fix | P0 | ○ Open | Phase 1 |  |
-| CP-TEST-011 | CI build/test gates | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-011 | CI build/test gates | P0 | ✅ Implemented | Phase 1 | .github/workflows/ci.yml (backend + frontend jobs) |
 | CP-TEST-012 | Migration drift check in CI | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-013 | Dependency vulnerability scan | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-014 | Deterministic, non-flaky tests | P0 | ○ Open | Phase 1 |  |

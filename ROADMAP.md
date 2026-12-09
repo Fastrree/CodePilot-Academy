@@ -18,12 +18,14 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending · `[!]` deferred/block
 
 ## Phase 1 — Core foundation
 
-- [ ] Initialize solution (`CodePilot.sln`) and projects (Api, AI, Execution, Database, Web)
+- [x] Initialize solution (`CodePilot.sln`) and projects (Api, AI, Execution, Database, Web)
+- [x] Frontend skeleton (React + TypeScript + Vite)
+- [x] Health-check endpoint + integration tests
+- [x] CI build/test pipeline
 - [ ] Configure PostgreSQL locally (Docker Compose) and set up first migration
 - [ ] Configure authentication (secure defaults) and API conventions
 - [ ] Build the design system (brand tokens, light/dark/system)
 - [ ] Add i18n (EN + TR) architecture
-- [ ] Establish CI build/test checks
 - [ ] Introduces first MCP integrations, verified (`docs/development/OPENCODE_SETUP.md`)
 
 ## Phase 2 — Curriculum and learning experience

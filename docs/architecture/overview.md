@@ -1,0 +1,64 @@
+# Architecture Overview
+
+**Last updated:** 2026-12-09
+**Related:** ADR-0001 (modular monolith), ADR-0002 (stack), ADR-0006 (solution
+layout), `docs/engineering/QUALITY-GATES.md`
+
+## Solution layout (Phase 1 / Milestone 1)
+
+```text
+CodePilot.sln
+├── src/
+│   ├── CodePilot.Api         ASP.NET Core Web API — composition root (net10.0)
+│   ├── CodePilot.AI          AI module seam (class library)
+│   ├── CodePilot.Execution   isolated code-execution seam (class library)
+│   ├── CodePilot.Database    data-access seam (class library)
+│   └── CodePilot.Web         React + TypeScript + Vite frontend
+└── tests/
+    └── CodePilot.Api.Tests   xUnit integration tests (WebApplicationFactory)
+```
+
+The three class libraries are **module seams**: they exist so module boundaries
+are visible in the solution graph (ADR-0001). In Milestone 1 they contain only a
+stable `Name` constant; behavior arrives in later milestones (AI: Phase 6;
+Execution: Phase 4; Database: Phase 1).
+
+## Dependency direction
+
+```text
+CodePilot.Api  ──▶  CodePilot.AI
+               ──▶  CodePilot.Database
+               ──▶  CodePilot.Execution
+```
+
+`CodePilot.Api` is the composition root: it is the only project that references
+the modules. Modules do not reference each other or the API.
+
+## Runtime
+
+- The API exposes `GET /health` (JSON: status, service, loaded modules, UTC) and
+  `GET /healthz` (health-checks middleware, plain-text `Healthy`).
+- CORS allowed origins are read from configuration (`Cors:AllowedOrigins`); the
+  development default is the Vite dev origin (`http://localhost:5173`).
+- Default local HTTP endpoint: `http://localhost:5080`.
+
+## Frontend
+
+- `src/CodePilot.Web` is a React + TypeScript + Vite application (strict TS).
+- It renders a branded start screen and shows the API status by calling
+  `/health` at `VITE_API_BASE_URL` (default `http://localhost:5080`).
+- Brand tokens (navy `#101827`, blue `#3987F6`, accent `#8CC8FF`, light
+  `#F7F9FC`) live in `src/styles/global.css`; light/dark follow the system
+  preference. i18n is not yet wired (hardcoded English strings are temporary).
+
+## Build and test
+
+| Layer | Build | Test |
+|---|---|---|
+| Backend | `dotnet build CodePilot.sln -c Release` | `dotnet test CodePilot.sln -c Release` |
+| Frontend | `npm --prefix src/CodePilot.Web run build` | `npm --prefix src/CodePilot.Web run test` |
+
+## Not yet present (later milestones)
+
+PostgreSQL/EF Core, migrations, authentication, the design system, i18n, OpenAPI,
+the AI provider abstraction, and the execution sandbox.

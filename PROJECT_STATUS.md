@@ -6,70 +6,73 @@
 
 - **Product:** CodePilot Academy
 - **Repository:** `codepilot-academy`
-- **Current phase:** Phase 0 — Repository, architecture & engineering-governance foundation
-- **Phase 0 gate:** **PASS** (after remediation; see `docs/engineering/PHASE-GATES.md`)
+- **Current phase:** Phase 1 — Core foundation
+- **Current milestone:** Phase 1 / **Milestone 1 — Solution & Project Skeleton** — **DONE**
+- **Phase 0 gate:** PASS (see `docs/engineering/PHASE-GATES.md`)
 - **Last updated:** 2026-12-09
-- **Product code:** not started (by design — Phase 0 establishes governance first)
 
 ---
 
-## Phase 0 outcome
+## Milestone 1 — Solution & Project Skeleton (2026-12-09)
 
-The governance foundation was built, independently reviewed, failed once, and was
-remediated and re-verified. Evidence: `docs/audit/2026-12-09-phase0-audit.md`.
+Delivered and verified:
 
-| # | Deliverable | Status | Evidence |
-|---:|---|---|---|
-| 1 | `AGENTS.md` constitution (Turkish) | Done | `AGENTS.md` |
-| 2 | Verified OpenCode config (`opencode.jsonc`) | Done | `opencode.jsonc`; `scripts/opencode/validate-config.mjs` |
-| 3 | `docs/README.md` canonical index | Done | `docs/README.md` |
-| 4 | Phase/Quality Gates, Regression Guard, checklist system | Done | `docs/engineering/*` |
-| 5 | ADR system (README, TEMPLATE, 5 ADRs) | Done | `docs/engineering/adr/*` |
-| 6 | Templates (ADR / feature / phase-gate / audit) | Done | `docs/templates/*` |
-| 7 | Project skills / agents / commands | Done | `.opencode/*` (6 skills, 9 agents, 5 commands) |
-| 8 | `PROJECT_STATUS.md` / `README.md` / `ROADMAP.md` | Done | root |
-| 9 | Development docs (AI env, OpenCode, security tooling, skills catalog) | Done | `docs/development/*` |
-| 10 | Checklist automation + parser guard + consistency validation | Done | `scripts/checklist/*` (187 items, 16 domains) |
-| 11 | CI docs/config gate + validator | Done | `.github/workflows/docs-check.yml`, `scripts/opencode/validate-config.mjs` |
-| 12 | Phase 0 gate report | Done | `docs/engineering/PHASE-GATES.md` |
+| Deliverable | Status | Evidence |
+|---|---|---|
+| `CodePilot.sln` + pinned SDK | Done | `CodePilot.sln`, `global.json` (10.0.401) |
+| Backend projects (Api, AI, Execution, Database) | Done | `src/CodePilot.*` |
+| Frontend skeleton (React + TS + Vite) | Done | `src/CodePilot.Web` |
+| Shared build/style standards | Done | `Directory.Build.props`, `.editorconfig` |
+| Health-check endpoint | Done | `GET /health`, `GET /healthz` in `src/CodePilot.Api/Program.cs` |
+| Branded start screen | Done | `src/CodePilot.Web/src/App.tsx`, `src/styles/global.css` |
+| Backend test project | Done | `tests/CodePilot.Api.Tests` (2 tests) |
+| Frontend test project | Done | `src/CodePilot.Web/src/App.test.tsx` (2 tests) |
+| CI build/test pipeline | Done | `.github/workflows/ci.yml` |
+| Docs & checklist updated | Done | `docs/architecture/overview.md`, `ADR-0006`, checklist manifest |
 
-## Remediation (2026-12-09)
+### Verified commands (real results)
 
-An independent audit returned **FAIL** (permission model overrode safety rules;
-checklist dropped 10 items; agent colors schema-invalid). All were fixed:
+| Command | Result |
+|---|---|
+| `dotnet build CodePilot.sln -c Release` | 0 warnings, 0 errors |
+| `dotnet test CodePilot.sln -c Release` | 2/2 passed |
+| API run + `GET /health` | 200, JSON with modules |
+| API run + `GET /healthz` | 200 `Healthy` |
+| `npm run typecheck` | clean |
+| `npm run lint` | clean |
+| `npm run test` | 2/2 passed |
+| `npm run build` | production bundle built |
 
-- Permission model hardened: agents no longer widen `read`/`shell`; secrets
-  require approval and the `secrets/` tree is a policy `deny`; force-push and
-  destructive DB commands are policy `deny`; destructive ops require approval.
-- Checklist parser fixed (`A11Y` and any digit-bearing domain parse); completeness
-  guard + test added → 187 items.
-- Real config/frontmatter validator added and wired into CI.
-- Inaccurate documentation claims corrected.
-
-Verified from the running tool (`opencode debug agents`, `opencode debug config`)
-and scripts; see `docs/engineering/PHASE-GATES.md`.
+> **Local environment note:** the machine had a stale `MSBuildSDKsPath`
+> environment variable pointing at a non-installed SDK (`10.0.201`), which broke
+> all `.NET` project evaluation (repo-independent). Clearing it
+> (`Remove-Item Env:MSBuildSDKsPath`) fixes local builds. This is a machine
+> setting, not a repository requirement; CI is unaffected.
 
 ## How to resume
 
 1. Read `AGENTS.md`, then `docs/README.md`.
 2. Read the current phase gate in `docs/engineering/PHASE-GATES.md`.
 3. Run the checks:
-   `node scripts/checklist/verify.mjs`,
-   `node scripts/checklist/generate-status.mjs --check`,
-   `node scripts/opencode/validate-config.mjs`,
-   `node scripts/docs/check-links.mjs`.
+   `dotnet build CodePilot.sln -c Release`, `dotnet test CodePilot.sln -c Release`,
+   and under `src/CodePilot.Web`: `npm run typecheck && npm run lint && npm run test && npm run build`;
+   `node scripts/checklist/verify.mjs`, `node scripts/checklist/generate-status.mjs --check`,
+   `node scripts/opencode/validate-config.mjs`, `node scripts/docs/check-links.mjs`.
 
 ## Open items / known limitations
 
 - **B-08 (owner action):** no `origin` remote is configured and the provided URL
   `https://github.com/Fastrree/CodePilot-Academy` returned 404 (unauthenticated).
-  Confirm the correct URL/access, add the remote, and push. Nothing was invented.
-- No MCP servers enabled yet (Phase 1; verified after installation).
-- CI runs documentation/config checks only; build/test gates arrive with code.
-- `docs/engineering/MASTER-CHECKLIST-STATUS.md` is generated (187 items).
+  Confirm the correct URL/access before any push.
+- **`CodePilot.Docs` (open decision):** the product spec lists a `CodePilot.Docs`
+  project; Milestone 1 kept documentation as Markdown under `docs/` and did **not**
+  create an empty project (see ADR-0006, decision 5). Confirm whether a dedicated
+  docs project (e.g. DocFX) is wanted.
+- i18n not wired yet (English strings are temporary); design-system toggle not yet
+  built; PostgreSQL/EF Core, auth, AI, and execution sandbox are later milestones.
 
 ## Next step
 
-Proceed to **Phase 1 — Core foundation** (frontend/backend init, PostgreSQL,
-migrations, authentication, design system, i18n, themes, CI), only after the owner
-approves starting Phase 1.
+Await owner approval to proceed within Phase 1 (e.g., PostgreSQL/EF Core setup and
+first migration, API conventions, design system, i18n) — or to ratify the
+`CodePilot.Docs` decision.

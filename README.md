@@ -8,32 +8,11 @@ developer — through a structured curriculum, a real in-browser C# coding
 environment, project-based learning, mastery tracking, spaced repetition, and a
 proactive AI learning companion.
 
-The initial specialization is **C# and the .NET ecosystem**. The architecture is
-designed to support additional languages and learning paths later.
+The initial specialization is **C# and the .NET ecosystem**.
 
-> **Status:** The project is in **Phase 0 — repository, architecture, and
-> engineering-governance foundation**. No product code has been written yet.
-> See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) for the live status.
-
----
-
-## What this repository is (and is not)
-
-This must become a **real, usable educational product** — not a static
-prototype, landing page, UI mockup, or a collection of disconnected demos. Every
-feature is expected to be implemented, tested, documented, and verified.
-
-Baseline technology stack:
-
-| Layer | Technology |
-|---|---|
-| Frontend | React + TypeScript + Vite + Monaco Editor |
-| Backend | ASP.NET Core Web API, C# (.NET 10 LTS) |
-| Database | PostgreSQL + Entity Framework Core (explicit migrations) |
-| Infrastructure | Docker / Docker Compose |
-| Architecture | Modular monolith + Clean Architecture |
-| AI | Provider abstraction (DeepSeek first), RAG, controlled tools |
-| Code execution | Isolated service that compiles and runs untrusted C# |
+> **Status:** Phase 0 (governance) is complete and passed independent audit.
+> Phase 1 (core foundation) is in progress — **Milestone 1 (solution & project
+> skeleton)** is done. See [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
 
 ---
 
@@ -43,46 +22,65 @@ Baseline technology stack:
 codepilot-academy/
 ├── AGENTS.md                    # AI development constitution (Turkish)
 ├── opencode.jsonc               # OpenCode project config (permissions, agents)
-├── README.md                    # This file
-├── PROJECT_STATUS.md            # Live, resumable status
-├── ROADMAP.md                   # Phased plan
-├── .opencode/
-│   ├── agents/                  # Specialized subagents
-│   ├── commands/                # Reusable slash commands
-│   └── skills/                  # On-demand project skills
+├── CodePilot.sln                # .NET solution
+├── global.json                  # Pinned .NET SDK
+├── Directory.Build.props        # Shared .NET build settings
+├── .editorconfig
+├── src/
+│   ├── CodePilot.Api            # ASP.NET Core Web API — composition root
+│   ├── CodePilot.AI             # AI module seam (later: provider abstraction, RAG)
+│   ├── CodePilot.Execution      # isolated code-execution seam (later: sandbox)
+│   ├── CodePilot.Database       # data-access seam (later: PostgreSQL + EF Core)
+│   └── CodePilot.Web            # React + TypeScript + Vite frontend
+├── tests/
+│   └── CodePilot.Api.Tests      # xUnit integration tests
 ├── docs/                        # Canonical technical documentation (English)
-│   ├── README.md                # Documentation index
-│   ├── engineering/             # Gates, checklists, ADRs
-│   ├── development/             # AI dev environment, OpenCode, security tooling
-│   ├── architecture/            # Architecture overview
-│   ├── product/                 # Vision, NFRs, acceptance criteria
-│   ├── security/                # Threat model, data inventory
-│   ├── operations/              # Deployment, runbooks, release readiness
-│   └── templates/               # ADR / feature / phase-gate / audit templates
-├── scripts/                     # Automation (checklist status, validation)
-└── .github/workflows/           # CI gates
+├── scripts/                     # Automation (checklist, config, link checks)
+└── .github/workflows/           # CI
 ```
 
----
+Architecture and module boundaries: [`docs/architecture/overview.md`](docs/architecture/overview.md).
 
-## Documentation and rules
+## Prerequisites
 
-- **Canonical technical documentation lives in [`docs/`](docs/README.md)
-  (English).** It is the single source of truth on technical matters.
-- **AI behavior rules live in [`AGENTS.md`](AGENTS.md) and `.opencode/`
-  (Turkish).** If the two ever conflict, `docs/` wins.
-- Engineering gates: [`docs/engineering/QUALITY-GATES.md`](docs/engineering/QUALITY-GATES.md)
-  and [`docs/engineering/REGRESSION-GUARD.md`](docs/engineering/REGRESSION-GUARD.md).
+- .NET SDK **10.0.401** (pinned by `global.json`; any 10.0.4xx feature band)
+- Node.js **24+** and npm 11+ (frontend)
 
-## Development environment
+## Build and test
 
-The project is developed with OpenCode. Setup, permissions, installed tools, and
-verification steps are documented under [`docs/development/`](docs/development/):
+Backend:
 
-- [`docs/development/AI_DEVELOPMENT_ENVIRONMENT.md`](docs/development/AI_DEVELOPMENT_ENVIRONMENT.md)
-- [`docs/development/OPENCODE_SETUP.md`](docs/development/OPENCODE_SETUP.md)
-- [`docs/development/SECURITY_TOOLING.md`](docs/development/SECURITY_TOOLING.md)
-- [`docs/development/SKILLS_CATALOG.md`](docs/development/SKILLS_CATALOG.md)
+```powershell
+dotnet build CodePilot.sln -c Release
+dotnet test  CodePilot.sln -c Release
+```
+
+Run the API (default `http://localhost:5080`):
+
+```powershell
+dotnet run --project src/CodePilot.Api
+# GET /health  -> JSON   ; GET /healthz -> Healthy
+```
+
+Frontend:
+
+```powershell
+cd src/CodePilot.Web
+npm install
+npm run dev        # http://localhost:5173
+npm run typecheck
+npm run lint
+npm run test
+npm run build
+```
+
+## Documentation
+
+- Canonical docs (English): [`docs/README.md`](docs/README.md)
+- AI behavior rules (Turkish): [`AGENTS.md`](AGENTS.md)
+- Engineering gates: [`docs/engineering/QUALITY-GATES.md`](docs/engineering/QUALITY-GATES.md),
+  [`docs/engineering/REGRESSION-GUARD.md`](docs/engineering/REGRESSION-GUARD.md)
+- Development environment: [`docs/development/`](docs/development/)
 
 ## Ground rules (short version)
 

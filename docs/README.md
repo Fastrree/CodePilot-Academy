@@ -37,7 +37,13 @@ here.
 | [`engineering/adr/README.md`](engineering/adr/README.md) | ADR index and authoring rules | Governs `engineering/adr/ADR-*.md` |
 | [`engineering/adr/TEMPLATE.md`](engineering/adr/TEMPLATE.md) | Canonical ADR template | Canonical form of `templates/adr.md` |
 
-## 2. Architecture decision records (`docs/engineering/adr/`)
+## 2. Architecture (`docs/architecture/`)
+
+| Document | Purpose | Relationship |
+|---|---|---|
+| [`architecture/overview.md`](architecture/overview.md) | Solution layout, modules, dependency direction, runtime, build/test | Realizes ADR-0001, ADR-0002, ADR-0006 |
+
+## 2b. Architecture decision records (`docs/engineering/adr/`)
 
 | Document | Purpose | Relationship |
 |---|---|---|
@@ -46,6 +52,7 @@ here.
 | [`adr/ADR-0003-ai-provider-abstraction.md`](engineering/adr/ADR-0003-ai-provider-abstraction.md) | Provider abstraction; DeepSeek first; runtime ≠ dev AI | Constrains AI module |
 | [`adr/ADR-0004-isolated-code-execution.md`](engineering/adr/ADR-0004-isolated-code-execution.md) | Isolated execution service for untrusted C# | Security-critical |
 | [`adr/ADR-0005-i18n-and-brand.md`](engineering/adr/ADR-0005-i18n-brand-theming.md) | EN-canonical i18n + centralized brand/theming | Cross-cutting UI |
+| [`adr/ADR-0006-solution-layout.md`](engineering/adr/ADR-0006-solution-layout.md) | Solution layout, project boundaries and test strategy | Realizes ADR-0001/0002 |
 
 ## 3. Product (`docs/product/`)
 
