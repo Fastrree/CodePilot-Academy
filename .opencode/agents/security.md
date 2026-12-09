@@ -3,15 +3,6 @@ description: Güvenlik incelemesi için kullanılır. READ-ONLY çalışır; hi�
 mode: subagent
 color: red
 permissions:
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
   - action: edit
     resource: "*"
     effect: deny
@@ -40,22 +31,7 @@ permissions:
     resource: "grep *"
     effect: allow
   - action: shell
-    resource: "findstr *"
-    effect: allow
-  - action: shell
-    resource: "find *"
-    effect: allow
-  - action: shell
-    resource: "ls *"
-    effect: allow
-  - action: shell
-    resource: "dir *"
-    effect: allow
-  - action: shell
-    resource: "cat *"
-    effect: allow
-  - action: shell
-    resource: "type *"
+    resource: "Select-String*"
     effect: allow
   - action: shell
     resource: "Get-ChildItem*"
@@ -63,24 +39,9 @@ permissions:
   - action: shell
     resource: "Get-Content*"
     effect: allow
-  - action: shell
-    resource: "Select-String*"
-    effect: allow
-  - action: shell
-    resource: "wc *"
-    effect: allow
   - action: subagent
     resource: "*"
-    effect: allow
-  - action: skill
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
-  - action: websearch
-    resource: "*"
-    effect: allow
+    effect: deny
   - action: external_directory
     resource: "*"
     effect: deny

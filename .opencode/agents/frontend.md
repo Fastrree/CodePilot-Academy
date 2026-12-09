@@ -3,15 +3,6 @@ description: React + TypeScript frontend implementasyonu için kullanılır. Bil
 mode: subagent
 color: cyan
 permissions:
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
   - action: edit
     resource: "*"
     effect: deny
@@ -21,27 +12,9 @@ permissions:
   - action: edit
     resource: "tests/frontend/**"
     effect: allow
-  - action: shell
-    resource: "*"
-    effect: allow
-  - action: shell
-    resource: "git push*"
-    effect: ask
-  - action: shell
-    resource: "git reset*"
-    effect: ask
   - action: subagent
     resource: "*"
-    effect: allow
-  - action: skill
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
-  - action: websearch
-    resource: "*"
-    effect: allow
+    effect: deny
   - action: external_directory
     resource: "*"
     effect: deny

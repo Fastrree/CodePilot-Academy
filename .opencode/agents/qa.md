@@ -3,48 +3,21 @@ description: Testleri çalıştırmak, tekrarlanabilir kanıt üretmek ve hatala
 mode: subagent
 color: orange
 permissions:
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
   - action: edit
     resource: "*"
     effect: deny
   - action: edit
-    resource: "docs/**"
+    resource: "tests/**"
     effect: allow
   - action: edit
     resource: "test-results/**"
     effect: allow
-  - action: shell
-    resource: "*"
+  - action: edit
+    resource: "docs/**"
     effect: allow
-  - action: shell
-    resource: "git push*"
-    effect: ask
-  - action: shell
-    resource: "rm -rf*"
-    effect: ask
-  - action: shell
-    resource: "Remove-Item*"
-    effect: ask
   - action: subagent
     resource: "*"
-    effect: allow
-  - action: skill
-    resource: "*"
-    effect: allow
-  - action: webfetch
-    resource: "*"
-    effect: allow
-  - action: websearch
-    resource: "*"
-    effect: allow
+    effect: deny
   - action: external_directory
     resource: "*"
     effect: deny

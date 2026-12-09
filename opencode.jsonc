@@ -1,86 +1,116 @@
 {
   // CodePilot Academy — OpenCode proje yapılandırması (OpenCode v2.5.0)
-  // Şema doğrulaması: https://opencode.ai/config.json
-  // Not: Bu dosya proje kapsamındadır; kullanıcı-global yapılandırmayı değiştirmez.
+  // Şema: https://opencode.ai/config.json
+  //
+  // İZİN KURALI: `permissions` SIRALI çalışır ve SON eşleşen kural kazanır.
+  // Etkin sıra: [OpenCode varsayılanları] + [bu global kurallar] + [ajan kuralları].
+  // Bu nedenle ajan dosyaları global kuralları GENİŞLETMEMELİDİR: bir ajanın
+  // `read * allow` veya `shell * allow` eklemesi aşağıdaki korumaları ezer.
+  // (Doğrulama: scripts/opencode/validate-config.mjs bunu hata olarak yakalar.)
   "$schema": "https://opencode.ai/config.json",
 
-  // Koordinatör birincil ajan. Uzman ajanlar (.opencode/agents/*) subagent olarak çağrılır.
   "default_agent": "lead",
 
-  // İZİNLER — en az yetki. Kurallar SIRALI çalışır; SON eşleşen kural kazanır.
-  // Bu nedenle geniş kurallar önce, istisnalar sonra yazılır.
   "permissions": [
-    // Okuma / arama / düzenleme: yerel proje işi serbest.
+    // --- Proje içi okuma/arama/düzenleme: serbest ---
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "glob", "resource": "*", "effect": "allow" },
     { "action": "grep", "resource": "*", "effect": "allow" },
     { "action": "edit", "resource": "*", "effect": "allow" },
 
-    // Skill / subagent / web: serbest.
+    // --- Araçlar ---
     { "action": "skill", "resource": "*", "effect": "allow" },
     { "action": "subagent", "resource": "*", "effect": "allow" },
     { "action": "webfetch", "resource": "*", "effect": "allow" },
     { "action": "websearch", "resource": "*", "effect": "allow" },
     { "action": "question", "resource": "*", "effect": "allow" },
 
-    // Proje dışı dizinler: onay iste (varsayılan davranışı açıkça belirtir).
+    // --- Proje dışı dizin: onay iste ---
     { "action": "external_directory", "resource": "*", "effect": "ask" },
 
-    // Secret ve env dosyaları: sınırla.
-    { "action": "read", "resource": "**/secrets/**", "effect": "deny" },
-    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    // --- Secret'lar (genel kural; sert garanti politikada) ---
+    // .env: onay iste (master prompt: "secret/credential erişimi → onay").
+    // Ayrılmış `secrets/` klasörü: politikada HARD DENY (aşağıda).
     { "action": "read", "resource": "*.env", "effect": "ask" },
     { "action": "read", "resource": "*.env.*", "effect": "ask" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
 
-    // Shell: varsayılan olarak onay iste; rutin geliştirme komutlarını serbest bırak.
+    // --- Shell varsayılanı: onay iste ---
     { "action": "shell", "resource": "*", "effect": "ask" },
 
-    // Rutin Git inceleme.
+    // Rutin, yıkıcı olmayan Git.
     { "action": "shell", "resource": "git status *", "effect": "allow" },
     { "action": "shell", "resource": "git diff *", "effect": "allow" },
     { "action": "shell", "resource": "git log *", "effect": "allow" },
     { "action": "shell", "resource": "git show *", "effect": "allow" },
     { "action": "shell", "resource": "git branch *", "effect": "allow" },
     { "action": "shell", "resource": "git add *", "effect": "allow" },
-    { "action": "shell", "resource": "git commit *", "effect": "allow" },
+    // ... ama dal silme/yeniden adlandırma onay ister (aşağıda).
 
-    // Build / test / lint (backend + frontend).
-    { "action": "shell", "resource": "dotnet *", "effect": "allow" },
-    { "action": "shell", "resource": "npm *", "effect": "allow" },
-    { "action": "shell", "resource": "pnpm *", "effect": "allow" },
-    { "action": "shell", "resource": "npx *", "effect": "allow" },
-    { "action": "shell", "resource": "node *", "effect": "allow" },
-    { "action": "shell", "resource": "eslint *", "effect": "allow" },
-    { "action": "shell", "resource": "tsc *", "effect": "allow" },
-    { "action": "shell", "resource": "vite *", "effect": "allow" },
+    // Build / test / lint (dar komutlar; blanket `dotnet *`/`npm *` YOK).
+    { "action": "shell", "resource": "dotnet restore *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet build *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet test *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet format *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet sln *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet list *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet tool restore*", "effect": "allow" },
+    { "action": "shell", "resource": "npm ci*", "effect": "allow" },
+    { "action": "shell", "resource": "npm test *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run build *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run lint *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run typecheck *", "effect": "allow" },
 
-    // Docker: yerel geliştirme için onay iste (sandbox yapılandırması kritik).
-    { "action": "shell", "resource": "docker compose *", "effect": "ask" },
-    { "action": "shell", "resource": "docker *", "effect": "ask" },
+    // Keyfi yürütme vektörleri: önce onay (sonra dar istisnalar).
+    { "action": "shell", "resource": "node *", "effect": "ask" },
+    { "action": "shell", "resource": "node scripts/*", "effect": "allow" },
+    { "action": "shell", "resource": "npx *", "effect": "ask" },
+    { "action": "shell", "resource": "npx tsc *", "effect": "allow" },
+    { "action": "shell", "resource": "npx eslint *", "effect": "allow" },
+    { "action": "shell", "resource": "npm install *", "effect": "ask" },
+    { "action": "shell", "resource": "npm i *", "effect": "ask" },
+    { "action": "shell", "resource": "pnpm *", "effect": "ask" },
 
-    // Push / merge / silme: onay iste.
+    // --- Onay gerektiren yıkıcı/hassas işlemler ---
+    { "action": "shell", "resource": "git commit *", "effect": "ask" },
+    { "action": "shell", "resource": "git reset *", "effect": "ask" },
+    { "action": "shell", "resource": "git clean *", "effect": "ask" },
     { "action": "shell", "resource": "git push *", "effect": "ask" },
-    { "action": "shell", "resource": "gh pr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "git branch -D *", "effect": "ask" },
+    { "action": "shell", "resource": "git branch -d *", "effect": "ask" },
+    { "action": "shell", "resource": "git branch -m *", "effect": "ask" },
+    { "action": "shell", "resource": "git branch -M *", "effect": "ask" },
     { "action": "shell", "resource": "gh pr create *", "effect": "ask" },
+    { "action": "shell", "resource": "gh pr merge *", "effect": "ask" },
     { "action": "shell", "resource": "rm *", "effect": "ask" },
     { "action": "shell", "resource": "Remove-Item *", "effect": "ask" },
-
-    // Yasak: force-push ve yıkıcı veritabanı işlemleri.
-    { "action": "shell", "resource": "git push --force *", "effect": "deny" },
-    { "action": "shell", "resource": "git push -f *", "effect": "deny" },
-    { "action": "shell", "resource": "*drop database *", "effect": "deny" },
-    { "action": "shell", "resource": "*DROP DATABASE *", "effect": "deny" }
+    { "action": "shell", "resource": "docker *", "effect": "ask" },
+    { "action": "shell", "resource": "psql *", "effect": "ask" },
+    { "action": "shell", "resource": "dotnet ef *", "effect": "ask" }
   ],
 
-  // MCP sunucuları — yalnızca ihtiyaç doğduğunda etkinleştirilir ve doğrulanır.
-  // Aşağıdaki blok yorumdadır; kurulum ve doğrulama: docs/development/OPENCODE_SETUP.md
+  // SERT YASAKLAR: politikalar izinlerden ve AJAN KURALLARINDAN SONRA uygulanır;
+  // bir ajanın `ask`/allow kuralı bunları EZEMEZ. (Resmî /docs/policies, v2.5.0)
+  "policies": [
+    { "action": "tool.use", "resource": "shell:git push*--force*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push*-f *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push *+*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*drop database *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*DROP DATABASE*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*Drop Database*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:dropdb *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:dotnet ef database drop*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*secrets/**", "effect": "deny" }
+  ],
+
+  // MCP — yalnızca ihtiyaç doğduğunda ve doğrulandıktan sonra etkinleştirilir.
+  // Kurulum: docs/development/OPENCODE_SETUP.md
   // "mcp": {
   //   "servers": {
   //     "playwright": { "type": "local", "command": ["npx", "-y", "@playwright/mcp@latest"] }
   //   }
   // },
 
-  // Gürültülü dizinleri izleme ve bağlamdan çıkar.
   "watcher": {
     "ignore": [
       "node_modules/**",
