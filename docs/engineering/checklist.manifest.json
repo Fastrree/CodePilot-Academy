@@ -33,6 +33,16 @@
     "CP-BE-003": { "status": "Partial", "note": "Default ASP.NET Core logging; structured logging later" },
     "CP-BE-009": { "status": "Implemented", "evidence": "src/CodePilot.Api/Program.cs (/health, /healthz incl. DB check); tests/CodePilot.Api.Tests/*" },
     "CP-BE-012": { "status": "Partial", "note": "Connection string from environment (fail-fast); no secret store/rotation yet" },
+    "CP-BE-008": { "status": "Implemented", "evidence": "src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs; tests/CodePilot.Api.Tests/RateLimitTests.cs" },
+
+    "CP-AUTH-001": { "status": "Implemented", "evidence": "src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs, AuthLoginTests.cs, AuthSessionTests.cs" },
+    "CP-AUTH-003": { "status": "Implemented", "evidence": "ASP.NET Core Identity PBKDF2 hashing; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs" },
+    "CP-AUTH-004": { "status": "Implemented", "evidence": "src/CodePilot.Api/Identity/ApiIdentityExtensions.cs; tests/CodePilot.Api.Tests/CookieTests.cs" },
+    "CP-AUTH-005": { "status": "Partial", "note": "RequireAuthorization on /me and logout; global deny-by-default fallback policy in M3.7" },
+    "CP-AUTH-006": { "status": "Partial", "note": "Roles defined; new users get learner only; policy enforcement in M3.7" },
+    "CP-AUTH-008": { "status": "Implemented", "evidence": "src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs; AuthLoginTests (lockout)" },
+    "CP-AUTH-009": { "status": "Partial", "note": "CSRF (antiforgery) implemented; XSS/SQLi/SSRF/traversal via framework and later reviews" },
+    "CP-AUTH-011": { "status": "Partial", "note": "Identity logs auth events; dedicated audit log table later" },
 
     "CP-DB-001": { "status": "Implemented", "evidence": "docker-compose.yml; src/CodePilot.Database (Npgsql); ADR-0007" },
     "CP-DB-002": { "status": "Partial", "note": "EF Core model + mappings for schema_info and Identity (ApplicationUser/roles); product domain model later" },

@@ -24,7 +24,8 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending · `[!]` deferred/block
 - [x] CI build/test pipeline
 - [x] PostgreSQL + EF Core foundation, first migration, database health check
 - [x] API foundations/conventions (`/api/v1`, ProblemDetails, validation, correlation, localization, OpenAPI)
-- [ ] Configure authentication endpoints and authorization (secure defaults)
+- [x] Authentication endpoints (register/login/logout/me) with cookie session and CSRF
+- [ ] Authorization policy framework and default-deny fallback (M3.7)
 - [ ] Build the design system (brand tokens, light/dark/system)
 - [ ] Add i18n (EN + TR) architecture
 - [ ] Introduces first MCP integrations, verified (`docs/development/OPENCODE_SETUP.md`)

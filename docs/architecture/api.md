@@ -96,8 +96,10 @@ Example (validation 400):
 5. `UseCors()`
 6. Endpoints (`/health`, `/healthz`, `/api/v1`, OpenAPI)
 
-## Not in this milestone
+## Authentication endpoints
 
-Registration, login, logout, password reset, and authentication/authorization
-endpoints are implemented in later steps. No partially working authentication flow is
-in place.
+Cookie-based authentication (registration, login, logout, current user, antiforgery
+bootstrap) is implemented in Milestone 3.4. See
+[`authentication.md`](authentication.md) for the endpoints, cookie configuration and
+the CSRF client sequence. Password reset, email verification, MFA, OAuth and
+JWT/refresh remain out of scope.

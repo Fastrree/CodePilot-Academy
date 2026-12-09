@@ -11,17 +11,17 @@
 
 | Status | Count |
 |---|---:|
-| ✅ Implemented | 30 |
-| ◐ Partial | 10 |
-| ○ Open | 147 |
+| ✅ Implemented | 35 |
+| ◐ Partial | 14 |
+| ○ Open | 138 |
 | ⏸ Deferred | 0 |
 | — N/A | 0 |
 | **Total** | **187** |
 
 Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, PERF, PRD, TEST.
 
-- **P0:** 89 items — 20 implemented, 69 open/partial.
-- **P1:** 98 items — 10 implemented, 88 open/partial.
+- **P0:** 89 items — 24 implemented, 65 open/partial.
+- **P1:** 98 items — 11 implemented, 87 open/partial.
 
 ## P0 open items
 
@@ -73,17 +73,13 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AI-012 | Usage/cost tracking and rate limits | ○ Open | Phase 6 |  |
 | CP-AI-013 | Privacy controls and data minimization | ○ Open | Phase 6 |  |
 | CP-AI-014 | AI evaluation suite (not self-graded only) | ○ Open | Phase 6 |  |
-| CP-AUTH-001 | Registration / login / logout | ○ Open | Phase 1 |  |
 | CP-AUTH-002 | Password reset and email verification | ○ Open | Phase 1 |  |
-| CP-AUTH-003 | Secure password hashing | ○ Open | Phase 1 |  |
-| CP-AUTH-004 | Secure session management | ○ Open | Phase 1 |  |
-| CP-AUTH-005 | Server-side authorization | ○ Open | Phase 1 |  |
-| CP-AUTH-006 | Role separation (learner/editor/admin) | ○ Open | Phase 1 |  |
+| CP-AUTH-005 | Server-side authorization | ◐ Partial | Phase 1 | RequireAuthorization on /me and logout; global deny-by-default fallback policy in M3.7 |
+| CP-AUTH-006 | Role separation (learner/editor/admin) | ◐ Partial | Phase 1 | Roles defined; new users get learner only; policy enforcement in M3.7 |
 | CP-AUTH-007 | Cross-user data isolation | ○ Open | Phase 1 |  |
-| CP-AUTH-008 | Brute-force protection and rate limiting | ○ Open | Phase 1 |  |
-| CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | ○ Open | Phase 1 |  |
+| CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | ◐ Partial | Phase 1 | CSRF (antiforgery) implemented; XSS/SQLi/SSRF/traversal via framework and later reviews |
 | CP-AUTH-010 | Secret management | ○ Open | Phase 1 |  |
-| CP-AUTH-011 | Audit logging | ○ Open | Phase 1 |  |
+| CP-AUTH-011 | Audit logging | ◐ Partial | Phase 1 | Identity logs auth events; dedicated audit log table later |
 | CP-AUTH-012 | Account deletion and consent | ○ Open | Phase 1 |  |
 | CP-TEST-001 | Test strategy / pyramid | ○ Open | Phase 1 |  |
 | CP-TEST-002 | Backend unit tests | ○ Open | Phase 1 |  |
@@ -157,7 +153,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-BE-005 | Request validation | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Validation/ValidationFilter.cs; tests/CodePilot.Api.Tests/ValidationTests.cs |
 | CP-BE-006 | DTOs (entities never exposed directly) | P1 | ○ Open | Phase 1 |  |
 | CP-BE-007 | Async/await correctness and cancellation | P1 | ○ Open | Phase 1 |  |
-| CP-BE-008 | Rate limiting and abuse protection | P1 | ○ Open | Phase 1 |  |
+| CP-BE-008 | Rate limiting and abuse protection | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs; tests/CodePilot.Api.Tests/RateLimitTests.cs |
 | CP-BE-009 | Health checks | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs (/health, /healthz incl. DB check); tests/CodePilot.Api.Tests/* |
 | CP-BE-010 | API documentation (OpenAPI) | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs (AddOpenApi/MapOpenApi → /openapi/v1.json) |
 | CP-BE-011 | Background jobs / job queue | P1 | ○ Open | Phase 1 |  |
@@ -232,17 +228,17 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AI-012 | Usage/cost tracking and rate limits | P0 | ○ Open | Phase 6 |  |
 | CP-AI-013 | Privacy controls and data minimization | P0 | ○ Open | Phase 6 |  |
 | CP-AI-014 | AI evaluation suite (not self-graded only) | P0 | ○ Open | Phase 6 |  |
-| CP-AUTH-001 | Registration / login / logout | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-001 | Registration / login / logout | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs, AuthLoginTests.cs, AuthSessionTests.cs |
 | CP-AUTH-002 | Password reset and email verification | P0 | ○ Open | Phase 1 |  |
-| CP-AUTH-003 | Secure password hashing | P0 | ○ Open | Phase 1 |  |
-| CP-AUTH-004 | Secure session management | P0 | ○ Open | Phase 1 |  |
-| CP-AUTH-005 | Server-side authorization | P0 | ○ Open | Phase 1 |  |
-| CP-AUTH-006 | Role separation (learner/editor/admin) | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-003 | Secure password hashing | P0 | ✅ Implemented | Phase 1 | ASP.NET Core Identity PBKDF2 hashing; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs |
+| CP-AUTH-004 | Secure session management | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Identity/ApiIdentityExtensions.cs; tests/CodePilot.Api.Tests/CookieTests.cs |
+| CP-AUTH-005 | Server-side authorization | P0 | ◐ Partial | Phase 1 | RequireAuthorization on /me and logout; global deny-by-default fallback policy in M3.7 |
+| CP-AUTH-006 | Role separation (learner/editor/admin) | P0 | ◐ Partial | Phase 1 | Roles defined; new users get learner only; policy enforcement in M3.7 |
 | CP-AUTH-007 | Cross-user data isolation | P0 | ○ Open | Phase 1 |  |
-| CP-AUTH-008 | Brute-force protection and rate limiting | P0 | ○ Open | Phase 1 |  |
-| CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-008 | Brute-force protection and rate limiting | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs; AuthLoginTests (lockout) |
+| CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | P0 | ◐ Partial | Phase 1 | CSRF (antiforgery) implemented; XSS/SQLi/SSRF/traversal via framework and later reviews |
 | CP-AUTH-010 | Secret management | P0 | ○ Open | Phase 1 |  |
-| CP-AUTH-011 | Audit logging | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-011 | Audit logging | P0 | ◐ Partial | Phase 1 | Identity logs auth events; dedicated audit log table later |
 | CP-AUTH-012 | Account deletion and consent | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-001 | Test strategy / pyramid | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-002 | Backend unit tests | P0 | ○ Open | Phase 1 |  |

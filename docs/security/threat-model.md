@@ -70,6 +70,24 @@
 | User data isolation | Server-side checks; deny by default; dedicated tests |
 | Secrets | Server-side only; scanning; rotation |
 
+## 4b. Authentication controls (Milestone 3.4)
+
+| Threat | Control |
+|---|---|
+| Credential stuffing / brute force | Per-IP rate limiting on login/register (`429`) + Identity lockout (5 failures → 15 min) |
+| Account enumeration | Uniform registration acknowledgement; uniform `401` login failure (invalid password / unknown account / locked) |
+| CSRF on cookie session | Antiforgery double-submit (cookie + `X-CSRF-TOKEN` header) on login and logout |
+| Session/token theft (XSS) | `HttpOnly` cookie (not readable by JS); no tokens in browser storage; `Secure` + `SameSite` |
+| Cookie interception | `Secure` in production (HTTPS required); `SameSite=Lax` by default |
+| Password compromise | Identity hashing (PBKDF2); passwords never logged or returned |
+| Sensitive-field leakage | `/me` returns only `userId`, `email`, `displayName`, `preferredLanguage`, `roles` |
+| Timing oracle | Identity performs a dummy hash for unknown accounts (`SignInManager`) |
+
+Deferred to later milestones: JWT/refresh, email verification, password reset, MFA,
+OAuth, and the full role/permission policy framework (M3.7). **Default-deny
+authorization direction:** all future API endpoints require authorization unless
+explicitly public; the global fallback policy is added in M3.7.
+
 ## 5. Out of scope / limits
 
 - Third-party providers' internal infrastructure is not assessed; the integration

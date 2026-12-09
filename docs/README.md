@@ -44,6 +44,7 @@ here.
 | [`architecture/overview.md`](architecture/overview.md) | Solution layout, modules, dependency direction, runtime, build/test | Realizes ADR-0001, ADR-0002, ADR-0006 |
 | [`architecture/identity.md`](architecture/identity.md) | Identity schema (tables, roles) and the migration procedure | Realizes ADR-0007 |
 | [`architecture/api.md`](architecture/api.md) | API conventions: versioning, errors, validation, correlation, localization, OpenAPI | Foundation for Identity endpoints |
+| [`architecture/authentication.md`](architecture/authentication.md) | Cookie authentication: endpoints, cookie/CSRF configuration, flows | Realizes ADR-0008 |
 
 ## 2b. Architecture decision records (`docs/engineering/adr/`)
 
@@ -56,6 +57,7 @@ here.
 | [`adr/ADR-0005-i18n-and-brand.md`](engineering/adr/ADR-0005-i18n-brand-theming.md) | EN-canonical i18n + centralized brand/theming | Cross-cutting UI |
 | [`adr/ADR-0006-solution-layout.md`](engineering/adr/ADR-0006-solution-layout.md) | Solution layout, project boundaries and test strategy | Realizes ADR-0001/0002 |
 | [`adr/ADR-0007-database-access-and-migrations.md`](engineering/adr/ADR-0007-database-access-and-migrations.md) | Database access, connection strings and migration policy | Security-critical |
+| [`adr/ADR-0008-authentication-architecture.md`](engineering/adr/ADR-0008-authentication-architecture.md) | Authentication, session and CSRF architecture | Security-critical |
 
 ## 3. Product (`docs/product/`)
 
