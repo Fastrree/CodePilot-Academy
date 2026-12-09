@@ -1,6 +1,8 @@
 using CodePilot.Api.Endpoints;
 using CodePilot.Api.ErrorHandling;
+using CodePilot.Api.Identity;
 using CodePilot.Api.Middleware;
+using CodePilot.Api.RateLimiting;
 using CodePilot.AI;
 using CodePilot.Database;
 using CodePilot.Execution;
@@ -29,7 +31,8 @@ builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy => policy
         .WithOrigins(allowedOrigins)
         .AllowAnyHeader()
-        .AllowAnyMethod());
+        .AllowAnyMethod()
+        .AllowCredentials());
 });
 
 builder.Services.AddDbContext<CodePilotDbContext>(options => options.UseNpgsql(connectionString));
@@ -59,13 +62,20 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 // OpenAPI documentation for the versioned API (/openapi/v1.json).
 builder.Services.AddOpenApi();
 
+// Identity + cookie authentication + antiforgery, and per-IP rate limiting.
+builder.Services.AddApiIdentity(builder.Configuration, builder.Environment);
+builder.Services.AddApiRateLimiting(builder.Configuration);
+
 var app = builder.Build();
 
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseRequestLocalization();
+app.UseRateLimiter();
 app.UseCors();
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Liveness endpoint: process is up. Deliberately does NOT touch the database.
 app.MapGet("/health", () => Results.Ok(new
@@ -81,6 +91,7 @@ app.MapGet("/health", () => Results.Ok(new
 app.MapHealthChecks("/healthz");
 
 app.MapApiV1();
+app.MapAuthEndpoints();
 app.MapFaultInjection(app.Configuration);
 app.MapOpenApi();
 
