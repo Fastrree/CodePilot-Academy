@@ -15,8 +15,7 @@ internal static class TestConnectionStrings
 
 /// <summary>
 /// A <see cref="FactAttribute"/> reported as skipped (not failed) when no test
-/// database is configured. This keeps the always-on suite green locally, while the
-/// integration tests run in CI where <c>CODEPILOT_TEST_POSTGRES</c> is set.
+/// database is configured.
 /// </summary>
 public sealed class DatabaseFactAttribute : FactAttribute
 {
@@ -33,6 +32,24 @@ internal static class TestApp
 {
     /// <summary>Builds the API host with an explicit connection string override.</summary>
     public static WebApplicationFactory<Program> Create(string connectionString) =>
+        Create(connectionString, environment: null);
+
+    /// <summary>Builds the API host with an explicit connection string, environment and settings.</summary>
+    public static WebApplicationFactory<Program> Create(
+        string connectionString,
+        string? environment,
+        IDictionary<string, string?>? settings = null) =>
         new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
-            builder.UseSetting("ConnectionStrings:CodePilot", connectionString));
+        {
+            builder.UseSetting("ConnectionStrings:CodePilot", connectionString);
+            if (environment is not null)
+            {
+                builder.UseEnvironment(environment);
+            }
+
+            foreach (var (key, value) in settings ?? new Dictionary<string, string?>())
+            {
+                builder.UseSetting(key, value);
+            }
+        });
 }
