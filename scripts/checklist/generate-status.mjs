@@ -3,24 +3,25 @@
  * CodePilot Academy — checklist status generator & consistency validator.
  *
  * Reads the canonical master checklist (human-authored) and a machine-readable
- * manifest (status/priority/phase/evidence), validates they are consistent, and
- * generates MASTER-CHECKLIST-STATUS.md.
+ * manifest (status/priority/phase/evidence), validates consistency, and generates
+ * MASTER-CHECKLIST-STATUS.md.
  *
  * Usage:
  *   node scripts/checklist/generate-status.mjs           # generate the status file
  *   node scripts/checklist/generate-status.mjs --check    # validate only, exit 1 on error
  *
  * Consistency rules enforced:
- *   - every master Checklist ID is unique;
+ *   - every checkbox line in the master list parses (no silent drops);
+ *   - every checklist ID is unique;
  *   - every manifest key exists in the master list (no orphans);
  *   - status is one of the allowed values;
- *   - 'Implemented' requires non-empty evidence;
- *   - 'N/A' requires a non-empty note;
+ *   - 'Implemented' requires non-empty evidence; 'N/A' requires a non-empty note;
  *   - priority is one of P0/P1/P2.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { parseChecklist } from "./parse.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
@@ -52,29 +53,9 @@ const DOMAIN_DEFAULT = {
 
 const errors = [];
 const master = readFileSync(MASTER, "utf8");
-const lines = master.split(/\r?\n/);
-
-const sectionRe = /^## \d+\.\s+(.+?)\s*\(`([A-Z]{2,5})`\)\s*$/;
-const itemRe = /^- \[[ x]\] \*\*(CP-[A-Z]{2,5}-\d{3})\*\*\s+(.+?)\s*$/;
-
-const items = [];
-const seen = new Set();
-let currentSection = null;
-
-for (const line of lines) {
-  const s = line.match(sectionRe);
-  if (s) {
-    currentSection = s[2];
-    continue;
-  }
-  const m = line.match(itemRe);
-  if (m) {
-    const [, id, title] = m;
-    if (seen.has(id)) errors.push(`Duplicate checklist ID: ${id}`);
-    seen.add(id);
-    items.push({ id, title, domain: id.split("-")[1], section: currentSection });
-  }
-}
+const { items, errors: parseErrors } = parseChecklist(master);
+errors.push(...parseErrors);
+const seen = new Set(items.map((i) => i.id));
 
 if (items.length === 0) errors.push("No checklist items parsed from the master list.");
 
@@ -88,12 +69,8 @@ try {
 const manifestItems = manifest.items || {};
 for (const [id, entry] of Object.entries(manifestItems)) {
   if (!seen.has(id)) errors.push(`Manifest entry not in master list (orphan): ${id}`);
-  if (entry.status && !STATUSES.includes(entry.status)) {
-    errors.push(`${id}: invalid status '${entry.status}'`);
-  }
-  if (entry.priority && !PRIORITIES.includes(entry.priority)) {
-    errors.push(`${id}: invalid priority '${entry.priority}'`);
-  }
+  if (entry.status && !STATUSES.includes(entry.status)) errors.push(`${id}: invalid status '${entry.status}'`);
+  if (entry.priority && !PRIORITIES.includes(entry.priority)) errors.push(`${id}: invalid priority '${entry.priority}'`);
   if (entry.status === "Implemented" && !(entry.evidence && entry.evidence.trim())) {
     errors.push(`${id}: 'Implemented' requires non-empty evidence`);
   }
@@ -125,9 +102,10 @@ const p0 = rows.filter((r) => r.priority === "P0");
 const p0Open = p0.filter((r) => r.status !== "Implemented");
 const p1 = rows.filter((r) => r.priority === "P1");
 const p1Open = p1.filter((r) => r.status !== "Implemented");
+const domains = [...new Set(rows.map((r) => r.domain))].sort();
 
 if (process.argv.includes("--check")) {
-  console.log(`Checklist consistency OK: ${rows.length} items, ${Object.keys(manifestItems).length} manifest entries.`);
+  console.log(`Checklist consistency OK: ${rows.length} items across ${domains.length} domains (${domains.join(", ")}).`);
   console.log(`Counts: ${JSON.stringify(counts)}`);
   console.log(`P0 open: ${p0Open.length}/${p0.length}; P1 open: ${p1Open.length}/${p1.length}`);
   process.exit(0);
@@ -150,6 +128,8 @@ out.push("| Status | Count |");
 out.push("|---|---:|");
 for (const s of STATUSES) out.push(`| ${icon[s]} ${s} | ${counts[s]} |`);
 out.push(`| **Total** | **${rows.length}** |`);
+out.push("");
+out.push(`Domains (${domains.length}): ${domains.join(", ")}.`);
 out.push("");
 out.push(`- **P0:** ${p0.length} items — ${p0.length - p0Open.length} implemented, ${p0Open.length} open/partial.`);
 out.push(`- **P1:** ${p1.length} items — ${p1.length - p1Open.length} implemented, ${p1Open.length} open/partial.`);

@@ -13,13 +13,15 @@
 |---|---:|
 | ✅ Implemented | 15 |
 | ◐ Partial | 0 |
-| ○ Open | 162 |
+| ○ Open | 172 |
 | ⏸ Deferred | 0 |
 | — N/A | 0 |
-| **Total** | **177** |
+| **Total** | **187** |
+
+Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, PERF, PRD, TEST.
 
 - **P0:** 89 items — 15 implemented, 74 open/partial.
-- **P1:** 88 items — 0 implemented, 88 open/partial.
+- **P1:** 98 items — 0 implemented, 98 open/partial.
 
 ## P0 open items
 
@@ -261,6 +263,16 @@
 | CP-TEST-012 | Migration drift check in CI | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-013 | Dependency vulnerability scan | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-014 | Deterministic, non-flaky tests | P0 | ○ Open | Phase 1 |  |
+| CP-A11Y-001 | WCAG 2.2 AA target | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-002 | Keyboard navigation and visible focus | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-003 | Semantic HTML and ARIA | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-004 | Contrast and 44×44 touch targets | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-005 | Reduced-motion support | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-006 | Accessible forms and dialogs | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-007 | Screen-reader pass | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-008 | Loading / empty / error states | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-009 | Clear, understandable language | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-010 | Automated a11y checks (axe) | P1 | ○ Open | Phase 1 |  |
 | CP-PERF-001 | Query optimization and indexes | P1 | ○ Open | Phase 9 |  |
 | CP-PERF-002 | Caching strategy | P1 | ○ Open | Phase 9 |  |
 | CP-PERF-003 | Pagination | P1 | ○ Open | Phase 9 |  |
