@@ -1,0 +1,30 @@
+# Local development database (PostgreSQL).
+#
+# Usage:
+#   cp .env.example .env      # then set POSTGRES_PASSWORD in .env
+#   docker compose up -d db
+#
+# Security: the port is bound to 127.0.0.1 only (never exposed to the network),
+# and the password comes from the git-ignored .env file — never from this file.
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: codepilot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-codepilot}
+      POSTGRES_USER: ${POSTGRES_USER:-codepilot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env (copy .env.example)}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - codepilot-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-codepilot} -d ${POSTGRES_DB:-codepilot}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  codepilot-db-data:

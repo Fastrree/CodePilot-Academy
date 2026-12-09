@@ -48,3 +48,11 @@ dotnet_naming_style.underscore_camel.required_prefix = _
 # --- JSON / YAML ---
 [*.{json,jsonc,yml,yaml}]
 indent_size = 2
+
+# --- EF Core generated code (migrations) ---
+# Generated migrations use block-scoped namespaces by default; do not enforce
+# style rules or analyzers on generated code.
+[**/Migrations/*.cs]
+generated_code = true
+dotnet_diagnostic.IDE0161.severity = none
+csharp_style_namespace_declarations = block_scoped:silent
