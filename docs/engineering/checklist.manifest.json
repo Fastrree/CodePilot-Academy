@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "updated": "2026-12-09",
+  "note": "Machine-readable status for the master checklist. Items not listed here default to status=Open with the domain default priority/phase. Rules: 'Implemented' requires non-empty evidence; 'N/A' requires a non-empty note. Run: node scripts/checklist/generate-status.mjs",
+  "items": {
+    "CP-GOV-001": { "status": "Implemented", "evidence": "docs/README.md" },
+    "CP-GOV-002": { "status": "Implemented", "evidence": "AGENTS.md" },
+    "CP-GOV-003": { "status": "Implemented", "evidence": "opencode.jsonc ($schema https://opencode.ai/config.json, verified against v2.5.0 docs)" },
+    "CP-GOV-004": { "status": "Implemented", "evidence": "docs/engineering/QUALITY-GATES.md" },
+    "CP-GOV-005": { "status": "Implemented", "evidence": "docs/engineering/PHASE-GATES.md" },
+    "CP-GOV-006": { "status": "Implemented", "evidence": "AGENTS.md §6.1; docs/engineering/REGRESSION-GUARD.md" },
+    "CP-GOV-007": { "status": "Implemented", "evidence": "docs/engineering/adr/README.md, TEMPLATE.md" },
+    "CP-GOV-008": { "status": "Implemented", "evidence": "docs/templates/{adr,feature,phase-gate,audit}.md" },
+    "CP-GOV-009": { "status": "Implemented", "evidence": "docs/engineering/MASTER-CHECKLIST.md" },
+    "CP-GOV-010": { "status": "Implemented", "evidence": "scripts/checklist/generate-status.mjs; docs/engineering/checklist.manifest.json" },
+    "CP-GOV-011": { "status": "Implemented", "evidence": ".github/workflows/docs-check.yml" },
+    "CP-GOV-012": { "status": "Implemented", "evidence": "docs/development/AI_DEVELOPMENT_ENVIRONMENT.md" },
+    "CP-GOV-013": { "status": "Implemented", "evidence": "docs/development/SECURITY_TOOLING.md" },
+    "CP-GOV-014": { "status": "Implemented", "evidence": "docs/development/SKILLS_CATALOG.md; docs/engineering/SKILLS.md" },
+    "CP-GOV-015": { "status": "Implemented", "evidence": "PROJECT_STATUS.md" }
+  }
+}

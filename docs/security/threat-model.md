@@ -1,0 +1,77 @@
+# Threat Model
+
+**Last updated:** 2026-12-09
+**Method:** STRIDE + DREAD over the system's assets and trust boundaries.
+**Related:** [`../engineering/adr/ADR-0004-isolated-code-execution.md`](../engineering/adr/ADR-0004-isolated-code-execution.md),
+`../engineering/adr/ADR-0003-ai-provider-abstraction.md`, [`data-inventory.md`](data-inventory.md)
+
+> This is a living document. Update it when a new external integration, data
+> category, or trust boundary is introduced.
+
+## 1. Assets
+
+| Asset | Why it matters |
+|---|---|
+| Learner accounts & credentials | Account takeover |
+| Learner progress, assessments, submissions | Sensitive personal learning data |
+| Learner-submitted code | Untrusted; potential attack vehicle |
+| Execution sandbox & host | Arbitrary code execution surface |
+| AI provider credentials | Cost, data leakage, abuse |
+| Curriculum & question bank (incl. answer keys) | Integrity of learning/assessment |
+| Application database | Full data compromise if breached |
+
+## 2. Trust boundaries
+
+1. **Browser ↔ API** — untrusted client; server enforces authorization.
+2. **API ↔ Execution service** — untrusted code; strong isolation required.
+3. **API ↔ AI provider** — third-party; data minimization and prompt-injection risk.
+4. **User ↔ User** — strict data isolation.
+5. **User content (code, uploaded text, retrieved docs) ↔ system rules** — treated
+   as untrusted input; no instruction following.
+
+## 3. Key threats (STRIDE summary)
+
+### Spoofing
+- Token theft/replay → short-lived sessions, secure reset, brute-force limits.
+
+### Tampering
+- Client-side tampering with scores/grades/ownership → all totals and ownership
+  verified server-side; IDs never trusted from the client.
+
+### Repudiation
+- Disputed admin/curriculum changes → audit logging for important operations.
+
+### Information disclosure
+- Cross-user data access (IDOR/BOLA) → server-side authorization on every resource.
+- Answer keys / hidden tests exposed → never sent to the client.
+- Secrets/PII in logs or to AI providers → redaction, minimization.
+
+### Denial of service
+- Abuse of the execution service → rate limits, resource caps, queueing.
+- Expensive AI usage → per-user rate limits and cost tracking.
+
+### Elevation of privilege
+- Learner → editor → admin escalation → role checks server-side, tested.
+- Sandbox escape → separation, non-root, no host secrets, no Docker socket,
+  network disabled by default; stronger isolation (gVisor/Firecracker) evaluated.
+
+### Prompt injection (AI-specific)
+- Malicious code/documents attempting to override system rules or invoke
+  unauthorized tools → retrieved content and user code treated as untrusted;
+  typed tool schemas, authorization, and confirmation for consequential actions.
+
+## 4. Highest-risk surfaces and mitigations
+
+| Surface | Mitigation |
+|---|---|
+| Arbitrary code execution | ADR-0004: isolated, limited, network-off, ephemeral, audited |
+| AI tool calling | Typed schemas + server-side authorization + confirmation + audit |
+| Authentication | Secure hashing, secure sessions, rate limiting, verification |
+| User data isolation | Server-side checks; deny by default; dedicated tests |
+| Secrets | Server-side only; scanning; rotation |
+
+## 5. Out of scope / limits
+
+- Third-party providers' internal infrastructure is not assessed; the integration
+  boundary is.
+- Legal/compliance is supported by technical controls; formal review is separate.

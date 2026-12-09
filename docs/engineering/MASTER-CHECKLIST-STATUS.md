@@ -1,0 +1,289 @@
+# Master Checklist — Status Matrix
+
+> **Generated file — do not edit by hand.** Produced from
+> [`MASTER-CHECKLIST.md`](MASTER-CHECKLIST.md) and
+> [`checklist.manifest.json`](checklist.manifest.json) by
+> `node scripts/checklist/generate-status.mjs`.
+
+**Updated:** 2026-12-09
+
+## Summary
+
+| Status | Count |
+|---|---:|
+| ✅ Implemented | 15 |
+| ◐ Partial | 0 |
+| ○ Open | 162 |
+| ⏸ Deferred | 0 |
+| — N/A | 0 |
+| **Total** | **177** |
+
+- **P0:** 89 items — 15 implemented, 74 open/partial.
+- **P1:** 88 items — 0 implemented, 88 open/partial.
+
+## P0 open items
+
+| ID | Item | Status | Phase | Evidence / note |
+|---|---|---|---|---|
+| CP-PRD-001 | Product vision and positioning | ○ Open | Phase 1 |  |
+| CP-PRD-002 | Target audience and personas | ○ Open | Phase 1 |  |
+| CP-PRD-003 | Functional requirements | ○ Open | Phase 1 |  |
+| CP-PRD-004 | Non-functional requirements (perf/reliability/security/a11y) | ○ Open | Phase 1 |  |
+| CP-PRD-005 | Acceptance criteria per feature | ○ Open | Phase 1 |  |
+| CP-PRD-006 | Requirements-to-test traceability | ○ Open | Phase 1 |  |
+| CP-PRD-007 | Internationalization requirement (EN canonical + TR) | ○ Open | Phase 1 |  |
+| CP-PRD-008 | Curriculum scope and levels defined | ○ Open | Phase 1 |  |
+| CP-PRD-009 | Content targets (modules/lessons/questions/projects) | ○ Open | Phase 1 |  |
+| CP-PRD-010 | Competitive/reference analysis | ○ Open | Phase 1 |  |
+| CP-DB-001 | PostgreSQL configured | ○ Open | Phase 1 |  |
+| CP-DB-002 | EF Core model and mappings | ○ Open | Phase 1 |  |
+| CP-DB-003 | Explicit migrations | ○ Open | Phase 1 |  |
+| CP-DB-004 | Indexes and constraints | ○ Open | Phase 1 |  |
+| CP-DB-005 | Transactions for critical operations | ○ Open | Phase 1 |  |
+| CP-DB-006 | Concurrency handling | ○ Open | Phase 1 |  |
+| CP-DB-007 | Auditability for important operations | ○ Open | Phase 1 |  |
+| CP-DB-008 | Soft/hard delete policy | ○ Open | Phase 1 |  |
+| CP-DB-009 | Full-text search (initial retrieval) | ○ Open | Phase 1 |  |
+| CP-DB-010 | Extensibility toward vector search (pgvector) | ○ Open | Phase 1 |  |
+| CP-DB-011 | Backup and restore path | ○ Open | Phase 1 |  |
+| CP-DB-012 | Data retention and deletion | ○ Open | Phase 1 |  |
+| CP-EXEC-001 | Real .NET compilation (no simulation) | ○ Open | Phase 4 |  |
+| CP-EXEC-002 | Isolated execution service (separate from the app) | ○ Open | Phase 4 |  |
+| CP-EXEC-003 | Non-root execution | ○ Open | Phase 4 |  |
+| CP-EXEC-004 | Resource limits (CPU/memory/time/process/disk/output) | ○ Open | Phase 4 |  |
+| CP-EXEC-005 | Network disabled by default | ○ Open | Phase 4 |  |
+| CP-EXEC-006 | Ephemeral workspace and cleanup | ○ Open | Phase 4 |  |
+| CP-EXEC-007 | No host secrets / no Docker socket to workloads | ○ Open | Phase 4 |  |
+| CP-EXEC-008 | Stronger sandboxing evaluated (gVisor/Firecracker) per threat model | ○ Open | Phase 4 |  |
+| CP-EXEC-009 | Abuse prevention and rate limits | ○ Open | Phase 4 |  |
+| CP-EXEC-010 | Audit logs for failures and abuse | ○ Open | Phase 4 |  |
+| CP-EXEC-011 | Pinned SDK version per execution environment | ○ Open | Phase 4 |  |
+| CP-EXEC-012 | Hidden tests and evaluation secrets never exposed | ○ Open | Phase 4 |  |
+| CP-AI-001 | Provider abstraction | ○ Open | Phase 6 |  |
+| CP-AI-002 | DeepSeek provider (initial) | ○ Open | Phase 6 |  |
+| CP-AI-003 | Streaming responses | ○ Open | Phase 6 |  |
+| CP-AI-004 | Context engine (selective retrieval + budgeting) | ○ Open | Phase 6 |  |
+| CP-AI-005 | RAG knowledge base (curated) | ○ Open | Phase 6 |  |
+| CP-AI-006 | No invented sources or citations | ○ Open | Phase 6 |  |
+| CP-AI-007 | Controlled application tools (typed schemas + authorization) | ○ Open | Phase 6 |  |
+| CP-AI-008 | Prompt-injection defenses | ○ Open | Phase 6 |  |
+| CP-AI-009 | Output validation | ○ Open | Phase 6 |  |
+| CP-AI-010 | Proactive recommendation engine (deterministic rules) | ○ Open | Phase 6 |  |
+| CP-AI-011 | AI optional (core works if provider unavailable) | ○ Open | Phase 6 |  |
+| CP-AI-012 | Usage/cost tracking and rate limits | ○ Open | Phase 6 |  |
+| CP-AI-013 | Privacy controls and data minimization | ○ Open | Phase 6 |  |
+| CP-AI-014 | AI evaluation suite (not self-graded only) | ○ Open | Phase 6 |  |
+| CP-AUTH-001 | Registration / login / logout | ○ Open | Phase 1 |  |
+| CP-AUTH-002 | Password reset and email verification | ○ Open | Phase 1 |  |
+| CP-AUTH-003 | Secure password hashing | ○ Open | Phase 1 |  |
+| CP-AUTH-004 | Secure session management | ○ Open | Phase 1 |  |
+| CP-AUTH-005 | Server-side authorization | ○ Open | Phase 1 |  |
+| CP-AUTH-006 | Role separation (learner/editor/admin) | ○ Open | Phase 1 |  |
+| CP-AUTH-007 | Cross-user data isolation | ○ Open | Phase 1 |  |
+| CP-AUTH-008 | Brute-force protection and rate limiting | ○ Open | Phase 1 |  |
+| CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | ○ Open | Phase 1 |  |
+| CP-AUTH-010 | Secret management | ○ Open | Phase 1 |  |
+| CP-AUTH-011 | Audit logging | ○ Open | Phase 1 |  |
+| CP-AUTH-012 | Account deletion and consent | ○ Open | Phase 1 |  |
+| CP-TEST-001 | Test strategy / pyramid | ○ Open | Phase 1 |  |
+| CP-TEST-002 | Backend unit tests | ○ Open | Phase 1 |  |
+| CP-TEST-003 | Backend integration tests (real PostgreSQL) | ○ Open | Phase 1 |  |
+| CP-TEST-004 | API and authorization tests | ○ Open | Phase 1 |  |
+| CP-TEST-005 | Frontend component tests | ○ Open | Phase 1 |  |
+| CP-TEST-006 | Frontend E2E tests (critical flows) | ○ Open | Phase 1 |  |
+| CP-TEST-007 | Execution-sandbox tests | ○ Open | Phase 1 |  |
+| CP-TEST-008 | AI orchestration and tool-permission tests | ○ Open | Phase 1 |  |
+| CP-TEST-009 | Content-validation tests | ○ Open | Phase 1 |  |
+| CP-TEST-010 | Regression test per fix | ○ Open | Phase 1 |  |
+| CP-TEST-011 | CI build/test gates | ○ Open | Phase 1 |  |
+| CP-TEST-012 | Migration drift check in CI | ○ Open | Phase 1 |  |
+| CP-TEST-013 | Dependency vulnerability scan | ○ Open | Phase 1 |  |
+| CP-TEST-014 | Deterministic, non-flaky tests | ○ Open | Phase 1 |  |
+
+## Full matrix
+
+| ID | Item | Priority | Status | Phase | Evidence / note |
+|---|---|---|---|---|---|
+| CP-GOV-001 | Documentation index maintained and complete | P0 | ✅ Implemented | Phase 0 | docs/README.md |
+| CP-GOV-002 | AGENTS.md constitution is binding | P0 | ✅ Implemented | Phase 0 | AGENTS.md |
+| CP-GOV-003 | OpenCode configuration verified against official schema | P0 | ✅ Implemented | Phase 0 | opencode.jsonc ($schema https://opencode.ai/config.json, verified against v2.5.0 docs) |
+| CP-GOV-004 | Quality Gates defined (PR/release/prohibitions) | P0 | ✅ Implemented | Phase 0 | docs/engineering/QUALITY-GATES.md |
+| CP-GOV-005 | Phase Gates defined (entry/exit/evidence/result) | P0 | ✅ Implemented | Phase 0 | docs/engineering/PHASE-GATES.md |
+| CP-GOV-006 | Regression Guard protocol defined and applied | P0 | ✅ Implemented | Phase 0 | AGENTS.md §6.1; docs/engineering/REGRESSION-GUARD.md |
+| CP-GOV-007 | ADR system (index, template, rules) | P0 | ✅ Implemented | Phase 0 | docs/engineering/adr/README.md, TEMPLATE.md |
+| CP-GOV-008 | Change templates (ADR/feature/phase-gate/audit) | P0 | ✅ Implemented | Phase 0 | docs/templates/{adr,feature,phase-gate,audit}.md |
+| CP-GOV-009 | Checklist with stable unique IDs | P0 | ✅ Implemented | Phase 0 | docs/engineering/MASTER-CHECKLIST.md |
+| CP-GOV-010 | Generated status matrix + consistency validation | P0 | ✅ Implemented | Phase 0 | scripts/checklist/generate-status.mjs; docs/engineering/checklist.manifest.json |
+| CP-GOV-011 | CI documentation checks | P0 | ✅ Implemented | Phase 0 | .github/workflows/docs-check.yml |
+| CP-GOV-012 | AI development environment documented | P0 | ✅ Implemented | Phase 0 | docs/development/AI_DEVELOPMENT_ENVIRONMENT.md |
+| CP-GOV-013 | Security tooling documented | P0 | ✅ Implemented | Phase 0 | docs/development/SECURITY_TOOLING.md |
+| CP-GOV-014 | Skills catalog maintained | P0 | ✅ Implemented | Phase 0 | docs/development/SKILLS_CATALOG.md; docs/engineering/SKILLS.md |
+| CP-GOV-015 | Resumable project status maintained | P0 | ✅ Implemented | Phase 0 | PROJECT_STATUS.md |
+| CP-PRD-001 | Product vision and positioning | P0 | ○ Open | Phase 1 |  |
+| CP-PRD-002 | Target audience and personas | P0 | ○ Open | Phase 1 |  |
+| CP-PRD-003 | Functional requirements | P0 | ○ Open | Phase 1 |  |
+| CP-PRD-004 | Non-functional requirements (perf/reliability/security/a11y) | P0 | ○ Open | Phase 1 |  |
+| CP-PRD-005 | Acceptance criteria per feature | P0 | ○ Open | Phase 1 |  |
+| CP-PRD-006 | Requirements-to-test traceability | P0 | ○ Open | Phase 1 |  |
+| CP-PRD-007 | Internationalization requirement (EN canonical + TR) | P0 | ○ Open | Phase 1 |  |
+| CP-PRD-008 | Curriculum scope and levels defined | P0 | ○ Open | Phase 1 |  |
+| CP-PRD-009 | Content targets (modules/lessons/questions/projects) | P0 | ○ Open | Phase 1 |  |
+| CP-PRD-010 | Competitive/reference analysis | P0 | ○ Open | Phase 1 |  |
+| CP-ARCH-001 | Architecture overview documented | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-002 | Modular monolith boundaries | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-003 | Clean Architecture dependency rule | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-004 | SOLID principles applied | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-005 | Architecture Decision Records | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-006 | Architecture trade-off analysis | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-007 | Architecture fitness functions (dependency/layer checks) | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-008 | Cross-cutting concerns (logging/config/errors) | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-009 | API versioning strategy | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-010 | Background processing model | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-011 | Extensibility for new languages/learning paths | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-012 | Deployment topology documented | P1 | ○ Open | Phase 1 |  |
+| CP-FE-001 | React + TypeScript project (strict mode) | P1 | ○ Open | Phase 1 |  |
+| CP-FE-002 | No `any` without documented justification | P1 | ○ Open | Phase 1 |  |
+| CP-FE-003 | Component architecture and design-system usage | P1 | ○ Open | Phase 1 |  |
+| CP-FE-004 | Client-side routing | P1 | ○ Open | Phase 1 |  |
+| CP-FE-005 | Data-fetching and caching strategy | P1 | ○ Open | Phase 1 |  |
+| CP-FE-006 | State-management approach | P1 | ○ Open | Phase 1 |  |
+| CP-FE-007 | Form validation | P1 | ○ Open | Phase 1 |  |
+| CP-FE-008 | Monaco editor integration | P1 | ○ Open | Phase 1 |  |
+| CP-FE-009 | Light / dark / system theming | P1 | ○ Open | Phase 1 |  |
+| CP-FE-010 | i18n in the UI (no hardcoded strings) | P1 | ○ Open | Phase 1 |  |
+| CP-FE-011 | Responsive layouts (desktop/tablet/mobile) | P1 | ○ Open | Phase 1 |  |
+| CP-FE-012 | PWA (manifest, offline for cached content) | P1 | ○ Open | Phase 1 |  |
+| CP-BE-001 | ASP.NET Core Web API on .NET 10 LTS | P1 | ○ Open | Phase 1 |  |
+| CP-BE-002 | Dependency injection and composition root | P1 | ○ Open | Phase 1 |  |
+| CP-BE-003 | Structured logging | P1 | ○ Open | Phase 1 |  |
+| CP-BE-004 | Centralized exception handling and error envelope | P1 | ○ Open | Phase 1 |  |
+| CP-BE-005 | Request validation | P1 | ○ Open | Phase 1 |  |
+| CP-BE-006 | DTOs (entities never exposed directly) | P1 | ○ Open | Phase 1 |  |
+| CP-BE-007 | Async/await correctness and cancellation | P1 | ○ Open | Phase 1 |  |
+| CP-BE-008 | Rate limiting and abuse protection | P1 | ○ Open | Phase 1 |  |
+| CP-BE-009 | Health checks | P1 | ○ Open | Phase 1 |  |
+| CP-BE-010 | API documentation (OpenAPI) | P1 | ○ Open | Phase 1 |  |
+| CP-BE-011 | Background jobs / job queue | P1 | ○ Open | Phase 1 |  |
+| CP-BE-012 | Configuration and secrets via environment | P1 | ○ Open | Phase 1 |  |
+| CP-DB-001 | PostgreSQL configured | P0 | ○ Open | Phase 1 |  |
+| CP-DB-002 | EF Core model and mappings | P0 | ○ Open | Phase 1 |  |
+| CP-DB-003 | Explicit migrations | P0 | ○ Open | Phase 1 |  |
+| CP-DB-004 | Indexes and constraints | P0 | ○ Open | Phase 1 |  |
+| CP-DB-005 | Transactions for critical operations | P0 | ○ Open | Phase 1 |  |
+| CP-DB-006 | Concurrency handling | P0 | ○ Open | Phase 1 |  |
+| CP-DB-007 | Auditability for important operations | P0 | ○ Open | Phase 1 |  |
+| CP-DB-008 | Soft/hard delete policy | P0 | ○ Open | Phase 1 |  |
+| CP-DB-009 | Full-text search (initial retrieval) | P0 | ○ Open | Phase 1 |  |
+| CP-DB-010 | Extensibility toward vector search (pgvector) | P0 | ○ Open | Phase 1 |  |
+| CP-DB-011 | Backup and restore path | P0 | ○ Open | Phase 1 |  |
+| CP-DB-012 | Data retention and deletion | P0 | ○ Open | Phase 1 |  |
+| CP-CUR-001 | Learning path → module → lesson hierarchy | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-002 | Lesson template (objectives/examples/mistakes/summary) | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-003 | Required curriculum levels (1–10) | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-004 | Version metadata on lessons (C#/.NET version) | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-005 | Evidence-informed teaching methods | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-006 | No fixed learner-type labeling | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-007 | Progression sequence for difficult concepts | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-008 | Mastery estimation from multiple signals | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-009 | Content-validation tooling | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-010 | Authoritative references (official docs) | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-011 | Original content (no wholesale copying) | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-012 | Content management (draft/review/published/archived) | P1 | ○ Open | Phase 2 |  |
+| CP-ASMT-001 | Multiple question types (full set) | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-002 | Question metadata | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-003 | Answer evaluation (programmatic where possible) | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-004 | Explanations and plausible distractors | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-005 | Progressive hints | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-006 | No ambiguous or trick questions | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-007 | Duplicate detection | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-008 | Executable coding exercises | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-009 | Spaced-repetition suitability flags | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-010 | Answer-key validation | P1 | ○ Open | Phase 3 |  |
+| CP-IDE-001 | Monaco editor | P1 | ○ Open | Phase 4 |  |
+| CP-IDE-002 | Multi-file project management | P1 | ○ Open | Phase 4 |  |
+| CP-IDE-003 | Diagnostics and error highlighting | P1 | ○ Open | Phase 4 |  |
+| CP-IDE-004 | Standard input/output/error display | P1 | ○ Open | Phase 4 |  |
+| CP-IDE-005 | Execution status and duration | P1 | ○ Open | Phase 4 |  |
+| CP-IDE-006 | Save / reset / restore and submission | P1 | ○ Open | Phase 4 |  |
+| CP-IDE-007 | Test results surface | P1 | ○ Open | Phase 4 |  |
+| CP-IDE-008 | Hidden server-side tests | P1 | ○ Open | Phase 4 |  |
+| CP-IDE-009 | Keyboard shortcuts and themes | P1 | ○ Open | Phase 4 |  |
+| CP-IDE-010 | Resizable panels and responsive behavior | P1 | ○ Open | Phase 4 |  |
+| CP-EXEC-001 | Real .NET compilation (no simulation) | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-002 | Isolated execution service (separate from the app) | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-003 | Non-root execution | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-004 | Resource limits (CPU/memory/time/process/disk/output) | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-005 | Network disabled by default | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-006 | Ephemeral workspace and cleanup | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-007 | No host secrets / no Docker socket to workloads | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-008 | Stronger sandboxing evaluated (gVisor/Firecracker) per threat model | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-009 | Abuse prevention and rate limits | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-010 | Audit logs for failures and abuse | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-011 | Pinned SDK version per execution environment | P0 | ○ Open | Phase 4 |  |
+| CP-EXEC-012 | Hidden tests and evaluation secrets never exposed | P0 | ○ Open | Phase 4 |  |
+| CP-AI-001 | Provider abstraction | P0 | ○ Open | Phase 6 |  |
+| CP-AI-002 | DeepSeek provider (initial) | P0 | ○ Open | Phase 6 |  |
+| CP-AI-003 | Streaming responses | P0 | ○ Open | Phase 6 |  |
+| CP-AI-004 | Context engine (selective retrieval + budgeting) | P0 | ○ Open | Phase 6 |  |
+| CP-AI-005 | RAG knowledge base (curated) | P0 | ○ Open | Phase 6 |  |
+| CP-AI-006 | No invented sources or citations | P0 | ○ Open | Phase 6 |  |
+| CP-AI-007 | Controlled application tools (typed schemas + authorization) | P0 | ○ Open | Phase 6 |  |
+| CP-AI-008 | Prompt-injection defenses | P0 | ○ Open | Phase 6 |  |
+| CP-AI-009 | Output validation | P0 | ○ Open | Phase 6 |  |
+| CP-AI-010 | Proactive recommendation engine (deterministic rules) | P0 | ○ Open | Phase 6 |  |
+| CP-AI-011 | AI optional (core works if provider unavailable) | P0 | ○ Open | Phase 6 |  |
+| CP-AI-012 | Usage/cost tracking and rate limits | P0 | ○ Open | Phase 6 |  |
+| CP-AI-013 | Privacy controls and data minimization | P0 | ○ Open | Phase 6 |  |
+| CP-AI-014 | AI evaluation suite (not self-graded only) | P0 | ○ Open | Phase 6 |  |
+| CP-AUTH-001 | Registration / login / logout | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-002 | Password reset and email verification | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-003 | Secure password hashing | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-004 | Secure session management | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-005 | Server-side authorization | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-006 | Role separation (learner/editor/admin) | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-007 | Cross-user data isolation | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-008 | Brute-force protection and rate limiting | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-010 | Secret management | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-011 | Audit logging | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-012 | Account deletion and consent | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-001 | Test strategy / pyramid | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-002 | Backend unit tests | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-003 | Backend integration tests (real PostgreSQL) | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-004 | API and authorization tests | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-005 | Frontend component tests | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-006 | Frontend E2E tests (critical flows) | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-007 | Execution-sandbox tests | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-008 | AI orchestration and tool-permission tests | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-009 | Content-validation tests | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-010 | Regression test per fix | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-011 | CI build/test gates | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-012 | Migration drift check in CI | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-013 | Dependency vulnerability scan | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-014 | Deterministic, non-flaky tests | P0 | ○ Open | Phase 1 |  |
+| CP-PERF-001 | Query optimization and indexes | P1 | ○ Open | Phase 9 |  |
+| CP-PERF-002 | Caching strategy | P1 | ○ Open | Phase 9 |  |
+| CP-PERF-003 | Pagination | P1 | ○ Open | Phase 9 |  |
+| CP-PERF-004 | Frontend bundle-size budget | P1 | ○ Open | Phase 9 |  |
+| CP-PERF-005 | AI streaming latency budget | P1 | ○ Open | Phase 9 |  |
+| CP-PERF-006 | Execution queueing and isolation | P1 | ○ Open | Phase 9 |  |
+| CP-PERF-007 | Load testing with thresholds | P1 | ○ Open | Phase 9 |  |
+| CP-PERF-008 | Observability (metrics and health) | P1 | ○ Open | Phase 9 |  |
+| CP-OPS-001 | Docker / Compose for local development | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-002 | Environment configuration | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-003 | Database init and migrations on deploy | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-004 | Health checks and readiness | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-005 | Backup and recovery | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-006 | Rollback strategy | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-007 | Release-readiness checklist | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-008 | Structured logs and monitoring integration | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-009 | Incident response / runbook | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-010 | Secret rotation | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-011 | Semantic versioning and changelog | P1 | ○ Open | Phase 1 |  |
+| CP-OPS-012 | Definition of Done enforced | P1 | ○ Open | Phase 1 |  |
+
+## Notes
+
+- `Open` means required but not started; it is the default for product items before their phase.
+- `N/A` items are deliberately out of scope and carry a justification.
+- `Implemented` never means certified/compliant; it means verifiable evidence exists.

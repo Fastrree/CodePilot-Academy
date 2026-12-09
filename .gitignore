@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+
+# Frontend build output
+dist/
+build/
+coverage/
+
+# Environment / secrets — NEVER commit
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+
+# OS / editor
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+Thumbs.db
+.DS_Store
+
+# Local artifacts
+*.log
+artifacts/
+TestResults/

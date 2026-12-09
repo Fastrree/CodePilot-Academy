@@ -1,0 +1,88 @@
+# Roadmap
+
+> Phased plan. Detailed gate definitions and evidence requirements live in
+> [`docs/engineering/PHASE-GATES.md`](docs/engineering/PHASE-GATES.md). This file
+> is the high-level map; `PROJECT_STATUS.md` is the live status.
+
+Legend: `[x]` done · `[~]` in progress · `[ ]` pending · `[!]` deferred/blocked
+
+---
+
+## Phase 0 — Repository, architecture & governance foundation
+
+- [x] Documentation & governance system (gates, checklists, ADRs, templates)
+- [x] Verified OpenCode configuration and project-specific agents/skills/commands
+- [x] Development-environment documentation
+- [x] Checklist automation and consistency validation
+- [x] Phase 0 gate report
+
+## Phase 1 — Core foundation
+
+- [ ] Initialize solution (`CodePilot.sln`) and projects (Api, AI, Execution, Database, Web)
+- [ ] Configure PostgreSQL locally (Docker Compose) and set up first migration
+- [ ] Configure authentication (secure defaults) and API conventions
+- [ ] Build the design system (brand tokens, light/dark/system)
+- [ ] Add i18n (EN + TR) architecture
+- [ ] Establish CI build/test checks
+- [ ] Introduces first MCP integrations, verified (`docs/development/OPENCODE_SETUP.md`)
+
+## Phase 2 — Curriculum and learning experience
+
+- [ ] Curriculum data model
+- [ ] Module/lesson management and authoring
+- [ ] Lesson pages, objectives, knowledge checks
+- [ ] Initial high-quality curriculum
+
+## Phase 3 — Assessment and progress
+
+- [ ] Question types and answer evaluation
+- [ ] Explanations and hints
+- [ ] Progress tracking and mastery estimates
+- [ ] Learner dashboard and learning events
+
+## Phase 4 — Coding environment
+
+- [ ] Monaco integration; file/project management
+- [ ] Real .NET compilation and execution
+- [ ] Isolated execution service (sandboxing, limits, cleanup)
+- [ ] Test evaluation, hidden tests, monitoring
+
+## Phase 5 — Projects and practical learning
+
+- [ ] Project paths and milestones
+- [ ] Project assessments and cumulative exercises
+- [ ] Capstone support
+
+## Phase 6 — AI architecture and tutor
+
+- [ ] Provider abstraction; DeepSeek provider; streaming
+- [ ] Context engine; RAG retrieval
+- [ ] Global, lesson, and IDE assistants; progressive hints
+- [ ] Usage/cost controls; privacy controls; AI evaluation tests
+
+## Phase 7 — Proactive learning companion
+
+- [ ] Learning-event analysis
+- [ ] Deterministic recommendation rules; weak-topic detection
+- [ ] Review/study-plan suggestions; notification preferences
+
+## Phase 8 — Spaced repetition and analytics
+
+- [ ] Review scheduling (documented algorithm)
+- [ ] Daily review sessions; topic-level analytics
+
+## Phase 9 — Hardening and release preparation
+
+- [ ] Full test pass; accessibility; security checks
+- [ ] Performance review; deployment verification; backup/recovery drills
+- [ ] Documentation and production configuration
+
+---
+
+## Deferred decisions
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-09 | MCP servers (Context7/GitHub/Playwright) not enabled at Phase 0 | No product code yet; enabled and verified in Phase 1 when needed |
+| 2026-12-09 | Microservices not introduced | Modular monolith chosen; split only on demonstrated need |
+| 2026-12-09 | Voice features deferred | Not a launch dependency (future-ready only) |

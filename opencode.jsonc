@@ -1,0 +1,94 @@
+{
+  // CodePilot Academy — OpenCode proje yapılandırması (OpenCode v2.5.0)
+  // Şema doğrulaması: https://opencode.ai/config.json
+  // Not: Bu dosya proje kapsamındadır; kullanıcı-global yapılandırmayı değiştirmez.
+  "$schema": "https://opencode.ai/config.json",
+
+  // Koordinatör birincil ajan. Uzman ajanlar (.opencode/agents/*) subagent olarak çağrılır.
+  "default_agent": "lead",
+
+  // İZİNLER — en az yetki. Kurallar SIRALI çalışır; SON eşleşen kural kazanır.
+  // Bu nedenle geniş kurallar önce, istisnalar sonra yazılır.
+  "permissions": [
+    // Okuma / arama / düzenleme: yerel proje işi serbest.
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+
+    // Skill / subagent / web: serbest.
+    { "action": "skill", "resource": "*", "effect": "allow" },
+    { "action": "subagent", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "allow" },
+    { "action": "websearch", "resource": "*", "effect": "allow" },
+    { "action": "question", "resource": "*", "effect": "allow" },
+
+    // Proje dışı dizinler: onay iste (varsayılan davranışı açıkça belirtir).
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+
+    // Secret ve env dosyaları: sınırla.
+    { "action": "read", "resource": "**/secrets/**", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "ask" },
+    { "action": "read", "resource": "*.env.*", "effect": "ask" },
+
+    // Shell: varsayılan olarak onay iste; rutin geliştirme komutlarını serbest bırak.
+    { "action": "shell", "resource": "*", "effect": "ask" },
+
+    // Rutin Git inceleme.
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch *", "effect": "allow" },
+    { "action": "shell", "resource": "git add *", "effect": "allow" },
+    { "action": "shell", "resource": "git commit *", "effect": "allow" },
+
+    // Build / test / lint (backend + frontend).
+    { "action": "shell", "resource": "dotnet *", "effect": "allow" },
+    { "action": "shell", "resource": "npm *", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm *", "effect": "allow" },
+    { "action": "shell", "resource": "npx *", "effect": "allow" },
+    { "action": "shell", "resource": "node *", "effect": "allow" },
+    { "action": "shell", "resource": "eslint *", "effect": "allow" },
+    { "action": "shell", "resource": "tsc *", "effect": "allow" },
+    { "action": "shell", "resource": "vite *", "effect": "allow" },
+
+    // Docker: yerel geliştirme için onay iste (sandbox yapılandırması kritik).
+    { "action": "shell", "resource": "docker compose *", "effect": "ask" },
+    { "action": "shell", "resource": "docker *", "effect": "ask" },
+
+    // Push / merge / silme: onay iste.
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "gh pr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "gh pr create *", "effect": "ask" },
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "Remove-Item *", "effect": "ask" },
+
+    // Yasak: force-push ve yıkıcı veritabanı işlemleri.
+    { "action": "shell", "resource": "git push --force *", "effect": "deny" },
+    { "action": "shell", "resource": "git push -f *", "effect": "deny" },
+    { "action": "shell", "resource": "*drop database *", "effect": "deny" },
+    { "action": "shell", "resource": "*DROP DATABASE *", "effect": "deny" }
+  ],
+
+  // MCP sunucuları — yalnızca ihtiyaç doğduğunda etkinleştirilir ve doğrulanır.
+  // Aşağıdaki blok yorumdadır; kurulum ve doğrulama: docs/development/OPENCODE_SETUP.md
+  // "mcp": {
+  //   "servers": {
+  //     "playwright": { "type": "local", "command": ["npx", "-y", "@playwright/mcp@latest"] }
+  //   }
+  // },
+
+  // Gürültülü dizinleri izleme ve bağlamdan çıkar.
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      "**/bin/**",
+      "**/obj/**",
+      "dist/**",
+      "coverage/**",
+      ".git/**"
+    ]
+  }
+}

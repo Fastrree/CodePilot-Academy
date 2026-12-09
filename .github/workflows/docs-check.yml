@@ -1,0 +1,34 @@
+name: docs-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate manifest JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('docs/engineering/checklist.manifest.json','utf8')); console.log('manifest.json OK')"
+
+      - name: Checklist consistency
+        run: node scripts/checklist/generate-status.mjs --check
+
+      - name: Relative link check
+        run: node scripts/docs/check-links.mjs
+
+      - name: Warn if generated status is stale
+        run: |
+          node scripts/checklist/generate-status.mjs
+          if ! git diff --quiet -- docs/engineering/MASTER-CHECKLIST-STATUS.md; then
+            echo "::warning::MASTER-CHECKLIST-STATUS.md is stale; run 'node scripts/checklist/generate-status.mjs' locally and commit the result."
+          fi

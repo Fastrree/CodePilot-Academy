@@ -1,0 +1,46 @@
+# Architecture Decision Records (ADR)
+
+**Canonical location:** `docs/engineering/adr/`
+**Last updated:** 2026-12-09
+
+This directory records CodePilot Academy's expensive-to-reverse architecture
+decisions. The goal is not "what we did" but **"why we did it, which alternative
+we rejected, and what we put at risk"** — answerable six months later.
+
+## Rules
+
+1. **An accepted ADR is not edited.** If a decision changes, write a new ADR and
+   mark the old one `Status: Superseded by ADR-NNNN`.
+2. Every ADR contains **Context, Decision, Alternatives, Consequences,
+   Verification**. Template: [`TEMPLATE.md`](TEMPLATE.md).
+3. If the decision has a code counterpart, give the **file path**; if not, write
+   "not yet implemented". No evidence → no "implemented" claim.
+4. Open an ADR **before** choosing a new external dependency, data model,
+   security boundary, or commercial/deployment model.
+5. ADRs are canonical under `docs/`. `.opencode/` and `AGENTS.md` carry only
+   operational summaries; on conflict, `docs/` wins.
+
+## Index
+
+| ADR | Decision | Status | Date |
+|---|---|---|---|
+| [ADR-0001](ADR-0001-modular-monolith.md) | Modular monolith + Clean Architecture over microservices | Accepted | 2026-12-09 |
+| [ADR-0002](ADR-0002-tech-stack.md) | Technology stack baseline | Accepted | 2026-12-09 |
+| [ADR-0003](ADR-0003-ai-provider-abstraction.md) | AI provider abstraction; DeepSeek first; dev ≠ runtime AI | Accepted | 2026-12-09 |
+| [ADR-0004](ADR-0004-isolated-code-execution.md) | Isolated service for untrusted code execution | Accepted | 2026-12-09 |
+| [ADR-0005](ADR-0005-i18n-brand-theming.md) | EN-canonical i18n + centralized brand/theming | Accepted | 2026-12-09 |
+
+## When an ADR is written
+
+- Database schema or data-model boundary changes.
+- Authentication, authorization, or encryption decisions.
+- A new external service (AI provider, payment, sandbox, storage).
+- Hosting/deployment model changes.
+- An expensive-to-reverse product or commercial model is chosen.
+- An audit finding requires a durable architectural fix.
+
+## Maintenance
+
+- This index is updated when an ADR is added.
+- Reviewed quarterly; "Accepted" decisions with no code counterpart are flagged.
+- An ADR without implementation evidence is not a maturity claim.
