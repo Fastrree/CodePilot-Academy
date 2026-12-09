@@ -1,7 +1,7 @@
 ---
 description: Müfredat ve soru bankası yazımı/incelemesi için kullanılır. İçeriği hem teknik doğruluk hem de pedagojik kalite açısından değerlendirir; ürün kaynak kodunu değiştirmez.
 mode: subagent
-color: purple
+color: "#EC4899"
 permissions:
   - action: edit
     resource: "*"

@@ -1,7 +1,7 @@
 ---
 description: C#/.NET 10 ve ASP.NET Core backend implementasyonu için kullanılır. Backend modülleri, API, uygulama servisleri ve altyapı kodunda (src/backend/**) çalışır; frontend, veritabanı şeması ve AI sağlayıcı katmanına dokunmaz.
 mode: subagent
-color: green
+color: "#2563EB"
 permissions:
   - action: edit
     resource: "*"

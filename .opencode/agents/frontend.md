@@ -1,7 +1,7 @@
 ---
 description: React + TypeScript frontend implementasyonu için kullanılır. Bileşenler, sayfalar, durum yönetimi, API entegrasyonu ve EN/TR i18n kapsamında (src/frontend/**) çalışır; backend ve veritabanı koduna dokunmaz.
 mode: subagent
-color: cyan
+color: "#22D3EE"
 permissions:
   - action: edit
     resource: "*"

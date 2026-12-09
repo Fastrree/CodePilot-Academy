@@ -1,7 +1,7 @@
 ---
 description: Mimari analiz, karar önerileri, trade-off değerlendirmesi ve ADR (Architecture Decision Record) yazımı/güncellemesi için kullanılır. Ürün kodu implement etmez; yalnızca docs/** ve *.md düzenler.
 mode: subagent
-color: blue
+color: "#8CC8FF"
 permissions:
   - action: edit
     resource: "*"

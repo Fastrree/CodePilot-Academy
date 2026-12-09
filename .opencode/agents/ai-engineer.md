@@ -1,7 +1,7 @@
 ---
 description: AI sağlayıcı soyutlaması, RAG, bağlam (context) motoru, araç (tool) yetkilendirmesi ve AI değerlendirmesi (eval) için kullanılır. AI katmanı dosyalarında çalışır; ürünün diğer modüllerinin iş mantığını değiştirmez.
 mode: subagent
-color: magenta
+color: "#A855F7"
 permissions:
   - action: edit
     resource: "*"

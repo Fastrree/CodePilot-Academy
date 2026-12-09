@@ -1,7 +1,7 @@
 ---
 description: Testleri çalıştırmak, tekrarlanabilir kanıt üretmek ve hataları raporlamak için kullanılır. Ürün kaynak kodunu değiştirmez; testleri geçirmek için kaynak koda müdahale etmez.
 mode: subagent
-color: orange
+color: "#22C55E"
 permissions:
   - action: edit
     resource: "*"

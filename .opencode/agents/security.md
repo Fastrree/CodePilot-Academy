@@ -1,7 +1,7 @@
 ---
 description: Güvenlik incelemesi için kullanılır. READ-ONLY çalışır; hiçbir dosyayı düzenlemez ve yalnızca okuma amaçlı kabuk komutlarını çalıştırır. Bulguları önem derecesi ve kanıtla raporlar.
 mode: subagent
-color: red
+color: "#EF4444"
 permissions:
   - action: edit
     resource: "*"

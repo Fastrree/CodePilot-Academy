@@ -1,7 +1,7 @@
 ---
 description: PostgreSQL + EF Core şema tasarımı, migration, indeks ve sorgu iyileştirmesi için kullanılır. Veri erişim katmanı ve migration dosyalarında çalışır; API/uygulama kodu yazmaz.
 mode: subagent
-color: yellow
+color: "#F59E0B"
 permissions:
   - action: edit
     resource: "*"
