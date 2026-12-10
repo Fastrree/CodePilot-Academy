@@ -37,12 +37,22 @@ function asResource(value: ResourceBundles | ResourceModule): Resource {
   return value as Resource;
 }
 
+/**
+ * i18next takes ownership of the resource object and mutates it when bundles are
+ * added. Each instance therefore gets its own deep copy; otherwise instances created
+ * from the shared {@link eagerResources} constant would silently share one store
+ * (which also made tests interfere with each other).
+ */
+function cloneBundles(bundles: ResourceBundles): ResourceBundles {
+  return JSON.parse(JSON.stringify(bundles)) as ResourceBundles;
+}
+
 export function createI18n(options: CreateI18nOptions = {}): I18nInstance {
   const instance = i18next.createInstance();
   const warnOnMissingKeys = options.warnOnMissingKeys ?? import.meta.env.DEV;
 
   void instance.init({
-    resources: asResource(options.resources ?? eagerResources),
+    resources: asResource(cloneBundles(options.resources ?? eagerResources)),
     lng: DEFAULT_LOCALE,
     fallbackLng: FALLBACK_LOCALE,
     supportedLngs: [...LOCALE_CODES],
@@ -52,6 +62,9 @@ export function createI18n(options: CreateI18nOptions = {}): I18nInstance {
     interpolation: { escapeValue: false },
     returnNull: false,
     partialBundledLanguages: true,
+    // Resources are gated explicitly (ensureNamespaces before every switch), so
+    // react-i18next must never suspend while a language change is in flight.
+    react: { useSuspense: false },
     missingKeyHandler: warnOnMissingKeys
       ? (languages: readonly string[], namespace: string, key: string) => {
           console.warn(`[i18n] missing key "${namespace}:${key}" for ${languages.join(", ")}`);

@@ -1,6 +1,9 @@
-import { StrictMode } from "react";
+import type { i18n as I18nInstance } from "i18next";
+import { StrictMode, useEffect, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import { I18nextProvider } from "react-i18next";
 import { App } from "./App";
+import { LocaleProvider, prepareI18n, removeSplash, type LocaleCode } from "./i18n";
 import { ThemeProvider } from "./theme";
 import "./styles/global.css";
 
@@ -17,22 +20,40 @@ const root = createRoot(container);
 const showShowcase =
   import.meta.env.DEV && new URLSearchParams(window.location.search).has("showcase");
 
-if (showShowcase) {
-  void import("./showcase/ShowcaseApp").then(({ ShowcaseApp }) => {
-    root.render(
-      <StrictMode>
-        <ThemeProvider>
-          <ShowcaseApp />
-        </ThemeProvider>
-      </StrictMode>,
-    );
-  });
-} else {
+/** Removes the language-neutral splash after the first React commit. */
+function SplashRemover() {
+  useEffect(() => {
+    removeSplash();
+  }, []);
+  return null;
+}
+
+function renderApp(i18n: I18nInstance, locale: LocaleCode, content: ReactNode) {
   root.render(
     <StrictMode>
-      <ThemeProvider>
-        <App />
-      </ThemeProvider>
+      <I18nextProvider i18n={i18n}>
+        <ThemeProvider>
+          <LocaleProvider initialLocale={locale}>
+            <SplashRemover />
+            {content}
+          </LocaleProvider>
+        </ThemeProvider>
+      </I18nextProvider>
     </StrictMode>,
   );
 }
+
+async function bootstrap() {
+  // Detection and the first screen's namespaces are resolved *before* the first
+  // render, so no wrong-language or half-translated frame is ever painted.
+  const { i18n, locale } = await prepareI18n();
+
+  if (showShowcase) {
+    const { ShowcaseApp } = await import("./showcase/ShowcaseApp");
+    renderApp(i18n, locale, <ShowcaseApp />);
+  } else {
+    renderApp(i18n, locale, <App />);
+  }
+}
+
+void bootstrap();

@@ -25,9 +25,49 @@
         }
       })();
     </script>
+    <style>
+      /*
+        Language-neutral first-paint splash. It contains no text (nothing to
+        translate), follows the pre-paint theme through the CSS system colors, and
+        uses minimal motion that respects prefers-reduced-motion.
+      */
+      #app-splash {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: Canvas;
+      }
+      #app-splash .app-splash__dot {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 50%;
+        background: CanvasText;
+        opacity: 0.35;
+        animation: app-splash-pulse 1.2s ease-in-out infinite;
+      }
+      @keyframes app-splash-pulse {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 0.55;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #app-splash .app-splash__dot {
+          animation: none;
+          opacity: 0.35;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="app-splash" role="status" aria-busy="true">
+      <span class="app-splash__dot" aria-hidden="true"></span>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

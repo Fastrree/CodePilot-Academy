@@ -33,3 +33,16 @@ export type { NamespaceLoader, ResourceResolver } from "./loader";
 
 export { addNamespaceResources, createI18n, eagerResources } from "./config";
 export type { CreateI18nOptions, ResourceBundles } from "./config";
+
+export { applyDocumentLocale, localeDirection } from "./document-locale";
+
+export { ensureNamespaces } from "./resources";
+export type { EnsureNamespacesOptions } from "./resources";
+
+export { STARTUP_NAMESPACES, prepareI18n, resolveInitialLocale } from "./bootstrap";
+export type { I18nBootstrap, PrepareI18nOptions } from "./bootstrap";
+
+export { LocaleProvider, useLocale } from "./LocaleProvider";
+export type { LocaleContextValue, LocaleErrorCode, LocaleProviderProps } from "./LocaleProvider";
+
+export { SPLASH_ELEMENT_ID, removeSplash } from "./splash";
