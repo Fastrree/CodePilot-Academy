@@ -68,6 +68,10 @@ export function LocaleProvider({
   const [isChanging, setIsChanging] = useState(false);
   const [error, setError] = useState<LocaleErrorCode | null>(null);
   const sequence = useRef(0);
+  // Decisions must not depend on render-scoped state: two calls in the same tick
+  // (e.g. tr then en before React re-renders) have to respect "last request wins".
+  const localeRef = useRef<LocaleCode>(initialLocale);
+  const inFlightRef = useRef(false);
 
   // `prepareI18n` already applied this before the first render; keeping it here
   // covers direct provider usage and keeps <html lang/dir> authoritative.
@@ -81,28 +85,55 @@ export function LocaleProvider({
     [i18n, loader],
   );
 
+  /**
+   * Applies a language to i18next. `changeLanguage` mutates i18next's global language
+   * synchronously at call time (verified for 27.2.11), so this is only called for the
+   * newest request or to re-assert the active locale. Best-effort: the caller decides
+   * what the outcome means.
+   */
+  const assertLanguage = useCallback(
+    async (target: LocaleCode) => {
+      try {
+        await i18n.changeLanguage(target);
+      } catch {
+        /* best-effort assertion of the active language */
+      }
+    },
+    [i18n],
+  );
+
   const setLocale = useCallback(
     async (next: LocaleCode) => {
       if (!isSupportedLocale(next)) {
         return; // registry allowlist
       }
 
-      const isCurrent = next === locale;
-      if (isCurrent && !isChanging) {
-        return; // already active: no loading, no re-render
+      const isCurrent = next === localeRef.current;
+      if (isCurrent && !inFlightRef.current) {
+        return; // already active and nothing pending: no loading, no re-render
       }
 
       const token = sequence.current + 1;
       sequence.current = token;
 
       if (isCurrent) {
-        // A switch is in flight and the user chose the language that is still
-        // active: cancel it. i18next was never switched, so only local state changes.
-        setIsChanging(false);
+        // A switch is in flight and the user chose the language that is still active:
+        // cancel it. i18next's language must be re-asserted here because the
+        // superseded request may already have flipped its global language *before*
+        // its own token check (changeLanguage mutates state at call time).
+        inFlightRef.current = false;
         setError(null);
+        await assertLanguage(localeRef.current);
+        if (sequence.current !== token) {
+          return; // a newer request took over
+        }
+        persistLocale(localeRef.current);
+        applyDocumentLocale(localeRef.current);
+        setIsChanging(false);
         return;
       }
 
+      inFlightRef.current = true;
       setIsChanging(true);
       setError(null);
 
@@ -112,25 +143,33 @@ export function LocaleProvider({
           return; // superseded: a newer request owns the outcome
         }
 
-        await i18n.changeLanguage(next);
+        await assertLanguage(next);
         if (sequence.current !== token) {
           return; // superseded while awaiting i18next
         }
 
+        localeRef.current = next;
+        inFlightRef.current = false;
         persistLocale(next);
         applyDocumentLocale(next);
-        setLocaleState(next);
         setIsChanging(false);
+        setLocaleState(next);
       } catch {
         if (sequence.current !== token) {
           return; // a newer request owns the state
         }
-        // Keep the previous locale, i18next language and <html lang/dir>.
+        // Keep the previous locale, state and <html lang/dir>. No language re-assert
+        // is needed with the current two locales: a superseded request only reaches
+        // `changeLanguage` *after* its resources loaded, so the newest request cannot
+        // fail while loading the same target. Revisit when a third locale is added
+        // (a newer switch to a different, not-yet-loaded locale could then fail while
+        // a stale flip is still in effect).
+        inFlightRef.current = false;
         setError("language-load-failed");
         setIsChanging(false);
       }
     },
-    [ensure, i18n, isChanging, locale, namespaces],
+    [assertLanguage, ensure, namespaces],
   );
 
   const value = useMemo<LocaleContextValue>(

@@ -196,7 +196,9 @@ describe("LocaleProvider", () => {
     expect(result.current.locale).toBe("en");
     expect(i18n.language).toBe("en");
     expect(document.documentElement.lang).toBe("en");
-    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBeNull();
+    // Cancelling back to the active language is still an explicit choice, so it is
+    // committed (and it re-asserts i18next in case the stale request had flipped it).
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("en");
   });
 
   it("commits only the newest request when two independent loads resolve out of order", async () => {
@@ -339,4 +341,103 @@ describe("LocaleProvider", () => {
 
     expect(i18n.hasResourceBundle("en", "forms")).toBe(true);
   });
+
+  it("stays consistent when a stale tr switch finishes after the user has returned to en", async () => {
+    const i18n = newInstance();
+    const observed: string[] = [];
+    i18n.on("languageChanging", (lng: string) => observed.push(lng));
+
+    // Deterministic interleaving: hold changeLanguage's resolution so the global
+    // language has already flipped (real i18next behaviour: the mutation happens at
+    // call time) while the caller's await is still pending. One-shot, so later calls
+    // pass straight through.
+    let hold = true;
+    let release: (() => void) | undefined;
+    const realChangeLanguage = i18n.changeLanguage.bind(i18n) as (lng: string) => Promise<unknown>;
+    i18n.changeLanguage = (async (lng: string) => {
+      const result = await realChangeLanguage(lng);
+      if (hold) {
+        hold = false;
+        await new Promise<void>((resolve) => {
+          release = resolve;
+        });
+      }
+      return result;
+    }) as unknown as typeof i18n.changeLanguage;
+
+    const { loader, settleAll } = gatedLoader();
+    const { result } = renderHook(() => useLocale(), { wrapper: wrapper(i18n, loader) });
+
+    // A: switch to tr; it reaches the changeLanguage phase and is then held.
+    let requestA!: Promise<void>;
+    act(() => {
+      requestA = result.current.setLocale("tr");
+    });
+    await act(async () => {
+      settleAll(["tr/common", "tr/app"]);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(observed).toContain("tr"); // A really reached the changeLanguage phase
+    expect(i18n.language).toBe("tr"); // ...and already mutated the global language
+    expect(result.current.locale).toBe("en"); // ...but has not committed the UI state yet
+
+    // B: the user goes back to en while A is still finishing.
+    let requestB!: Promise<void>;
+    act(() => {
+      requestB = result.current.setLocale("en");
+    });
+    await act(async () => {
+      await requestB;
+    });
+
+    // Let A complete *after* B.
+    await act(async () => {
+      release?.();
+      await requestA;
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(result.current.locale).toBe("en");
+    expect(result.current.isChanging).toBe(false);
+    expect(result.current.error).toBeNull();
+    expect(i18n.language).toBe("en");
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("en");
+  });
+
+  it("never flips the global language when the pending switch is cancelled before it loads (reverse order)", async () => {
+    const i18n = newInstance();
+    const observed: string[] = [];
+    i18n.on("languageChanging", (lng: string) => observed.push(lng));
+
+    const { loader, settleAll } = gatedLoader();
+    const { result } = renderHook(() => useLocale(), { wrapper: wrapper(i18n, loader) });
+
+    let requestA!: Promise<void>;
+    let requestB!: Promise<void>;
+    act(() => {
+      requestA = result.current.setLocale("tr"); // A: resources still pending
+      requestB = result.current.setLocale("en"); // B: back to en before A loads
+    });
+
+    await act(async () => {
+      settleAll(["tr/common", "tr/app"]);
+      await requestA;
+      await requestB;
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(observed).not.toContain("tr"); // A never reached the changeLanguage phase
+    expect(result.current.locale).toBe("en");
+    expect(i18n.language).toBe("en");
+    expect(document.documentElement.lang).toBe("en");
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("en");
+  });
+
 });
+
+/* Note: a "newest request fails while a stale flip is in effect" scenario is not
+   reachable with the current two locales (a superseded request only reaches
+   i18next after its resources loaded, so the newest request cannot fail while
+   loading the same target). It is documented in LocaleProvider for the future. */
