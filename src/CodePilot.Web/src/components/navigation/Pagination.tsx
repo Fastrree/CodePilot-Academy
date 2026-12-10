@@ -1,13 +1,27 @@
 import { cx } from "../utils/cx";
 import styles from "./pagination.module.css";
 
+/** Every user-facing text of the pagination control, supplied by the app layer. */
+export interface PaginationLabels {
+  /** Accessible name for the navigation landmark. */
+  label: string;
+  /** Accessible name for the "previous page" control. */
+  previous: string;
+  /** Accessible name for the "next page" control. */
+  next: string;
+  /**
+   * Accessible name for a numbered control (for example "Page 3" / "Sayfa 3").
+   * A formatter keeps dynamic text (`{{page}}` interpolation) in the app layer.
+   */
+  page: (page: number) => string;
+}
+
 export interface PaginationProps {
   /** Current page (1-based). */
   page: number;
   pageCount: number;
   onPageChange: (page: number) => void;
-  /** Accessible name for the navigation landmark. */
-  label?: string;
+  labels: PaginationLabels;
   /** How many page numbers to show around the current page. */
   siblingCount?: number;
   className?: string;
@@ -35,11 +49,11 @@ function buildPages(page: number, pageCount: number, siblingCount: number): Arra
 }
 
 /** Accessible pagination control with prev/next and numbered pages. */
-export function Pagination({ page, pageCount, onPageChange, label = "Pagination", siblingCount = 1, className }: PaginationProps) {
+export function Pagination({ page, pageCount, onPageChange, labels, siblingCount = 1, className }: PaginationProps) {
   const pages = buildPages(page, pageCount, siblingCount);
 
   return (
-    <nav aria-label={label} className={cx(styles.pagination, className)}>
+    <nav aria-label={labels.label} className={cx(styles.pagination, className)}>
       <ul className={styles.list}>
         <li>
           <button
@@ -47,7 +61,7 @@ export function Pagination({ page, pageCount, onPageChange, label = "Pagination"
             className={styles.control}
             onClick={() => onPageChange(page - 1)}
             disabled={page <= 1}
-            aria-label="Previous page"
+            aria-label={labels.previous}
           >
             ‹
           </button>
@@ -64,7 +78,7 @@ export function Pagination({ page, pageCount, onPageChange, label = "Pagination"
                 className={cx(styles.control, entry === page && styles.current)}
                 onClick={() => onPageChange(entry)}
                 aria-current={entry === page ? "page" : undefined}
-                aria-label={`Page ${entry}`}
+                aria-label={labels.page(entry)}
               >
                 {entry}
               </button>
@@ -77,7 +91,7 @@ export function Pagination({ page, pageCount, onPageChange, label = "Pagination"
             className={styles.control}
             onClick={() => onPageChange(page + 1)}
             disabled={page >= pageCount}
-            aria-label="Next page"
+            aria-label={labels.next}
           >
             ›
           </button>

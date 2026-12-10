@@ -1,13 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
-import { ThemeProvider } from "./theme";
+import { AppTestProviders } from "./test/app-i18n";
 
 function renderApp() {
   return render(
-    <ThemeProvider initialMode="light">
+    <AppTestProviders>
       <App />
-    </ThemeProvider>,
+    </AppTestProviders>,
   );
 }
 

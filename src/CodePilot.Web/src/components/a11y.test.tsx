@@ -64,7 +64,7 @@ function FeedbackComposition() {
 function NavigationComposition() {
   return (
     <section aria-label="Navigation">
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Lesson" }]} />
+      <Breadcrumb label="Breadcrumb" items={[{ label: "Home", href: "/" }, { label: "Lesson" }]} />
       <Tabs
         label="Sections"
         items={[
@@ -72,7 +72,17 @@ function NavigationComposition() {
           { id: "b", label: "Exercises", content: <Text>Exercises</Text> },
         ]}
       />
-      <Pagination page={2} pageCount={5} onPageChange={() => undefined} />
+      <Pagination
+        page={2}
+        pageCount={5}
+        onPageChange={() => undefined}
+        labels={{
+          label: "Pagination",
+          previous: "Previous page",
+          next: "Next page",
+          page: (page) => `Page ${page}`,
+        }}
+      />
     </section>
   );
 }
@@ -82,7 +92,13 @@ function DialogComposition() {
   return (
     <section aria-label="Dialog">
       <Button onClick={() => setOpen(true)}>Open</Button>
-      <Dialog open={open} onClose={() => setOpen(false)} title="Dialog title" description="Dialog description">
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Dialog title"
+        description="Dialog description"
+        closeLabel="Close"
+      >
         <Text>Dialog body</Text>
       </Dialog>
     </section>

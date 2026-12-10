@@ -1,14 +1,15 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ThemeProvider } from "../theme";
+import type { LocaleCode } from "../i18n";
+import { AppTestProviders } from "../test/app-i18n";
 import { expectNoA11yViolations } from "../test/axe";
 import { ShowcaseApp } from "./ShowcaseApp";
 
-function renderShowcase(theme: "light" | "dark" = "light") {
+function renderShowcase(theme: "light" | "dark" = "light", locale: LocaleCode = "en") {
   return render(
-    <ThemeProvider initialMode={theme}>
+    <AppTestProviders theme={theme} locale={locale}>
       <ShowcaseApp />
-    </ThemeProvider>,
+    </AppTestProviders>,
   );
 }
 
@@ -34,6 +35,19 @@ describe("ShowcaseApp (development-only)", () => {
   it("demonstrates the theme control", () => {
     renderShowcase();
     expect(screen.getByRole("group", { name: "Theme" })).toBeTruthy();
+  });
+
+  it("localizes the design-system chrome in Turkish", () => {
+    renderShowcase("light", "tr");
+
+    // ThemeToggle, Breadcrumb, Pagination and the dismissible Alert are rendered by
+    // the showcase; their texts must come from the Turkish catalogues.
+    expect(screen.getByRole("group", { name: "Tema" })).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: "Sayfa yolu" })).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: "Sayfalama" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Sayfa 2" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Kapat" })).toBeTruthy(); // Alert dismiss control
+    expect(screen.queryByRole("group", { name: "Theme" })).toBeNull();
   });
 
   it("has no axe violations in the light theme", async () => {

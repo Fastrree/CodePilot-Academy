@@ -39,7 +39,7 @@ export type { DropdownMenuItem, DropdownMenuProps } from "./overlays/DropdownMen
 export { Breadcrumb } from "./navigation/Breadcrumb";
 export type { BreadcrumbItem, BreadcrumbProps } from "./navigation/Breadcrumb";
 export { Pagination } from "./navigation/Pagination";
-export type { PaginationProps } from "./navigation/Pagination";
+export type { PaginationLabels, PaginationProps } from "./navigation/Pagination";
 export { Tabs } from "./navigation/Tabs";
 export type { TabItem, TabsProps } from "./navigation/Tabs";
 

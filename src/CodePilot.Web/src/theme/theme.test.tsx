@@ -102,7 +102,7 @@ describe("ThemeProvider and ThemeToggle", () => {
   it("applies the initial mode and renders an accessible radio group", () => {
     render(
       <ThemeProvider initialMode="dark">
-        <ThemeToggle />
+        <ThemeToggle label="Theme" labels={{ light: "Light", dark: "Dark", system: "System" }} />
       </ThemeProvider>,
     );
 
@@ -115,7 +115,7 @@ describe("ThemeProvider and ThemeToggle", () => {
     const user = userEvent.setup();
     render(
       <ThemeProvider initialMode="light">
-        <ThemeToggle />
+        <ThemeToggle label="Theme" labels={{ light: "Light", dark: "Dark", system: "System" }} />
       </ThemeProvider>,
     );
 
@@ -129,10 +129,22 @@ describe("ThemeProvider and ThemeToggle", () => {
     stubMatchMedia(true);
     render(
       <ThemeProvider initialMode="system">
-        <ThemeToggle />
+        <ThemeToggle label="Theme" labels={{ light: "Light", dark: "Dark", system: "System" }} />
       </ThemeProvider>,
     );
 
     expect(document.documentElement.dataset.theme).toBe("dark");
+  });
+
+  it("renders exactly the labels it is given (no baked-in English defaults)", () => {
+    render(
+      <ThemeProvider initialMode="light">
+        <ThemeToggle label="Tema" labels={{ light: "Açık", dark: "Koyu", system: "Sistem" }} />
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByRole("group", { name: "Tema" })).toBeTruthy();
+    expect(screen.getByRole("radio", { name: "Koyu" })).toBeTruthy();
+    expect(screen.queryByRole("radio", { name: "Dark" })).toBeNull();
   });
 });

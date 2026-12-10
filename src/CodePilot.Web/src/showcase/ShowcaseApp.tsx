@@ -1,7 +1,8 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { AppThemeToggle } from "../app/AppThemeToggle";
 import { darkTokens, globalTokens, lightTokens } from "../design-tokens";
-import { ThemeToggle } from "../theme";
 import {
   Alert,
   Badge,
@@ -58,6 +59,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
  * part of the production bundle.
  */
 export function ShowcaseApp() {
+  const { t } = useTranslation();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [page, setPage] = useState(2);
 
@@ -72,7 +74,7 @@ export function ShowcaseApp() {
                 Development-only showcase. Toggle the theme to compare light and dark side by side.
               </Text>
             </Stack>
-            <ThemeToggle />
+            <AppThemeToggle />
           </Inline>
         </Container>
       </header>
@@ -231,7 +233,7 @@ export function ShowcaseApp() {
               <Alert variant="info" title="Information">
                 Informational message.
               </Alert>
-              <Alert variant="success" title="Saved" onDismiss={() => undefined}>
+              <Alert variant="success" title="Saved" onDismiss={() => undefined} dismissLabel={t("actions.dismiss")}>
                 Your changes were saved.
               </Alert>
               <Alert variant="warning" title="Careful">
@@ -287,7 +289,10 @@ export function ShowcaseApp() {
 
           <Section id="navigation" title="Navigation">
             <Stack gap="6">
-              <Breadcrumb items={[{ label: "Home", href: "#navigation" }, { label: "Modules" }, { label: "Lesson 1" }]} />
+              <Breadcrumb
+                label={t("navigation.breadcrumb.label")}
+                items={[{ label: "Home", href: "#navigation" }, { label: "Modules" }, { label: "Lesson 1" }]}
+              />
               <Tabs
                 label="Lesson sections"
                 items={[
@@ -297,7 +302,17 @@ export function ShowcaseApp() {
                   { id: "disabled", label: "Locked", disabled: true },
                 ]}
               />
-              <Pagination page={page} pageCount={12} onPageChange={setPage} />
+              <Pagination
+                page={page}
+                pageCount={12}
+                onPageChange={setPage}
+                labels={{
+                  label: t("navigation.pagination.label"),
+                  previous: t("navigation.pagination.previous"),
+                  next: t("navigation.pagination.next"),
+                  page: (target) => t("navigation.pagination.page", { page: target }),
+                }}
+              />
             </Stack>
           </Section>
 
@@ -330,6 +345,7 @@ export function ShowcaseApp() {
         onClose={() => setDialogOpen(false)}
         title="Confirm deletion"
         description="This action cannot be undone."
+        closeLabel={t("actions.close")}
         footer={
           <>
             <Button variant="ghost" onClick={() => setDialogOpen(false)}>

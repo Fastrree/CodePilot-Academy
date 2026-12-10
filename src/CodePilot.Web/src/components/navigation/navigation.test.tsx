@@ -49,18 +49,37 @@ describe("Tabs", () => {
 
 describe("Breadcrumb", () => {
   it("marks the current page and links earlier items", () => {
-    render(<Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Modules", href: "/modules" }, { label: "Lesson 1" }]} />);
+    render(
+      <Breadcrumb
+        label="Breadcrumb"
+        items={[{ label: "Home", href: "/" }, { label: "Modules", href: "/modules" }, { label: "Lesson 1" }]}
+      />,
+    );
 
     expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/");
     expect(screen.getByText("Lesson 1").getAttribute("aria-current")).toBe("page");
     expect(screen.queryByRole("link", { name: "Lesson 1" })).toBeNull();
   });
+
+  it("uses the navigation label it is given", () => {
+    render(<Breadcrumb label="Sayfa yolu" items={[{ label: "Ana sayfa", href: "/" }, { label: "Ders" }]} />);
+
+    expect(screen.getByRole("navigation", { name: "Sayfa yolu" })).toBeTruthy();
+    expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).toBeNull();
+  });
 });
 
 describe("Pagination", () => {
+  const labels = {
+    label: "Pagination",
+    previous: "Previous page",
+    next: "Next page",
+    page: (page: number) => `Page ${page}`,
+  };
+
   it("marks the current page and disables previous on the first page", () => {
-    render(<Pagination page={1} pageCount={5} onPageChange={() => undefined} />);
+    render(<Pagination page={1} pageCount={5} onPageChange={() => undefined} labels={labels} />);
 
     expect(screen.getByRole("button", { name: "Page 1" }).getAttribute("aria-current")).toBe("page");
     expect((screen.getByRole("button", { name: "Previous page" }) as HTMLButtonElement).disabled).toBe(true);
@@ -70,7 +89,7 @@ describe("Pagination", () => {
   it("disables next on the last page and notifies page changes", async () => {
     const user = userEvent.setup();
     const onPageChange = vi.fn();
-    render(<Pagination page={5} pageCount={5} onPageChange={onPageChange} />);
+    render(<Pagination page={5} pageCount={5} onPageChange={onPageChange} labels={labels} />);
 
     expect((screen.getByRole("button", { name: "Next page" }) as HTMLButtonElement).disabled).toBe(true);
 
@@ -79,10 +98,33 @@ describe("Pagination", () => {
   });
 
   it("shows ellipses for long page ranges", () => {
-    const { container } = render(<Pagination page={6} pageCount={20} onPageChange={() => undefined} />);
+    const { container } = render(
+      <Pagination page={6} pageCount={20} onPageChange={() => undefined} labels={labels} />,
+    );
 
     expect(container.textContent).toContain("…");
     expect(screen.getByRole("button", { name: "Page 1" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Page 20" })).toBeTruthy();
+  });
+
+  it("uses the labels and page formatter it is given", () => {
+    render(
+      <Pagination
+        page={2}
+        pageCount={4}
+        onPageChange={() => undefined}
+        labels={{
+          label: "Sayfalama",
+          previous: "Önceki sayfa",
+          next: "Sonraki sayfa",
+          page: (page: number) => `Sayfa ${page}`,
+        }}
+      />,
+    );
+
+    expect(screen.getByRole("navigation", { name: "Sayfalama" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Sayfa 2" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Önceki sayfa" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Previous page" })).toBeNull();
   });
 });

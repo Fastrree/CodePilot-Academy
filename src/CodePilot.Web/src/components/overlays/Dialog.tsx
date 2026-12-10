@@ -27,8 +27,8 @@ export interface DialogProps {
   size?: "sm" | "md" | "lg";
   /** Close when the backdrop is clicked (default `true`). */
   closeOnOverlayClick?: boolean;
-  /** Accessible name for the close button. */
-  closeLabel?: string;
+  /** Accessible name for the close control, supplied by the app layer. */
+  closeLabel: string;
 }
 
 /**
@@ -46,7 +46,7 @@ export function Dialog({
   footer,
   size = "md",
   closeOnOverlayClick = true,
-  closeLabel = "Close",
+  closeLabel,
 }: DialogProps) {
   const titleId = useId();
   const descriptionId = useId();

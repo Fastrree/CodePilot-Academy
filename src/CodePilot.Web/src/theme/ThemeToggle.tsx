@@ -5,27 +5,21 @@ import { useTheme } from "./ThemeProvider";
 import styles from "./ThemeToggle.module.css";
 
 export interface ThemeToggleProps {
-  /** Accessible group label. */
-  label?: string;
+  /** Accessible name for the group (rendered as the `legend`). */
+  label: string;
   /**
-   * Per-option labels. Kept as props (English defaults) so the control carries no
-   * hardcoded copy once i18n lands (CP-FE-010); the design system does not own copy.
+   * Visible label for every mode. Supplied by the app layer (see
+   * `src/app/AppThemeToggle.tsx`); the design system never owns user-facing copy.
    */
-  labels?: Partial<Record<ThemeMode, string>>;
+  labels: Record<ThemeMode, string>;
   className?: string;
 }
 
-const DEFAULT_LABELS: Record<ThemeMode, string> = {
-  light: "Light",
-  dark: "Dark",
-  system: "System",
-};
-
 /**
  * Accessible theme picker: a native radio group (keyboard + screen-reader friendly),
- * so no custom ARIA is needed.
+ * so no custom ARIA is needed. It renders exactly the labels it is given.
  */
-export function ThemeToggle({ label = "Theme", labels, className }: ThemeToggleProps) {
+export function ThemeToggle({ label, labels, className }: ThemeToggleProps) {
   const { mode, setMode } = useTheme();
   const name = useId();
 
@@ -42,7 +36,7 @@ export function ThemeToggle({ label = "Theme", labels, className }: ThemeToggleP
               checked={mode === option}
               onChange={() => setMode(option)}
             />
-            <span>{labels?.[option] ?? DEFAULT_LABELS[option]}</span>
+            <span>{labels[option]}</span>
           </label>
         ))}
       </div>

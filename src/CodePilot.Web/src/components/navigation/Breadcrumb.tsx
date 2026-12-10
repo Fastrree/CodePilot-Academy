@@ -8,13 +8,13 @@ export interface BreadcrumbItem {
 
 export interface BreadcrumbProps {
   items: BreadcrumbItem[];
-  /** Accessible name for the navigation landmark. */
-  label?: string;
+  /** Accessible name for the navigation landmark, supplied by the app layer. */
+  label: string;
   className?: string;
 }
 
 /** Breadcrumb trail with `aria-current` on the final item. */
-export function Breadcrumb({ items, label = "Breadcrumb", className }: BreadcrumbProps) {
+export function Breadcrumb({ items, label, className }: BreadcrumbProps) {
   return (
     <nav aria-label={label} className={className}>
       <ol className={styles.list}>

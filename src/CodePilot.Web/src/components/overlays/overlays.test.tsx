@@ -20,6 +20,7 @@ function DialogHarness({ closeOnOverlayClick = true, onClose = vi.fn() }: { clos
         }}
         title="Confirm deletion"
         description="This cannot be undone."
+        closeLabel="Close"
         footer={<button>Confirm</button>}
       >
         <button>Inside action</button>
@@ -32,6 +33,17 @@ describe("Dialog", () => {
   it("is not rendered while closed", () => {
     render(<DialogHarness />);
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("uses the close label it is given", () => {
+    render(
+      <Dialog open onClose={() => undefined} title="Başlık" closeLabel="Kapat">
+        Body
+      </Dialog>,
+    );
+
+    expect(screen.getByRole("button", { name: "Kapat" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
   });
 
   it("exposes modal semantics and moves focus into the dialog", async () => {

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { fetchApiHealth, type ApiHealth } from "./api";
+import { AppThemeToggle } from "./app/AppThemeToggle";
 import { brand } from "./brand";
 import { Badge, Heading, Inline, Stack, Text } from "./components";
-import { ThemeToggle } from "./theme";
 import styles from "./App.module.css";
 
 type Status = { kind: "loading" } | { kind: "ok"; data: ApiHealth } | { kind: "error" };
@@ -53,7 +53,7 @@ export function App() {
           {status.kind === "error" && <Badge tone="danger">API unreachable</Badge>}
         </div>
 
-        <ThemeToggle />
+        <AppThemeToggle />
 
         <Text tone="muted" size="sm">
           {brand.phaseNote}

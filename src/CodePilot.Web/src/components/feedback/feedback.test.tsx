@@ -31,6 +31,13 @@ describe("Alert", () => {
     await user.click(screen.getByRole("button", { name: "Dismiss alert" }));
     expect(onDismiss).toHaveBeenCalledOnce();
   });
+
+  it("renders no dismiss control when the alert is not dismissible", () => {
+    render(<Alert variant="info">Info message</Alert>);
+
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Dismiss" })).toBeNull();
+  });
 });
 
 describe("Badge", () => {
