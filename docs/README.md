@@ -46,6 +46,7 @@ here.
 | [`architecture/api.md`](architecture/api.md) | API conventions: versioning, errors, validation, correlation, localization, OpenAPI | Foundation for Identity endpoints |
 | [`architecture/authentication.md`](architecture/authentication.md) | Cookie authentication: endpoints, cookie/CSRF configuration, flows | Realizes ADR-0008 |
 | [`architecture/authorization.md`](architecture/authorization.md) | Deny-by-default policies, role matrix, anonymous inventory, `IUserContext` | Realizes ADR-0010 |
+| [`architecture/frontend-design-system.md`](architecture/frontend-design-system.md) | Design tokens, theming, component library, a11y and responsive results | Realizes ADR-0011 |
 
 ## 2b. Architecture decision records (`docs/engineering/adr/`)
 
@@ -61,6 +62,7 @@ here.
 | [`adr/ADR-0008-authentication-architecture.md`](engineering/adr/ADR-0008-authentication-architecture.md) | Authentication, session and CSRF architecture | Security-critical |
 | [`adr/ADR-0009-data-protection-keys.md`](engineering/adr/ADR-0009-data-protection-keys.md) | Data Protection key storage and production hardening | Security-critical |
 | [`adr/ADR-0010-authorization-architecture.md`](engineering/adr/ADR-0010-authorization-architecture.md) | Authorization architecture (deny-by-default, policies, user context) | Security-critical |
+| [`adr/ADR-0011-frontend-design-system.md`](engineering/adr/ADR-0011-frontend-design-system.md) | Frontend design system (tokens, theming, component library) | Cross-cutting UI |
 
 ## 3. Product (`docs/product/`)
 

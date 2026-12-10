@@ -1,0 +1,182 @@
+# Frontend Design System
+
+**Last updated:** 2026-12-11
+**Related:** ADR-0005 (i18n/brand/theming), ADR-0011 (design system), ADR-0006
+(solution layout), `docs/architecture/overview.md`, `docs/product/non-functional-requirements.md`
+
+The design system is the visual and technical foundation every future CodePilot
+Academy screen builds on: one token source, two themes plus a system preference,
+and a small, accessible React component library. It contains **no product
+screens** — those arrive in later milestones.
+
+## 1. Principles
+
+- **One source of truth** for visual values (colors, type, spacing, radius, shadow,
+  motion, z-index). Values are never copy-pasted between components.
+- **Native-first accessibility:** semantic HTML and platform behavior first; ARIA
+  only where it adds meaning.
+- **Backend-independent:** UI components carry no domain logic and no API calls.
+- **Strict, typed prop APIs**; no `any`.
+- **Errors are handled, never decorative:** loading, disabled, error and empty
+  states are part of each component.
+
+## 2. Structure
+
+```
+src/
+  design-tokens/   tokens.ts (source) · tokens.generated.css (generated) · index.ts (JS breakpoints)
+  theme/           theme.ts · ThemeProvider.tsx · ThemeToggle.tsx · index.ts
+  styles/          global.css (reset + element defaults only)
+  components/
+    layout/        Container · Stack · Inline · Grid · Divider
+    typography/    Heading · Text · Label · CodeText
+    ui/            Button · IconButton · Link
+    forms/         FormField · FormError · Input · Textarea · Select · Checkbox · Radio · RadioGroup · Switch
+    feedback/      Alert · Badge · Spinner · Skeleton · Progress · EmptyState
+    overlays/      Dialog · Tooltip · DropdownMenu
+    navigation/    Tabs · Breadcrumb · Pagination
+    utils/         cx · aria helpers
+  showcase/        ShowcaseApp.tsx (development-only)
+  test/            setup.ts · axe.ts
+```
+
+Component styling uses **CSS Modules** (`*.module.css`); every declaration
+references a `--cp-*` custom property. `global.css` holds only the reset, element
+defaults, focus-visible styling and the reduced-motion rule.
+
+## 3. Design tokens
+
+Source: `src/design-tokens/tokens.ts`. Generator:
+`scripts/generate-css-tokens.mjs` → `src/design-tokens/tokens.generated.css`
+(174 tokens). The generated file is deterministic; `npm run tokens:check` fails on
+any drift and runs in CI. **Never edit the generated CSS by hand.**
+
+| Category | Tokens |
+|---|---|
+| Color (semantic, per theme) | `color-bg`, `color-surface`, `color-surface-elevated`, `color-surface-sunken`, `color-text`, `color-text-secondary`, `color-text-muted`, `color-text-inverse`, `color-border`, `color-border-strong`, `color-primary(-hover/-active/-contrast/-subtle)`, `color-accent`, `color-accent-soft`, `color-success/-warning/-danger/-info` (+ `-bg`, `-border`), `color-danger-strong`, `color-focus`, `color-overlay`, `color-selection-bg`, `color-skeleton(-highlight)` |
+| Typography | `font-sans`, `font-mono`, `font-size-xs…5xl`, `font-weight-regular…bold`, `line-height-tight…relaxed`, `letter-spacing-*`, `heading-1…6-{size,line-height,weight,letter-spacing}`, `code-size` |
+| Spacing | `space-0,1,2,3,4,5,6,8,10,12,16,20,24` (4px base) |
+| Radius | `radius-none,sm,md,lg,xl,2xl,full` |
+| Shadow | `shadow-xs,sm,md,lg` |
+| Motion | `duration-instant/fast/normal/slow`, `ease-standard/in/out`, `transition-fast/normal` |
+| Z-index | `z-base,dropdown,sticky,overlay,modal,popover,tooltip,toast` |
+| Layout/controls | `container-sm…xl`, `gutter(-md/-lg)`, `control-height-sm/md/lg`, `border-width(-strong)`, `focus-ring-width/offset`, `disabled-opacity` |
+
+**Brand values are preserved** (`#101827`, `#3987F6`, `#8CC8FF`, `#F7F9FC`). The
+raw brand blue stays as `color-accent` (focus/decorative); text-bearing surfaces
+use an accessible shade of the same hue (`color-primary`) because white on
+`#3987F6` is only 3.5:1.
+
+Breakpoints (`design-tokens/index.ts`): mobile 320, sm 480, tablet 768, desktop
+1024, wide 1440. CSS media queries cannot use `var()`, so component styles use the
+literal px values with a comment referencing this map.
+
+## 4. Theming
+
+- `ThemeMode = "light" | "dark" | "system"`.
+- `ThemeProvider` (`useTheme()`) owns the preference, applies
+  `document.documentElement.dataset.theme` + `color-scheme`, persists to
+  `localStorage` (`codepilot.theme`) and follows OS changes while in `system` mode.
+- A tiny **pre-paint script in `index.html`** applies the theme before first paint,
+  so there is no theme flash. All storage/matchMedia access is wrapped so a failure
+  never blocks the app.
+- `ThemeToggle` is a native radio group (Light / Dark / System).
+- Both themes define the **same semantic keys** (asserted by test); only shades
+  change, never roles.
+
+Deployment/ops note: theme preference is frontend-only in this milestone (not
+stored on the user profile).
+
+## 5. Component inventory
+
+| Group | Components | Notes |
+|---|---|---|
+| Layout | `Container`, `Stack`, `Inline`, `Grid`, `Divider` | token gaps; `as` element override; responsive grid (`columns="auto"`) |
+| Typography | `Heading`, `Text`, `Label`, `CodeText` | semantic level independent of visual size; `Label` marks required fields |
+| Actions | `Button`, `IconButton`, `Link` | variants primary/secondary/outline/ghost/danger; sizes sm/md/lg; loading + disabled; `IconButton` requires `aria-label` |
+| Forms | `FormField`, `FormError`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `RadioGroup`, `Switch` | `FormField` owns label/hint/error ids and shares them via context; labels are never placeholders |
+| Feedback | `Alert`, `Badge`, `Spinner`, `Skeleton`, `Progress`, `EmptyState` | Alert `role=alert` for warning/danger else `role=status`; decorative states are `aria-hidden` |
+| Overlays | `Dialog`, `Tooltip`, `DropdownMenu` | explicit focus trap, Escape, focus restore, backdrop close; menu with arrow keys |
+| Navigation | `Tabs`, `Breadcrumb`, `Pagination` | WAI-ARIA tabs pattern; `aria-current`; ellipsis ranges |
+
+Representative APIs:
+
+```tsx
+<Button variant="danger" size="lg" loading onClick={save}>Delete</Button>
+
+<FormField label="Email" hint="Used for sign-in." required>
+  <Input type="email" autoComplete="email" />
+</FormField>
+
+<Dialog open={open} onClose={close} title="Confirm" description="This cannot be undone.">
+  <Text>Are you sure?</Text>
+</Dialog>
+```
+
+Only components with a real current need were built; none were added to "complete a
+list". Every listed component is used by the showcase and covered by tests.
+
+## 6. Accessibility
+
+Target: **WCAG 2.2 AA**. Verified in this milestone:
+
+- **Contrast:** token pairs asserted ≥ 4.5:1 (text) and ≥ 3:1 (focus indicator) for
+  both themes in `tokens.contrast.test.ts`. This caught and fixed a real defect
+  (light `color-danger` was 4.41:1 → darkened to `#c81e1e`).
+- **Automated axe:** `axe-core` runs over form/feedback/navigation/dialog
+  compositions and the showcase, in light and dark (`src/components/a11y.test.tsx`,
+  `showcase.test.tsx`). It caught a heading-order defect (an `h2 → h4` jump).
+- **Keyboard + focus:** keyboard tests for Button, Checkbox, Switch, Tabs,
+  DropdownMenu and Dialog; `:focus-visible` ring defined globally.
+- **Dialog:** focus moves in, Tab/Shift+Tab trap, Escape closes, focus returns to
+  the trigger, body scroll locks.
+- **Reduced motion:** global `prefers-reduced-motion` rule disables animation and
+  transitions.
+- **Semantic HTML first:** `button`, `label`, `fieldset/legend`, `nav`, `ol`, `hr`,
+  `role=switch` on a native checkbox — ARIA is used only where needed.
+
+**A green axe run is not proof of full conformance.** Not automated here and still
+outstanding: `CP-A11Y-007` (manual screen-reader pass) and a full manual audit
+(200% zoom/reflow, forced colors, longer translations). `color-contrast` is
+disabled in the jsdom axe runs (no layout engine) and verified separately against
+the tokens.
+
+## 7. Responsive
+
+Real-browser (Chromium, via Playwright) checks at **320 / 375 / 768 / 1024 / 1440**
+for both the app and the showcase: **0 px horizontal overflow** at every
+combination; the only elements crossing the viewport (showcase at 320/375) sit
+inside intentional horizontal scrollers (tab list, code block). Screenshots were
+captured for each combination. See the milestone report for the measurements.
+
+## 8. Showcase (development only)
+
+`ShowcaseApp` (`src/showcase/`) renders the token palette, typography scale,
+spacing/radius/elevation samples, all button variants, form states, feedback
+states, overlays, navigation and responsive samples.
+
+It is reached only via `?showcase` **and only in development**
+(`import.meta.env.DEV`). Because that flag is statically `false` in production
+builds, the branch and the lazily imported module are removed: the production
+bundle contains **no** showcase code (verified by inspecting `dist/`).
+
+## 9. Testing
+
+- `npm test` — Vitest + Testing Library; 82 tests across 12 files (behavior,
+  keyboard, dialog focus, theme, contrast, axe).
+- Dev-only test tooling: `axe-core` and `@testing-library/user-event` are
+  **devDependencies** (not in the runtime bundle).
+- `npm run typecheck` (strict), `npm run lint`, `npm run tokens:check`,
+  `npm run build`.
+
+## 10. Convention
+
+- One component per concern; shared styling through tokens, not ad-hoc values.
+- `cx(...)` for conditional class names; no styling libraries.
+- No `any`; props are explicitly typed; sensible defaults everywhere.
+- Components never call the backend.
+
+## 11. Out of scope (this milestone)
+
+Login/register screens, dashboards, curriculum/lesson pages, Monaco, AI chat,
+backend integration, i18n (`CP-FE-010`), and user-profile/preference persistence.

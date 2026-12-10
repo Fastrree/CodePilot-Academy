@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "note": "Machine-readable status for the master checklist. Items not listed here default to status=Open with the domain default priority/phase. Rules: 'Implemented' requires non-empty evidence; 'N/A' requires a non-empty note. Run: node scripts/checklist/generate-status.mjs",
   "items": {
     "CP-GOV-001": { "status": "Implemented", "evidence": "docs/README.md" },
@@ -51,14 +51,24 @@
     "CP-DB-003": { "status": "Implemented", "evidence": "src/CodePilot.Database/Migrations; .github/workflows/ci.yml (drift check)" },
 
     "CP-FE-001": { "status": "Implemented", "evidence": "src/CodePilot.Web/package.json; src/CodePilot.Web/tsconfig.json" },
-    "CP-FE-002": { "status": "Implemented", "evidence": "src/CodePilot.Web/tsconfig.json (strict); ESLint" },
-    "CP-FE-009": { "status": "Partial", "note": "prefers-color-scheme tokens; explicit toggle/system control later" },
-    "CP-FE-011": { "status": "Partial", "note": "Basic responsive start screen; full breakpoints later" },
+    "CP-FE-002": { "status": "Implemented", "evidence": "src/CodePilot.Web/tsconfig.json (strict); ESLint; no `any` in src (verified)" },
+    "CP-FE-003": { "status": "Implemented", "evidence": "Component library + tokens + CSS Modules: src/CodePilot.Web/src/components, design-tokens, theme; docs/architecture/frontend-design-system.md; ADR-0011" },
+    "CP-FE-007": { "status": "Partial", "note": "Accessible validation states (aria-invalid/describedby + FormError) implemented; validation rules stay server-side (CP-FE-007 closes with the first real form milestone)" },
+    "CP-FE-009": { "status": "Implemented", "evidence": "Light/Dark/System themes: src/CodePilot.Web/src/theme (ThemeProvider, ThemeToggle, pre-paint script); tests/theme.test.tsx; ADR-0011" },
+    "CP-FE-011": { "status": "Partial", "note": "Design-system components verified in a real browser at 320/375/768/1024/1440 (0px overflow); product screens/pages later" },
     "CP-FE-010": { "status": "Open", "note": "i18n not wired yet; English strings hardcoded temporarily (Phase 1 i18n milestone)" },
 
     "CP-TEST-003": { "status": "Implemented", "evidence": "tests/CodePilot.Api.Tests/DatabaseIntegrationTests.cs (real PostgreSQL)" },
     "CP-TEST-004": { "status": "Implemented", "evidence": "tests/CodePilot.Api.Tests/AuthorizationTests.cs (real HTTP + PostgreSQL), AuthorizationPolicyTests.cs, UserContextTests.cs" },
-    "CP-TEST-005": { "status": "Implemented", "evidence": "src/CodePilot.Web/src/App.test.tsx (Vitest + Testing Library)" },
+    "CP-TEST-005": { "status": "Implemented", "evidence": "src/CodePilot.Web/src/**/*.test.tsx — 82 tests (components, theme, axe, App); Vitest + Testing Library" },
+    "CP-A11Y-001": { "status": "Partial", "note": "WCAG 2.2 AA adopted; automated axe + token contrast + keyboard/dialog tests pass; full manual audit (screen reader, 200% zoom, forced colors) outstanding" },
+    "CP-A11Y-002": { "status": "Implemented", "evidence": "Global :focus-visible ring (styles/global.css); keyboard tests in ui/forms/overlays/navigation suites" },
+    "CP-A11Y-003": { "status": "Implemented", "evidence": "Native-first semantics (button/label/fieldset/legend/nav/ol/hr, role=switch on checkbox); axe passes: src/components/a11y.test.tsx" },
+    "CP-A11Y-004": { "status": "Partial", "note": "Text contrast asserted >=4.5:1 and focus >=3:1 via tokens.contrast.test.ts; md/lg controls are 44px+; dense 'sm' controls and a full target-size audit remain" },
+    "CP-A11Y-005": { "status": "Implemented", "evidence": "prefers-reduced-motion rule (styles/global.css) + animations disabled in indicators/button CSS" },
+    "CP-A11Y-006": { "status": "Implemented", "evidence": "FormField/FormError wiring + Dialog focus trap/Escape/focus restore: src/components/forms/forms.test.tsx, overlays/overlays.test.tsx" },
+    "CP-A11Y-008": { "status": "Implemented", "evidence": "Spinner/Skeleton/EmptyState/Alert + Progress: src/components/feedback/feedback.test.tsx" },
+    "CP-A11Y-010": { "status": "Implemented", "evidence": "axe-core in src/components/a11y.test.tsx and src/showcase/showcase.test.tsx (light + dark); dev-only dependency" },
     "CP-TEST-011": { "status": "Implemented", "evidence": ".github/workflows/ci.yml (backend + frontend jobs)" },
 
     "CP-OPS-001": { "status": "Partial", "note": "Compose defines the db service only; application container later" },

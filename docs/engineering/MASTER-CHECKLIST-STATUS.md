@@ -5,15 +5,15 @@
 > [`checklist.manifest.json`](checklist.manifest.json) by
 > `node scripts/checklist/generate-status.mjs`.
 
-**Updated:** 2026-12-10
+**Updated:** 2026-12-11
 
 ## Summary
 
 | Status | Count |
 |---|---:|
-| ✅ Implemented | 39 |
-| ◐ Partial | 13 |
-| ○ Open | 135 |
+| ✅ Implemented | 47 |
+| ◐ Partial | 15 |
+| ○ Open | 125 |
 | ⏸ Deferred | 0 |
 | — N/A | 0 |
 | **Total** | **187** |
@@ -21,7 +21,7 @@
 Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, PERF, PRD, TEST.
 
 - **P0:** 89 items — 28 implemented, 61 open/partial.
-- **P1:** 98 items — 11 implemented, 87 open/partial.
+- **P1:** 98 items — 19 implemented, 79 open/partial.
 
 ## P0 open items
 
@@ -131,16 +131,16 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-ARCH-011 | Extensibility for new languages/learning paths | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-012 | Deployment topology documented | P1 | ○ Open | Phase 1 |  |
 | CP-FE-001 | React + TypeScript project (strict mode) | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Web/package.json; src/CodePilot.Web/tsconfig.json |
-| CP-FE-002 | No `any` without documented justification | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Web/tsconfig.json (strict); ESLint |
-| CP-FE-003 | Component architecture and design-system usage | P1 | ○ Open | Phase 1 |  |
+| CP-FE-002 | No `any` without documented justification | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Web/tsconfig.json (strict); ESLint; no `any` in src (verified) |
+| CP-FE-003 | Component architecture and design-system usage | P1 | ✅ Implemented | Phase 1 | Component library + tokens + CSS Modules: src/CodePilot.Web/src/components, design-tokens, theme; docs/architecture/frontend-design-system.md; ADR-0011 |
 | CP-FE-004 | Client-side routing | P1 | ○ Open | Phase 1 |  |
 | CP-FE-005 | Data-fetching and caching strategy | P1 | ○ Open | Phase 1 |  |
 | CP-FE-006 | State-management approach | P1 | ○ Open | Phase 1 |  |
-| CP-FE-007 | Form validation | P1 | ○ Open | Phase 1 |  |
+| CP-FE-007 | Form validation | P1 | ◐ Partial | Phase 1 | Accessible validation states (aria-invalid/describedby + FormError) implemented; validation rules stay server-side (CP-FE-007 closes with the first real form milestone) |
 | CP-FE-008 | Monaco editor integration | P1 | ○ Open | Phase 1 |  |
-| CP-FE-009 | Light / dark / system theming | P1 | ◐ Partial | Phase 1 | prefers-color-scheme tokens; explicit toggle/system control later |
+| CP-FE-009 | Light / dark / system theming | P1 | ✅ Implemented | Phase 1 | Light/Dark/System themes: src/CodePilot.Web/src/theme (ThemeProvider, ThemeToggle, pre-paint script); tests/theme.test.tsx; ADR-0011 |
 | CP-FE-010 | i18n in the UI (no hardcoded strings) | P1 | ○ Open | Phase 1 | i18n not wired yet; English strings hardcoded temporarily (Phase 1 i18n milestone) |
-| CP-FE-011 | Responsive layouts (desktop/tablet/mobile) | P1 | ◐ Partial | Phase 1 | Basic responsive start screen; full breakpoints later |
+| CP-FE-011 | Responsive layouts (desktop/tablet/mobile) | P1 | ◐ Partial | Phase 1 | Design-system components verified in a real browser at 320/375/768/1024/1440 (0px overflow); product screens/pages later |
 | CP-FE-012 | PWA (manifest, offline for cached content) | P1 | ○ Open | Phase 1 |  |
 | CP-BE-001 | ASP.NET Core Web API on .NET 10 LTS | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/CodePilot.Api.csproj; ADR-0002 |
 | CP-BE-002 | Dependency injection and composition root | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs |
@@ -240,7 +240,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-TEST-002 | Backend unit tests | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-003 | Backend integration tests (real PostgreSQL) | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/DatabaseIntegrationTests.cs (real PostgreSQL) |
 | CP-TEST-004 | API and authorization tests | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/AuthorizationTests.cs (real HTTP + PostgreSQL), AuthorizationPolicyTests.cs, UserContextTests.cs |
-| CP-TEST-005 | Frontend component tests | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Web/src/App.test.tsx (Vitest + Testing Library) |
+| CP-TEST-005 | Frontend component tests | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Web/src/**/*.test.tsx — 82 tests (components, theme, axe, App); Vitest + Testing Library |
 | CP-TEST-006 | Frontend E2E tests (critical flows) | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-007 | Execution-sandbox tests | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-008 | AI orchestration and tool-permission tests | P0 | ○ Open | Phase 1 |  |
@@ -250,16 +250,16 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-TEST-012 | Migration drift check in CI | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-013 | Dependency vulnerability scan | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-014 | Deterministic, non-flaky tests | P0 | ○ Open | Phase 1 |  |
-| CP-A11Y-001 | WCAG 2.2 AA target | P1 | ○ Open | Phase 1 |  |
-| CP-A11Y-002 | Keyboard navigation and visible focus | P1 | ○ Open | Phase 1 |  |
-| CP-A11Y-003 | Semantic HTML and ARIA | P1 | ○ Open | Phase 1 |  |
-| CP-A11Y-004 | Contrast and 44×44 touch targets | P1 | ○ Open | Phase 1 |  |
-| CP-A11Y-005 | Reduced-motion support | P1 | ○ Open | Phase 1 |  |
-| CP-A11Y-006 | Accessible forms and dialogs | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-001 | WCAG 2.2 AA target | P1 | ◐ Partial | Phase 1 | WCAG 2.2 AA adopted; automated axe + token contrast + keyboard/dialog tests pass; full manual audit (screen reader, 200% zoom, forced colors) outstanding |
+| CP-A11Y-002 | Keyboard navigation and visible focus | P1 | ✅ Implemented | Phase 1 | Global :focus-visible ring (styles/global.css); keyboard tests in ui/forms/overlays/navigation suites |
+| CP-A11Y-003 | Semantic HTML and ARIA | P1 | ✅ Implemented | Phase 1 | Native-first semantics (button/label/fieldset/legend/nav/ol/hr, role=switch on checkbox); axe passes: src/components/a11y.test.tsx |
+| CP-A11Y-004 | Contrast and 44×44 touch targets | P1 | ◐ Partial | Phase 1 | Text contrast asserted >=4.5:1 and focus >=3:1 via tokens.contrast.test.ts; md/lg controls are 44px+; dense 'sm' controls and a full target-size audit remain |
+| CP-A11Y-005 | Reduced-motion support | P1 | ✅ Implemented | Phase 1 | prefers-reduced-motion rule (styles/global.css) + animations disabled in indicators/button CSS |
+| CP-A11Y-006 | Accessible forms and dialogs | P1 | ✅ Implemented | Phase 1 | FormField/FormError wiring + Dialog focus trap/Escape/focus restore: src/components/forms/forms.test.tsx, overlays/overlays.test.tsx |
 | CP-A11Y-007 | Screen-reader pass | P1 | ○ Open | Phase 1 |  |
-| CP-A11Y-008 | Loading / empty / error states | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-008 | Loading / empty / error states | P1 | ✅ Implemented | Phase 1 | Spinner/Skeleton/EmptyState/Alert + Progress: src/components/feedback/feedback.test.tsx |
 | CP-A11Y-009 | Clear, understandable language | P1 | ○ Open | Phase 1 |  |
-| CP-A11Y-010 | Automated a11y checks (axe) | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-010 | Automated a11y checks (axe) | P1 | ✅ Implemented | Phase 1 | axe-core in src/components/a11y.test.tsx and src/showcase/showcase.test.tsx (light + dark); dev-only dependency |
 | CP-PERF-001 | Query optimization and indexes | P1 | ○ Open | Phase 9 |  |
 | CP-PERF-002 | Caching strategy | P1 | ○ Open | Phase 9 |  |
 | CP-PERF-003 | Pagination | P1 | ○ Open | Phase 9 |  |
