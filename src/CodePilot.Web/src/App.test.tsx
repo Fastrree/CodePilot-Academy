@@ -1,15 +1,25 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
+import { ThemeProvider } from "./theme";
+
+function renderApp() {
+  return render(
+    <ThemeProvider initialMode="light">
+      <App />
+    </ThemeProvider>,
+  );
+}
 
 describe("App", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    window.localStorage.clear();
   });
 
   it("renders the brand name and slogan", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => {})));
-    render(<App />);
+    renderApp();
 
     expect(screen.getByRole("heading", { level: 1, name: /CodePilot Academy/i })).toBeTruthy();
     expect(screen.getByText("Learn. Build. Master.")).toBeTruthy();
@@ -33,8 +43,16 @@ describe("App", () => {
       ),
     );
 
-    render(<App />);
+    renderApp();
 
     expect(await screen.findByText(/API: healthy/i)).toBeTruthy();
+  });
+
+  it("exposes an accessible theme control", () => {
+    vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => {})));
+    renderApp();
+
+    expect(screen.getByRole("group", { name: "Theme" })).toBeTruthy();
+    expect(screen.getAllByRole("radio")).toHaveLength(3);
   });
 });
