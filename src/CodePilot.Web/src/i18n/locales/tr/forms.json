@@ -1,0 +1,16 @@
+{
+  "fields": {
+    "email": {
+      "label": "E-posta",
+      "hint": "Giriş için kullanılır."
+    }
+  },
+  "validation": {
+    "required": "{{field}} gerekli.",
+    "tooShort": "{{field}} en az {{min}} karakter olmalı."
+  },
+  "units": {
+    "lessons_one": "{{count}} ders",
+    "lessons_other": "{{count}} ders"
+  }
+}

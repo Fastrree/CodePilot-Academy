@@ -1,0 +1,27 @@
+{
+  "theme": {
+    "label": "Tema",
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Sistem"
+  },
+  "actions": {
+    "close": "Kapat",
+    "dismiss": "Kapat"
+  },
+  "navigation": {
+    "breadcrumb": {
+      "label": "Sayfa yolu"
+    },
+    "pagination": {
+      "label": "Sayfalama",
+      "previous": "Önceki sayfa",
+      "next": "Sonraki sayfa",
+      "page": "Sayfa {{page}}"
+    }
+  },
+  "language": {
+    "label": "Dil",
+    "changed": "Dil {{language}} olarak değiştirildi"
+  }
+}

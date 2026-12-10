@@ -1,0 +1,10 @@
+{
+  "network": {
+    "unreachable": "Network error. Please try again."
+  },
+  "unexpected": "An unexpected error occurred.",
+  "notFound": "The page you are looking for was not found.",
+  "language": {
+    "load": "The selected language could not be loaded. Please try again."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fields": {
+    "email": {
+      "label": "Email",
+      "hint": "Used for sign-in."
+    }
+  },
+  "validation": {
+    "required": "{{field}} is required.",
+    "tooShort": "{{field}} must be at least {{min}} characters."
+  },
+  "units": {
+    "lessons_one": "{{count}} lesson",
+    "lessons_other": "{{count}} lessons"
+  }
+}

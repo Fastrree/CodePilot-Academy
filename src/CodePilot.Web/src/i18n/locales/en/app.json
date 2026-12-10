@@ -1,0 +1,10 @@
+{
+  "slogan": "Learn. Build. Master.",
+  "tagline": "An AI-powered C# and .NET learning academy.",
+  "phaseNote": "Phase 1 · M3.9 — multilingual foundation",
+  "health": {
+    "checking": "Checking API…",
+    "unreachable": "API unreachable",
+    "status": "API: {{status}} · {{service}}"
+  }
+}

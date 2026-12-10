@@ -1,0 +1,27 @@
+{
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "actions": {
+    "close": "Close",
+    "dismiss": "Dismiss"
+  },
+  "navigation": {
+    "breadcrumb": {
+      "label": "Breadcrumb"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{page}}"
+    }
+  },
+  "language": {
+    "label": "Language",
+    "changed": "Language changed to {{language}}"
+  }
+}

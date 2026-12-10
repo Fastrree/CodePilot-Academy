@@ -1,0 +1,10 @@
+{
+  "network": {
+    "unreachable": "Ağ hatası. Lütfen tekrar deneyin."
+  },
+  "unexpected": "Beklenmeyen bir hata oluştu.",
+  "notFound": "Aradığınız sayfa bulunamadı.",
+  "language": {
+    "load": "Seçilen dil yüklenemedi. Lütfen tekrar deneyin."
+  }
+}

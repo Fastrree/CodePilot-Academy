@@ -1,0 +1,10 @@
+{
+  "slogan": "Öğren. Geliştir. Ustalaş.",
+  "tagline": "Yapay zekâ destekli C# ve .NET öğrenme akademisi.",
+  "phaseNote": "Faz 1 · M3.9 — çok dilli altyapı",
+  "health": {
+    "checking": "API kontrol ediliyor…",
+    "unreachable": "API'ye ulaşılamıyor",
+    "status": "API: {{status}} · {{service}}"
+  }
+}
