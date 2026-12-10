@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { fetchApiHealth, type ApiHealth } from "./api";
 import { brand } from "./brand";
+import { Badge, Heading, Inline, Stack, Text } from "./components";
+import { ThemeToggle } from "./theme";
+import styles from "./App.module.css";
 
-type Status =
-  | { kind: "loading" }
-  | { kind: "ok"; data: ApiHealth }
-  | { kind: "error" };
+type Status = { kind: "loading" } | { kind: "ok"; data: ApiHealth } | { kind: "error" };
 
 export function App() {
   const [status, setStatus] = useState<Status>({ kind: "loading" });
@@ -25,30 +25,40 @@ export function App() {
   }, []);
 
   return (
-    <main className="start">
-      <header className="start__brand">
-        <span className="start__logo" aria-hidden="true">
-          CP
-        </span>
-        <div className="start__titles">
-          <h1 className="start__name">{brand.name}</h1>
-          <p className="start__slogan">{brand.slogan}</p>
-        </div>
-      </header>
-
-      <p className="start__tagline">{brand.tagline}</p>
-
-      <section className="start__status" aria-live="polite">
-        {status.kind === "loading" && <span className="badge badge--muted">Checking API…</span>}
-        {status.kind === "ok" && (
-          <span className="badge badge--ok">
-            API: {status.data.status} · {status.data.service}
+    <main className={styles.start}>
+      <Stack gap="6" align="center" className={styles.content}>
+        <Inline gap="4" justify="center">
+          <span className={styles.logo} aria-hidden="true">
+            CP
           </span>
-        )}
-        {status.kind === "error" && <span className="badge badge--err">API unreachable</span>}
-      </section>
+          <Stack gap="1" className={styles.titles}>
+            <Heading level={1}>{brand.name}</Heading>
+            <Text tone="primary" weight="semibold">
+              {brand.slogan}
+            </Text>
+          </Stack>
+        </Inline>
 
-      <footer className="start__footer">{brand.phaseNote}</footer>
+        <Text tone="secondary" className={styles.tagline}>
+          {brand.tagline}
+        </Text>
+
+        <div className={styles.status} aria-live="polite">
+          {status.kind === "loading" && <Badge>Checking API…</Badge>}
+          {status.kind === "ok" && (
+            <Badge tone="success">
+              API: {status.data.status} · {status.data.service}
+            </Badge>
+          )}
+          {status.kind === "error" && <Badge tone="danger">API unreachable</Badge>}
+        </div>
+
+        <ThemeToggle />
+
+        <Text tone="muted" size="sm">
+          {brand.phaseNote}
+        </Text>
+      </Stack>
     </main>
   );
 }

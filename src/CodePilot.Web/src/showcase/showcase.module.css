@@ -1,0 +1,99 @@
+.page {
+  min-height: 100%;
+  padding-bottom: var(--cp-space-16);
+  background: var(--cp-color-bg);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--cp-z-sticky);
+  padding-block: var(--cp-space-5);
+  margin-bottom: var(--cp-space-8);
+  border-bottom: var(--cp-border-width) solid var(--cp-color-border);
+  background: var(--cp-color-surface);
+}
+
+.section {
+  scroll-margin-top: var(--cp-space-16);
+}
+
+.sectionBody {
+  margin-top: var(--cp-space-4);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-1);
+  min-width: 0;
+}
+
+.swatchColor {
+  height: 2.5rem;
+  border: var(--cp-border-width) solid var(--cp-color-border);
+  border-radius: var(--cp-radius-md);
+}
+
+.swatchLabel {
+  font-family: var(--cp-font-mono);
+  font-size: var(--cp-font-size-xs);
+  color: var(--cp-color-text);
+  overflow-wrap: anywhere;
+}
+
+.swatchValues {
+  font-family: var(--cp-font-mono);
+  font-size: 0.65rem;
+  color: var(--cp-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.spacingItem {
+  display: flex;
+  align-items: center;
+  gap: var(--cp-space-2);
+  font-family: var(--cp-font-mono);
+  font-size: var(--cp-font-size-xs);
+  color: var(--cp-color-text-muted);
+}
+
+.spacingBox {
+  display: block;
+  height: 1rem;
+  min-width: 1px;
+  background: var(--cp-color-accent);
+  border-radius: var(--cp-radius-sm);
+}
+
+.radiusSample {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 3rem;
+  background: var(--cp-color-primary-subtle);
+  color: var(--cp-color-primary);
+  font-size: var(--cp-font-size-xs);
+}
+
+.shadowSample {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 3rem;
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-surface);
+  color: var(--cp-color-text-secondary);
+  font-size: var(--cp-font-size-xs);
+}
+
+.progressCell {
+  width: 10rem;
+}
+
+.card {
+  padding: var(--cp-space-4);
+  border: var(--cp-border-width) solid var(--cp-color-border);
+  border-radius: var(--cp-radius-lg);
+  background: var(--cp-color-surface);
+}

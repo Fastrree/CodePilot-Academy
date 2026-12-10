@@ -1,0 +1,37 @@
+.link {
+  border-radius: var(--cp-radius-sm);
+  font-weight: var(--cp-font-weight-medium);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  transition: color var(--cp-transition-fast);
+}
+
+.tone-default {
+  color: var(--cp-color-primary);
+}
+.tone-muted {
+  color: var(--cp-color-text-secondary);
+}
+.tone-subtle {
+  color: var(--cp-color-text-muted);
+}
+
+.tone-default:hover {
+  color: var(--cp-color-primary-hover);
+}
+.tone-muted:hover,
+.tone-subtle:hover {
+  color: var(--cp-color-text);
+}
+
+.underline-hover {
+  text-decoration: none;
+}
+.underline-hover:hover,
+.underline-hover:focus-visible {
+  text-decoration: underline;
+}
+
+.underline-always {
+  text-decoration: underline;
+}

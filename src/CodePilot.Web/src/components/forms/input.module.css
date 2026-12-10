@@ -1,0 +1,64 @@
+.control {
+  width: 100%;
+  border: var(--cp-border-width) solid var(--cp-color-border-strong);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-surface);
+  color: var(--cp-color-text);
+  transition:
+    border-color var(--cp-transition-fast),
+    box-shadow var(--cp-transition-fast);
+}
+
+.control::placeholder {
+  color: var(--cp-color-text-muted);
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--cp-color-primary);
+}
+
+.control:focus {
+  border-color: var(--cp-color-primary);
+  outline: none;
+  box-shadow: 0 0 0 var(--cp-focus-ring-width) var(--cp-color-focus);
+}
+
+.control:disabled {
+  opacity: var(--cp-disabled-opacity);
+  cursor: not-allowed;
+  background: var(--cp-color-surface-sunken);
+}
+
+.sm {
+  height: var(--cp-control-height-sm);
+  padding-inline: var(--cp-space-3);
+  font-size: var(--cp-font-size-sm);
+}
+
+.md {
+  height: var(--cp-control-height-md);
+  padding-inline: var(--cp-space-3);
+  font-size: var(--cp-font-size-sm);
+}
+
+.lg {
+  height: var(--cp-control-height-lg);
+  padding-inline: var(--cp-space-4);
+  font-size: var(--cp-font-size-md);
+}
+
+.textarea {
+  height: auto;
+  min-height: var(--cp-control-height-lg);
+  padding: var(--cp-space-3);
+  line-height: var(--cp-line-height-normal);
+  resize: vertical;
+}
+
+.invalid {
+  border-color: var(--cp-color-danger);
+}
+
+.invalid:focus {
+  box-shadow: 0 0 0 var(--cp-focus-ring-width) var(--cp-color-danger);
+}

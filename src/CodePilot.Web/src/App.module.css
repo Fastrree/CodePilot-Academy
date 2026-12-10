@@ -1,0 +1,37 @@
+.start {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: var(--cp-space-8) var(--cp-space-4);
+}
+
+.content {
+  width: 100%;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--cp-radius-lg);
+  background: linear-gradient(135deg, var(--cp-color-accent), var(--cp-color-accent-soft));
+  color: var(--cp-color-text-inverse);
+  font-weight: var(--cp-font-weight-bold);
+  letter-spacing: var(--cp-letter-spacing-wide);
+}
+
+.titles {
+  text-align: left;
+}
+
+.tagline {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.status {
+  min-height: 1.75rem;
+}
