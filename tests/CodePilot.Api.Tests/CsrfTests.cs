@@ -8,10 +8,10 @@ public sealed class CsrfTests : IClassFixture<AuthDatabaseFixture>
 {
     public CsrfTests(AuthDatabaseFixture fixture) => _ = fixture;
 
-    [Fact]
+    [DatabaseFact]
     public async Task AntiforgeryToken_ReturnsTokenAndSetsCookie()
     {
-        using var app = TestApp.Create(TestConnectionStrings.Unreachable, "Development");
+        using var app = TestApp.Create(TestConnectionStrings.Database!, "Development");
         using var client = app.CreateClient();
 
         var response = await client.GetAsync("/api/v1/auth/antiforgery/token");

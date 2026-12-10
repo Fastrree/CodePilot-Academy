@@ -40,4 +40,20 @@ public sealed class RateLimitTests : IClassFixture<AuthDatabaseFixture>
         Assert.Equal(HttpStatusCode.OK, first.StatusCode);
         Assert.Equal(HttpStatusCode.TooManyRequests, second.StatusCode);
     }
+
+    [DatabaseFact]
+    public async Task ForgotPassword_ExceedingConfiguredLimit_Returns429()
+    {
+        using var app = TestApp.Create(
+            TestConnectionStrings.Database!,
+            "Development",
+            new Dictionary<string, string?> { ["Auth:RateLimit:Forgot:PermitLimit"] = "1" });
+        using var client = app.CreateClient();
+
+        var first = await AuthTestClient.ForgotPasswordAsync(client, AuthTestClient.NewEmail());
+        var second = await AuthTestClient.ForgotPasswordAsync(client, AuthTestClient.NewEmail());
+
+        Assert.Equal(HttpStatusCode.Accepted, first.StatusCode);
+        Assert.Equal(HttpStatusCode.TooManyRequests, second.StatusCode);
+    }
 }
