@@ -39,8 +39,9 @@
     "CP-AUTH-002": { "status": "Implemented", "evidence": "Email verification + password reset: src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/EmailVerificationTests.cs, PasswordResetTests.cs" },
     "CP-AUTH-003": { "status": "Implemented", "evidence": "ASP.NET Core Identity PBKDF2 hashing; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs" },
     "CP-AUTH-004": { "status": "Implemented", "evidence": "src/CodePilot.Api/Identity/ApiIdentityExtensions.cs (cookie + Data Protection keys in DB); tests/CodePilot.Api.Tests/CookieTests.cs, DataProtectionTests.cs" },
-    "CP-AUTH-005": { "status": "Partial", "note": "RequireAuthorization on /me and logout; global deny-by-default fallback policy in M3.7" },
-    "CP-AUTH-006": { "status": "Partial", "note": "Roles defined; new users get learner only; policy enforcement in M3.7" },
+    "CP-AUTH-005": { "status": "Implemented", "evidence": "Deny-by-default fallback policy + central policies: src/CodePilot.Api/Authorization/AuthorizationPolicies.cs; src/CodePilot.Api/Program.cs; tests/CodePilot.Api.Tests/AuthorizationTests.cs, AuthorizationPolicyTests.cs; ADR-0010" },
+    "CP-AUTH-006": { "status": "Implemented", "evidence": "Roles mapped to policies (learner/content-editor/administrator): src/CodePilot.Api/Authorization/AuthorizationPolicies.cs; tests/CodePilot.Api.Tests/AuthorizationTests.cs; docs/architecture/authorization.md" },
+    "CP-AUTH-007": { "status": "Partial", "note": "User-scope enforced on /me (identity only from validated claims; spoof test); object-level ownership checks apply when domain resources exist (docs/architecture/authorization.md §7)" },
     "CP-AUTH-008": { "status": "Implemented", "evidence": "src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs; AuthLoginTests (lockout)" },
     "CP-AUTH-009": { "status": "Partial", "note": "CSRF (antiforgery) implemented; XSS/SQLi/SSRF/traversal via framework and later reviews" },
     "CP-AUTH-011": { "status": "Partial", "note": "Identity logs auth events; dedicated audit log table later" },
@@ -56,6 +57,7 @@
     "CP-FE-010": { "status": "Open", "note": "i18n not wired yet; English strings hardcoded temporarily (Phase 1 i18n milestone)" },
 
     "CP-TEST-003": { "status": "Implemented", "evidence": "tests/CodePilot.Api.Tests/DatabaseIntegrationTests.cs (real PostgreSQL)" },
+    "CP-TEST-004": { "status": "Implemented", "evidence": "tests/CodePilot.Api.Tests/AuthorizationTests.cs (real HTTP + PostgreSQL), AuthorizationPolicyTests.cs, UserContextTests.cs" },
     "CP-TEST-005": { "status": "Implemented", "evidence": "src/CodePilot.Web/src/App.test.tsx (Vitest + Testing Library)" },
     "CP-TEST-011": { "status": "Implemented", "evidence": ".github/workflows/ci.yml (backend + frontend jobs)" },
 

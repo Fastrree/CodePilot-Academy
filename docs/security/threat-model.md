@@ -83,10 +83,8 @@
 | Sensitive-field leakage | `/me` returns only `userId`, `email`, `displayName`, `preferredLanguage`, `roles` |
 | Timing oracle | Identity performs a dummy hash for unknown accounts (`SignInManager`) |
 
-Deferred to later milestones: JWT/refresh, email verification, password reset, MFA,
-OAuth, and the full role/permission policy framework (M3.7). **Default-deny
-authorization direction:** all future API endpoints require authorization unless
-explicitly public; the global fallback policy is added in M3.7.
+Deferred to later milestones: JWT/refresh, MFA, and OAuth. Email verification and password
+reset arrived in M3.5; the default-deny role/policy framework arrived in M3.7 (see §4e).
 
 ## 4c. Email verification and password reset (Milestone 3.5)
 
@@ -114,6 +112,18 @@ requires a separately approved provider integration.
 | Incorrect cookie lifetime | 8 **hours** (verified by a persistent-cookie expiry test), not seconds |
 | Rate-limit IP spoofing | Server-observed remote address; trusted proxy must be configured explicitly |
 | Token/hash/secret leakage in logs | Redaction; only the Development sender logs links (Development only) |
+
+## 4e. Authorization (Milestone 3.7)
+
+| Threat | Control |
+|---|---|
+| Privilege escalation (learner → editor → admin) | Server-side role policies (`AuthenticatedUser`/`LearnerAccess`/`ContentEditorAccess`/`AdministratorAccess`); exact-role mapping with no implicit inheritance; verified by `AuthorizationTests` + `AuthorizationPolicyTests` |
+| Endpoint accidentally left public | Deny-by-default fallback policy; every anonymous endpoint is an explicit, documented `AllowAnonymous` (inventory in `docs/architecture/authorization.md`) |
+| Identity spoofing via request data | `IUserContext` derives identity **only** from the validated `ClaimsPrincipal`; a query/header spoof test proves it is ignored |
+| Route enumeration / routing-contract regression | Default-deny does not turn `404` into `401`; an anonymous catch-all preserves `404` for unmatched routes (verified by test) |
+| Anonymous data leakage | `/me` for an anonymous caller returns `401` with no profile; only non-sensitive operational endpoints stay anonymous |
+| Test endpoints exposed in production | Authorization probes are gated by `Api:EnableTestEndpoints` (default `false`) and excluded from OpenAPI |
+| Silent authorization failure | `401` (unauthenticated) and `403` (authenticated, unauthorized) are distinct and test-verified; authorization failures are logged by the framework without secrets |
 
 ## 5. Out of scope / limits
 

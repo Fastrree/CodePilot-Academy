@@ -83,9 +83,11 @@ Example (validation 400):
 ## OpenAPI
 
 - `AddOpenApi()` + `MapOpenApi()`; the document is served at **`/openapi/v1.json`**.
+- **Access:** anonymous in **Development**; it requires an authenticated user
+  (`AuthenticatedUser` policy) in every other environment.
 - Endpoint metadata (`WithName`, `WithSummary`, `Produces<T>`,
-  `ProducesValidationProblem`) is documented. The internal fault-injection endpoint is
-  excluded. No sensitive internal information is included.
+  `ProducesValidationProblem`) is documented. The internal fault-injection endpoint and the
+  test-only authorization probes are excluded. No sensitive internal information is included.
 
 ## Request pipeline order
 
@@ -93,8 +95,20 @@ Example (validation 400):
 2. `UseExceptionHandler()` (centralized errors)
 3. `UseStatusCodePages()` (ProblemDetails for status codes)
 4. `UseRequestLocalization()`
-5. `UseCors()`
-6. Endpoints (`/health`, `/healthz`, `/api/v1`, OpenAPI)
+5. `UseRateLimiter()`
+6. `UseCors()`
+7. `UseAuthentication()`
+8. `UseAuthorization()` (deny-by-default fallback policy; see [`authorization.md`](authorization.md))
+9. Endpoints (`/health`, `/healthz`, `/api/v1`, OpenAPI; test-only endpoints when enabled)
+10. Anonymous fallback catch-all → `404` for unmatched routes (preserves the routing contract)
+
+## Authorization
+
+Authorization is **deny-by-default** with central policies and a `IUserContext` seam; see
+[`authorization.md`](authorization.md) and ADR-0010. Policies: `AuthenticatedUser` (used on
+`/api/v1/auth/me` and `/api/v1/auth/logout`) plus `LearnerAccess`, `ContentEditorAccess`,
+`AdministratorAccess` for role-gated endpoints. Endpoints that stay anonymous do so
+**explicitly** (`.AllowAnonymous()`), never by omission.
 
 ## Authentication endpoints
 

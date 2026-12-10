@@ -11,16 +11,16 @@
 
 | Status | Count |
 |---|---:|
-| ✅ Implemented | 36 |
-| ◐ Partial | 14 |
-| ○ Open | 137 |
+| ✅ Implemented | 39 |
+| ◐ Partial | 13 |
+| ○ Open | 135 |
 | ⏸ Deferred | 0 |
 | — N/A | 0 |
 | **Total** | **187** |
 
 Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, PERF, PRD, TEST.
 
-- **P0:** 89 items — 25 implemented, 64 open/partial.
+- **P0:** 89 items — 28 implemented, 61 open/partial.
 - **P1:** 98 items — 11 implemented, 87 open/partial.
 
 ## P0 open items
@@ -73,16 +73,13 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AI-012 | Usage/cost tracking and rate limits | ○ Open | Phase 6 |  |
 | CP-AI-013 | Privacy controls and data minimization | ○ Open | Phase 6 |  |
 | CP-AI-014 | AI evaluation suite (not self-graded only) | ○ Open | Phase 6 |  |
-| CP-AUTH-005 | Server-side authorization | ◐ Partial | Phase 1 | RequireAuthorization on /me and logout; global deny-by-default fallback policy in M3.7 |
-| CP-AUTH-006 | Role separation (learner/editor/admin) | ◐ Partial | Phase 1 | Roles defined; new users get learner only; policy enforcement in M3.7 |
-| CP-AUTH-007 | Cross-user data isolation | ○ Open | Phase 1 |  |
+| CP-AUTH-007 | Cross-user data isolation | ◐ Partial | Phase 1 | User-scope enforced on /me (identity only from validated claims; spoof test); object-level ownership checks apply when domain resources exist (docs/architecture/authorization.md §7) |
 | CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | ◐ Partial | Phase 1 | CSRF (antiforgery) implemented; XSS/SQLi/SSRF/traversal via framework and later reviews |
 | CP-AUTH-010 | Secret management | ○ Open | Phase 1 |  |
 | CP-AUTH-011 | Audit logging | ◐ Partial | Phase 1 | Identity logs auth events; dedicated audit log table later |
 | CP-AUTH-012 | Account deletion and consent | ○ Open | Phase 1 |  |
 | CP-TEST-001 | Test strategy / pyramid | ○ Open | Phase 1 |  |
 | CP-TEST-002 | Backend unit tests | ○ Open | Phase 1 |  |
-| CP-TEST-004 | API and authorization tests | ○ Open | Phase 1 |  |
 | CP-TEST-006 | Frontend E2E tests (critical flows) | ○ Open | Phase 1 |  |
 | CP-TEST-007 | Execution-sandbox tests | ○ Open | Phase 1 |  |
 | CP-TEST-008 | AI orchestration and tool-permission tests | ○ Open | Phase 1 |  |
@@ -231,9 +228,9 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AUTH-002 | Password reset and email verification | P0 | ✅ Implemented | Phase 1 | Email verification + password reset: src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/EmailVerificationTests.cs, PasswordResetTests.cs |
 | CP-AUTH-003 | Secure password hashing | P0 | ✅ Implemented | Phase 1 | ASP.NET Core Identity PBKDF2 hashing; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs |
 | CP-AUTH-004 | Secure session management | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Identity/ApiIdentityExtensions.cs (cookie + Data Protection keys in DB); tests/CodePilot.Api.Tests/CookieTests.cs, DataProtectionTests.cs |
-| CP-AUTH-005 | Server-side authorization | P0 | ◐ Partial | Phase 1 | RequireAuthorization on /me and logout; global deny-by-default fallback policy in M3.7 |
-| CP-AUTH-006 | Role separation (learner/editor/admin) | P0 | ◐ Partial | Phase 1 | Roles defined; new users get learner only; policy enforcement in M3.7 |
-| CP-AUTH-007 | Cross-user data isolation | P0 | ○ Open | Phase 1 |  |
+| CP-AUTH-005 | Server-side authorization | P0 | ✅ Implemented | Phase 1 | Deny-by-default fallback policy + central policies: src/CodePilot.Api/Authorization/AuthorizationPolicies.cs; src/CodePilot.Api/Program.cs; tests/CodePilot.Api.Tests/AuthorizationTests.cs, AuthorizationPolicyTests.cs; ADR-0010 |
+| CP-AUTH-006 | Role separation (learner/editor/admin) | P0 | ✅ Implemented | Phase 1 | Roles mapped to policies (learner/content-editor/administrator): src/CodePilot.Api/Authorization/AuthorizationPolicies.cs; tests/CodePilot.Api.Tests/AuthorizationTests.cs; docs/architecture/authorization.md |
+| CP-AUTH-007 | Cross-user data isolation | P0 | ◐ Partial | Phase 1 | User-scope enforced on /me (identity only from validated claims; spoof test); object-level ownership checks apply when domain resources exist (docs/architecture/authorization.md §7) |
 | CP-AUTH-008 | Brute-force protection and rate limiting | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs; AuthLoginTests (lockout) |
 | CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | P0 | ◐ Partial | Phase 1 | CSRF (antiforgery) implemented; XSS/SQLi/SSRF/traversal via framework and later reviews |
 | CP-AUTH-010 | Secret management | P0 | ○ Open | Phase 1 |  |
@@ -242,7 +239,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-TEST-001 | Test strategy / pyramid | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-002 | Backend unit tests | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-003 | Backend integration tests (real PostgreSQL) | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/DatabaseIntegrationTests.cs (real PostgreSQL) |
-| CP-TEST-004 | API and authorization tests | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-004 | API and authorization tests | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/AuthorizationTests.cs (real HTTP + PostgreSQL), AuthorizationPolicyTests.cs, UserContextTests.cs |
 | CP-TEST-005 | Frontend component tests | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Web/src/App.test.tsx (Vitest + Testing Library) |
 | CP-TEST-006 | Frontend E2E tests (critical flows) | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-007 | Execution-sandbox tests | P0 | ○ Open | Phase 1 |  |

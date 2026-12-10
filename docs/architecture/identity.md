@@ -34,6 +34,11 @@ migration (no user accounts are seeded):
 - `content-editor`
 - `administrator`
 
+These role names are the input to the central authorization policies
+(`AuthenticatedUser`, `LearnerAccess`, `ContentEditorAccess`, `AdministratorAccess`);
+see [`authorization.md`](authorization.md) and ADR-0010. New accounts get `learner`
+only; roles are never set from the client.
+
 ## Migrations
 
 - `InitialCreate` — `schema_info` (Milestone 2).

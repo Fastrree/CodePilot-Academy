@@ -2,8 +2,8 @@
 
 **Last updated:** 2026-12-10
 **Related:** ADR-0001, ADR-0007, ADR-0008, `docs/architecture/identity.md`,
-`docs/architecture/api.md`, `docs/security/threat-model.md`,
-`docs/operations/local-development.md`
+`docs/architecture/api.md`, `docs/architecture/authorization.md`,
+`docs/security/threat-model.md`, `docs/operations/local-development.md`
 
 Cookie-based authentication for the initial React SPA using ASP.NET Core Identity.
 **JWT and refresh tokens are explicitly deferred** to a future ADR/milestone.
@@ -128,11 +128,19 @@ Cookie-based authentication for the initial React SPA using ASP.NET Core Identit
   Partition key is the server-observed remote address.
 - Identity lockout (per account): 5 failed attempts → 15 min. Separate from rate limiting.
 
-## Authorization boundary
+## Authorization boundary (M3.7)
 
-Public: registration, login, antiforgery bootstrap, and the anonymous token endpoints.
-Authenticated: `/me`; logout requires a session. **Default-deny fallback policy** for all
-future endpoints is implemented in **M3.7**.
+Authorization is now **deny-by-default** with central policies; see
+[`authorization.md`](authorization.md) and ADR-0010. In short:
+
+- **Public** (explicit `AllowAnonymous`): registration, login, antiforgery bootstrap, the
+  anonymous token endpoints, and the operational endpoints (`/health`, `/healthz`, and
+  `/api/v1/info`).
+- **Authenticated**: `/api/v1/auth/me` and `/api/v1/auth/logout` use the
+  `AuthenticatedUser` policy; `/openapi/v1.json` requires authentication outside
+  Development.
+- Any endpoint without explicit metadata falls under the **fallback policy** and therefore
+  requires an authenticated user.
 
 ## Security hardening (M3.6)
 
@@ -168,4 +176,6 @@ future endpoints is implemented in **M3.7**.
 ## Not in this milestone
 
 JWT/refresh tokens, real SMTP/external email delivery, MFA, OAuth/social login, frontend
-auth screens, the full role/permission policy framework, and administrator provisioning.
+auth screens, and administrator provisioning. The role/policy framework is implemented in
+M3.7 ([`authorization.md`](authorization.md)); resource/ownership authorization and tenant
+isolation arrive with the domain modules.
