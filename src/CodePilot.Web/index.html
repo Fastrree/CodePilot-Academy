@@ -5,6 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="CodePilot Academy — Learn. Build. Master." />
     <title>CodePilot Academy</title>
+    <script>
+      // Applies the saved/desired theme before first paint to avoid a theme flash.
+      // Mirrors src/theme/theme.ts (THEME_STORAGE_KEY); failures never block the app.
+      (function () {
+        try {
+          var mode = window.localStorage.getItem("codepilot.theme");
+          if (mode !== "light" && mode !== "dark" && mode !== "system") mode = "system";
+          var dark =
+            mode === "dark" ||
+            (mode === "system" &&
+              !!window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var theme = dark ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -70,6 +70,9 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Design token drift check
+        run: npm run tokens:check
+
       - name: Typecheck
         run: npm run typecheck
 

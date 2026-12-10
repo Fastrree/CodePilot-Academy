@@ -1,0 +1,56 @@
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--cp-space-2);
+  font-size: var(--cp-font-size-sm);
+  font-weight: var(--cp-font-weight-semibold);
+  color: var(--cp-color-text-secondary);
+}
+
+.options {
+  display: inline-flex;
+  gap: var(--cp-space-1);
+  padding: var(--cp-space-1);
+  border: var(--cp-border-width) solid var(--cp-color-border);
+  border-radius: var(--cp-radius-full);
+  background: var(--cp-color-surface);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cp-space-2);
+  padding: var(--cp-space-1) var(--cp-space-3);
+  border-radius: var(--cp-radius-full);
+  font-size: var(--cp-font-size-sm);
+  font-weight: var(--cp-font-weight-medium);
+  color: var(--cp-color-text-secondary);
+  cursor: pointer;
+  transition:
+    background var(--cp-transition-fast),
+    color var(--cp-transition-fast);
+}
+
+.option:hover {
+  color: var(--cp-color-text);
+}
+
+.option input {
+  /* The whole label is the target; keep the control focusable but visually tidy. */
+  accent-color: var(--cp-color-primary);
+}
+
+.selected {
+  background: var(--cp-color-primary-subtle);
+  color: var(--cp-color-primary);
+}
+
+.option:focus-within {
+  outline: var(--cp-focus-ring-width) solid var(--cp-color-focus);
+  outline-offset: var(--cp-focus-ring-offset);
+}
