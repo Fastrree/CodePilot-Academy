@@ -155,6 +155,28 @@ internal static class AuthTestClient
         await userManager.UpdateAsync(user);
     }
 
+    /// <summary>Assigns an approved role to an existing user (test setup).</summary>
+    public static async Task AssignRoleAsync(WebApplicationFactory<Program> app, string email, string role)
+    {
+        using var scope = app.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await userManager.FindByEmailAsync(email) ?? throw new InvalidOperationException($"User {email} not found.");
+        var result = await userManager.AddToRoleAsync(user, role);
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException($"Could not assign role '{role}' to {email}.");
+        }
+    }
+
+    /// <summary>Removes a role from an existing user (test setup, to build a role-less account).</summary>
+    public static async Task RemoveRoleAsync(WebApplicationFactory<Program> app, string email, string role)
+    {
+        using var scope = app.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await userManager.FindByEmailAsync(email) ?? throw new InvalidOperationException($"User {email} not found.");
+        await userManager.RemoveFromRoleAsync(user, role);
+    }
+
     public static async Task<Guid> GetUserIdAsync(WebApplicationFactory<Program> app, string email)
     {
         using var scope = app.Services.CreateScope();
