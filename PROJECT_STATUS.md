@@ -7,7 +7,7 @@
 - **Product:** CodePilot Academy
 - **Repository:** `codepilot-academy`
 - **Current phase:** Phase 1 — Core foundation
-- **Current milestone:** **M3.5 — Email verification and password reset — DONE**
+- **Current milestone:** **M3.6 — Authentication security hardening — DONE**
 - **Last updated:** 2026-12-10
 
 ---
@@ -21,55 +21,54 @@
 | M3.3 | API foundations | Done |
 | M3.4 | Cookie authentication and core Identity endpoints | Done |
 | M3.5 | Email verification and password reset | Done |
-| M3.6+ | Authorization policy framework, hardening | Not started (awaiting approval) |
+| M3.6 | Authentication security hardening | Done |
+| M3.7 | Authorization policy framework + default-deny | Not started (awaiting approval) |
 
-### M3.5 deliverables
+### M3.6 findings and fixes
 
-| Deliverable | Evidence |
-|---|---|
-| Email-sender abstraction (dev log + prod fail-safe) | `src/CodePilot.Identity/IEmailSender.cs`, `DevelopmentEmailSender.cs`, `UnconfiguredEmailSender.cs` |
-| Email verification + resend endpoints | `src/CodePilot.Api/Endpoints/AuthEndpoints.cs` |
-| Forgot + reset password endpoints | `src/CodePilot.Api/Endpoints/AuthEndpoints.cs` |
-| Confirmed-email policy (`RequireConfirmedEmail=true`) + session revocation | `src/CodePilot.Identity/IdentityModuleServiceCollectionExtensions.cs`, `src/CodePilot.Api/Identity/ApiIdentityExtensions.cs` |
-| Rate limiting for new endpoints | `src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs` |
-| Localized messages (en/tr) | `src/CodePilot.Api/Localization/SharedResource*.resx` |
-| Documentation + ADR | `docs/architecture/authentication.md`, `ADR-0008`, `docs/security/threat-model.md` |
+| # | Severity | Finding | Status |
+|---|---|---|---|
+| F1 | **High** | Data Protection keys used the default (ephemeral/local) store → cookies/tokens invalidated across restarts/instances in production | **Fixed** — keys persisted in PostgreSQL (`DataProtectionKeys`, ADR-0009); cross-instance test |
+| F2 | Info | "8s cookie lifetime" report | **Verified 8 HOURS** (`Auth:Cookie:ExpireHours=8` → `FromHours`); expiry test added; docs clarified |
+| F3 | Info | `SecurityStampValidatorOptions.ValidationInterval = 0` performance cost | **Reviewed/kept** — security revocation requirement is tested; trade-off documented |
+| F4 | Info | CORS credentialed behavior | **Reviewed/verified** — exact origins + credentials, no wildcard; tests added |
+| F5 | Info | Rate-limit coverage | **Reviewed** — per-IP, server-observed; forgot-policy test added; trusted-proxy requirement documented |
+| F6 | Info | Logging/redaction | **Reviewed** — no passwords/tokens/hashes/stamps/reset links in ordinary logs/responses |
+| F7 | Deployment | HTTPS, DB availability for DP keys, trusted proxy, real email provider | **Deferred/documented** (deployment-dependent) |
 
 ### Verified commands (real results)
 
 | Command | Result |
 |---|---|
 | `dotnet build CodePilot.sln -c Release` | 0 warnings, 0 errors |
-| `dotnet test CodePilot.sln -c Release` (isolated PostgreSQL) | **55 passed, 0 skipped** |
-| `dotnet test CodePilot.sln -c Release` (no DB) | 22 passed, 33 skipped |
+| `dotnet ef migrations has-pending-model-changes` | no drift (`AddDataProtectionKeys` applied) |
+| `dotnet test CodePilot.sln -c Release` (isolated PostgreSQL) | **62 passed, 0 skipped** |
 | `node scripts/architecture/check-dependencies.mjs` | OK — no cycles |
 
 ## How to resume
 
 1. Read `AGENTS.md`, then `docs/README.md`.
 2. Read `docs/architecture/authentication.md`, `identity.md`, `api.md`,
-   `docs/security/threat-model.md`, `docs/operations/local-development.md`.
-3. Build/test and run the repo checks (`scripts/checklist`, `scripts/opencode`,
-   `scripts/docs`, `scripts/architecture`).
+   `docs/security/threat-model.md`, ADR-0009, `docs/operations/local-development.md`.
+3. Build/test and run the repo checks.
 
 ## Open items / known limitations
 
-- **Email confirmation is required to sign in.** Accounts created before M3.5 are
-  unverified and must confirm (via resend) before logging in.
-- **No real email delivery.** Development logs the link; production uses a fail-safe
-  sender that does not send. **Production email requires an approved provider
-  integration and deployment verification** — not claimed production-ready.
-- **Session revocation after password reset is verified by test** (security stamp
-  revalidated every request). This adds one user lookup per authenticated request.
-- **Deferred by decision:** JWT/refresh tokens, MFA, OAuth, frontend auth screens, and
-  the global default-deny authorization policy (M3.7).
-- **Production cookie/CSRF requires HTTPS** (`Secure` cookies); confirm at deployment.
-- **Test infrastructure:** the local database suite is serialized (`xunit.runner.json`);
-  the throwaway local PostgreSQL must be started in the same command as the tests (its
-  process ends with the parent shell).
+- **Production email delivery** is not implemented (fail-safe sender); requires an
+  approved provider and deployment verification — **not production-ready**.
+- **Deployment-dependent (not verified here):** HTTPS (Secure cookies), database
+  availability for Data Protection keys, trusted-proxy configuration for rate-limit IPs,
+  and real email delivery. Must be confirmed at deployment.
+- **Data Protection keys** are stored in PostgreSQL; do not delete the
+  `DataProtectionKeys` rows casually (invalidates live sessions/tokens). Rotation follows
+  Data Protection defaults.
+- **Deferred by decision:** JWT/refresh tokens, MFA, OAuth, frontend auth screens, and the
+  global default-deny authorization policy (M3.7).
+- **Test infrastructure:** local DB suite serialized; the throwaway PostgreSQL must be
+  started in the same command as the tests (its process ends with the parent shell).
 - **Local env note:** a stale `MSBuildSDKsPath` breaks `.NET` builds locally.
 
 ## Next step
 
-Await owner approval to begin **M3.6 / M3.7** (authorization policy framework and
-hardening). Do not start without explicit approval.
+Await owner approval to begin **M3.7 — authorization policy framework and default-deny
+fallback**. Do not start without explicit approval.

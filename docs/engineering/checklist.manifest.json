@@ -38,7 +38,7 @@
     "CP-AUTH-001": { "status": "Implemented", "evidence": "src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs, AuthLoginTests.cs, AuthSessionTests.cs" },
     "CP-AUTH-002": { "status": "Implemented", "evidence": "Email verification + password reset: src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/EmailVerificationTests.cs, PasswordResetTests.cs" },
     "CP-AUTH-003": { "status": "Implemented", "evidence": "ASP.NET Core Identity PBKDF2 hashing; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs" },
-    "CP-AUTH-004": { "status": "Implemented", "evidence": "src/CodePilot.Api/Identity/ApiIdentityExtensions.cs; tests/CodePilot.Api.Tests/CookieTests.cs" },
+    "CP-AUTH-004": { "status": "Implemented", "evidence": "src/CodePilot.Api/Identity/ApiIdentityExtensions.cs (cookie + Data Protection keys in DB); tests/CodePilot.Api.Tests/CookieTests.cs, DataProtectionTests.cs" },
     "CP-AUTH-005": { "status": "Partial", "note": "RequireAuthorization on /me and logout; global deny-by-default fallback policy in M3.7" },
     "CP-AUTH-006": { "status": "Partial", "note": "Roles defined; new users get learner only; policy enforcement in M3.7" },
     "CP-AUTH-008": { "status": "Implemented", "evidence": "src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs; AuthLoginTests (lockout)" },

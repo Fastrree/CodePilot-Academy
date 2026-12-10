@@ -32,6 +32,7 @@ we rejected, and what we put at risk"** — answerable six months later.
 | [ADR-0006](ADR-0006-solution-layout.md) | Solution layout, project boundaries and test strategy | Accepted | 2026-12-09 |
 | [ADR-0007](ADR-0007-database-access-and-migrations.md) | Database access, connection strings and migration policy | Accepted | 2026-12-10 |
 | [ADR-0008](ADR-0008-authentication-architecture.md) | Authentication, session and CSRF architecture | Accepted | 2026-12-10 |
+| [ADR-0009](ADR-0009-data-protection-keys.md) | Data Protection key storage and production hardening | Accepted | 2026-12-10 |
 
 ## When an ADR is written
 

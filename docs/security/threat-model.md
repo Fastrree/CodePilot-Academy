@@ -104,6 +104,17 @@ explicitly public; the global fallback policy is added in M3.7.
 Production email delivery is **not** configured in this milestone; the fail-safe sender
 requires a separately approved provider integration.
 
+## 4d. Hardening (Milestone 3.6)
+
+| Threat | Control |
+|---|---|
+| Ephemeral Data Protection keys (restart/instance) | Keys persisted in PostgreSQL (`DataProtectionKeys`), fixed application name (ADR-0009); verified by cross-instance test |
+| Session survives password reset too long | Security stamp revalidated every request (`ValidationInterval = 0`); verified by test |
+| Cross-origin credential abuse | Exact CORS origins + credentials; no wildcard; verified by CORS tests |
+| Incorrect cookie lifetime | 8 **hours** (verified by a persistent-cookie expiry test), not seconds |
+| Rate-limit IP spoofing | Server-observed remote address; trusted proxy must be configured explicitly |
+| Token/hash/secret leakage in logs | Redaction; only the Development sender logs links (Development only) |
+
 ## 5. Out of scope / limits
 
 - Third-party providers' internal infrastructure is not assessed; the integration

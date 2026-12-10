@@ -134,6 +134,37 @@ Public: registration, login, antiforgery bootstrap, and the anonymous token endp
 Authenticated: `/me`; logout requires a session. **Default-deny fallback policy** for all
 future endpoints is implemented in **M3.7**.
 
+## Security hardening (M3.6)
+
+- **Cookie lifetime is 8 HOURS.** `Auth:Cookie:ExpireHours` (default `8`) is applied with
+  `TimeSpan.FromHours(...)`; a persistent-auth-cookie test asserts an expiry ~8 hours
+  ahead. (An earlier "8s" report was incorrect — seconds are never used.)
+- **Data Protection keys are persisted in PostgreSQL** (`DataProtectionKeys` table,
+  fixed application name `CodePilotAcademy`) so cookies and tokens survive restarts and
+  multiple instances. See ADR-0009. Production must not use ephemeral keys.
+- **Security-stamp revalidation is per-request** (`ValidationInterval = 0`) to make a
+  password reset revoke existing cookies immediately. Trade-off: one user lookup per
+  authenticated request; not lowered because the revocation requirement is tested.
+- **CORS**: exact configured origins only, with `AllowCredentials`; no wildcard. Login is
+  cross-origin from the SPA, so credentials are required, but only for trusted origins.
+  Verified by CORS tests (allowed origin echoes the exact origin + credentials; a
+  disallowed origin gets no CORS headers; preflight from an allowed origin succeeds).
+- **Trusted proxy**: rate limiting partitions by the server-observed remote address.
+  Behind a reverse proxy, `ForwardedHeaders` must be configured explicitly (and only for
+  trusted proxies); `X-Forwarded-For`/`X-Real-IP` are never trusted by default.
+- **Logging/redaction**: passwords, raw tokens, cookies, authorization headers, password
+  hashes, security stamps and reset links never enter ordinary logs. Only the
+  Development-only email sender logs the link (and only in Development).
+
+### Production deployment requirements
+
+1. **HTTPS** — `Secure` cookies require HTTPS.
+2. **Database available and persistent** — Data Protection keys are stored there.
+3. **Trusted proxy configuration** — for correct per-IP rate limiting behind a proxy.
+4. **Approved email provider** — not configured in this milestone (fail-safe sender).
+5. **Persistent key ring** — ensured by the DB key store; do not delete the
+   `DataProtectionKeys` rows casually (it invalidates live sessions/tokens).
+
 ## Not in this milestone
 
 JWT/refresh tokens, real SMTP/external email delivery, MFA, OAuth/social login, frontend

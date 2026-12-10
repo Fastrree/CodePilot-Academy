@@ -230,7 +230,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AUTH-001 | Registration / login / logout | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs, AuthLoginTests.cs, AuthSessionTests.cs |
 | CP-AUTH-002 | Password reset and email verification | P0 | ✅ Implemented | Phase 1 | Email verification + password reset: src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/EmailVerificationTests.cs, PasswordResetTests.cs |
 | CP-AUTH-003 | Secure password hashing | P0 | ✅ Implemented | Phase 1 | ASP.NET Core Identity PBKDF2 hashing; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs |
-| CP-AUTH-004 | Secure session management | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Identity/ApiIdentityExtensions.cs; tests/CodePilot.Api.Tests/CookieTests.cs |
+| CP-AUTH-004 | Secure session management | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Identity/ApiIdentityExtensions.cs (cookie + Data Protection keys in DB); tests/CodePilot.Api.Tests/CookieTests.cs, DataProtectionTests.cs |
 | CP-AUTH-005 | Server-side authorization | P0 | ◐ Partial | Phase 1 | RequireAuthorization on /me and logout; global deny-by-default fallback policy in M3.7 |
 | CP-AUTH-006 | Role separation (learner/editor/admin) | P0 | ◐ Partial | Phase 1 | Roles defined; new users get learner only; policy enforcement in M3.7 |
 | CP-AUTH-007 | Cross-user data isolation | P0 | ○ Open | Phase 1 |  |

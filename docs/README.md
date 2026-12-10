@@ -58,6 +58,7 @@ here.
 | [`adr/ADR-0006-solution-layout.md`](engineering/adr/ADR-0006-solution-layout.md) | Solution layout, project boundaries and test strategy | Realizes ADR-0001/0002 |
 | [`adr/ADR-0007-database-access-and-migrations.md`](engineering/adr/ADR-0007-database-access-and-migrations.md) | Database access, connection strings and migration policy | Security-critical |
 | [`adr/ADR-0008-authentication-architecture.md`](engineering/adr/ADR-0008-authentication-architecture.md) | Authentication, session and CSRF architecture | Security-critical |
+| [`adr/ADR-0009-data-protection-keys.md`](engineering/adr/ADR-0009-data-protection-keys.md) | Data Protection key storage and production hardening | Security-critical |
 
 ## 3. Product (`docs/product/`)
 
