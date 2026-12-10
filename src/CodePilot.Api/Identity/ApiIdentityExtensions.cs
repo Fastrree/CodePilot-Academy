@@ -1,3 +1,4 @@
+using CodePilot.Api.Authorization;
 using CodePilot.Database;
 using CodePilot.Identity;
 using Microsoft.AspNetCore.Antiforgery;
@@ -112,7 +113,13 @@ internal static class ApiIdentityExtensions
             .SetApplicationName("CodePilotAcademy")
             .PersistKeysToDbContext<CodePilotDbContext>();
 
-        services.AddAuthorization();
+        // Current-user seam: identity is resolved from the validated ClaimsPrincipal
+        // only (never from request data). See CodePilot.Identity.IUserContext.
+        services.AddHttpContextAccessor();
+        services.AddScoped<IUserContext, HttpUserContext>();
+
+        // Authorization policies plus the deny-by-default fallback policy.
+        services.AddCodePilotAuthorization();
         return services;
     }
 }

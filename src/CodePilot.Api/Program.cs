@@ -1,3 +1,4 @@
+using CodePilot.Api.Authorization;
 using CodePilot.Api.Endpoints;
 using CodePilot.Api.ErrorHandling;
 using CodePilot.Api.Identity;
@@ -78,22 +79,46 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 // Liveness endpoint: process is up. Deliberately does NOT touch the database.
+// Public by contract (explicit opt-in past the default-deny fallback policy).
 app.MapGet("/health", () => Results.Ok(new
 {
     status = "healthy",
     service = "CodePilot.Api",
     modules = new[] { AiModule.Name, DatabaseModule.Name, ExecutionModule.Name, IdentityModule.Name },
     utc = DateTimeOffset.UtcNow,
-}));
+})).AllowAnonymous();
 
 // Readiness endpoint: includes the database health check. Returns 503 when the
-// database is unavailable.
-app.MapHealthChecks("/healthz");
+// database is unavailable. Public by contract.
+app.MapHealthChecks("/healthz").AllowAnonymous();
 
 app.MapApiV1();
 app.MapAuthEndpoints();
+app.MapAuthorizationTestEndpoints(app.Configuration);
 app.MapFaultInjection(app.Configuration);
-app.MapOpenApi();
+
+// OpenAPI document access is an explicit decision: anonymous in Development
+// (developer convenience), and requiring an authenticated user in every other
+// environment (default-deny posture).
+var openApi = app.MapOpenApi();
+if (app.Environment.IsDevelopment())
+{
+    openApi.AllowAnonymous();
+}
+else
+{
+    openApi.RequireAuthorization(AuthorizationPolicies.AuthenticatedUser);
+}
+
+// Default-deny: unmatched routes must keep returning 404 (the routing contract),
+// not be turned into 401 by the fallback policy. This anonymous catch-all produces
+// the same ProblemDetails 404 as before (via UseStatusCodePages) and is mapped with
+// the lowest route precedence, so it only matches requests no other endpoint handles.
+app.MapFallback(static context =>
+{
+    context.Response.StatusCode = StatusCodes.Status404NotFound;
+    return Task.CompletedTask;
+}).AllowAnonymous();
 
 app.Run();
 

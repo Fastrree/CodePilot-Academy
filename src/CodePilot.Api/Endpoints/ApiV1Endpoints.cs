@@ -12,17 +12,24 @@ internal static class ApiV1Endpoints
     {
         var group = app.MapGroup("/api/v1").WithTags("v1");
 
+        // Explicitly anonymous: non-sensitive service/version information, the same
+        // class of endpoint as the health checks. Chosen deliberately, not by omission.
         group.MapGet("/info", (IStringLocalizer<SharedResource> localizer) =>
                 TypedResults.Ok(new InfoResponse("CodePilot.Api", "v1", localizer["ApiReady"].Value)))
             .WithName("GetApiInfo")
             .WithSummary("Returns basic, non-sensitive API information. Localized via Accept-Language.")
+            .AllowAnonymous()
             .Produces<InfoResponse>();
 
+        // Explicitly anonymous: a non-sensitive framework demo (no data access, no
+        // persistence) that exercises request validation. Kept public to preserve the
+        // existing contract; it will be removed once real feature endpoints exist.
         group.MapPost("/echo", (EchoRequest request) =>
                 TypedResults.Ok(new EchoResponse(string.Join(' ', Enumerable.Repeat(request.Name, request.Repeat)))))
             .WithName("Echo")
             .WithSummary("Echoes the provided name; demonstrates request validation.")
             .AddEndpointFilter<ValidationFilter>()
+            .AllowAnonymous()
             .Produces<EchoResponse>()
             .ProducesValidationProblem();
 
@@ -38,6 +45,7 @@ internal static class ApiV1Endpoints
         if (configuration.GetValue("Api:EnableFaultInjection", false))
         {
             app.MapGet("/api/v1/__fault", Fault)
+                .AllowAnonymous()
                 .ExcludeFromDescription();
         }
 

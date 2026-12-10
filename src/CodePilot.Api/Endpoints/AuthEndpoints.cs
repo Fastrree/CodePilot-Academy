@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using CodePilot.Api.Authorization;
 using CodePilot.Api.Contracts;
 using CodePilot.Api.Localization;
 using CodePilot.Api.RateLimiting;
@@ -60,7 +61,7 @@ internal static class AuthEndpoints
             .WithName("Logout")
             .WithSummary("Signs out and clears the authentication cookie.")
             .AddEndpointFilter<AntiforgeryValidationFilter>()
-            .RequireAuthorization()
+            .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
             .Produces(StatusCodes.Status204NoContent)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized);
@@ -68,7 +69,7 @@ internal static class AuthEndpoints
         group.MapGet("/me", MeAsync)
             .WithName("GetCurrentUser")
             .WithSummary("Returns the safe profile of the authenticated user.")
-            .RequireAuthorization()
+            .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
             .Produces<CurrentUserResponse>()
             .ProducesProblem(StatusCodes.Status401Unauthorized);
 
