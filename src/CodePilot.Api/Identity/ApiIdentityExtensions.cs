@@ -1,6 +1,7 @@
 using CodePilot.Database;
 using CodePilot.Identity;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -102,6 +103,14 @@ internal static class ApiIdentityExtensions
         {
             services.AddSingleton<IEmailSender, UnconfiguredEmailSender>();
         }
+
+        // Persist Data Protection keys in the database so authentication cookies and
+        // Identity tokens are not invalidated across restarts or multiple instances.
+        // A fixed application name keeps keys consistent. (Production requirement; no
+        // external key store is required — the existing PostgreSQL database is used.)
+        services.AddDataProtection()
+            .SetApplicationName("CodePilotAcademy")
+            .PersistKeysToDbContext<CodePilotDbContext>();
 
         services.AddAuthorization();
         return services;
