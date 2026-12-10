@@ -158,15 +158,15 @@ export function LocaleProvider({
         if (sequence.current !== token) {
           return; // a newer request owns the state
         }
-        // Keep the previous locale, state and <html lang/dir>. No language re-assert
-        // is needed with the current two locales: a superseded request only reaches
-        // `changeLanguage` *after* its resources loaded, so the newest request cannot
-        // fail while loading the same target. Revisit when a third locale is added
-        // (a newer switch to a different, not-yet-loaded locale could then fail while
-        // a stale flip is still in effect).
+        // Keep the previous locale, state, storage and <html lang/dir>. i18next's
+        // global language *is* re-asserted: a superseded request may already have
+        // flipped it (the mutation happens at call time) and, being superseded, it
+        // will never commit its own language. After any settled request the global
+        // language must match the committed locale.
         inFlightRef.current = false;
         setError("language-load-failed");
         setIsChanging(false);
+        await assertLanguage(localeRef.current);
       }
     },
     [assertLanguage, ensure, namespaces],
