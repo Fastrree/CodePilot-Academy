@@ -73,6 +73,9 @@ jobs:
       - name: Design token drift check
         run: npm run tokens:check
 
+      - name: Locale catalogue check
+        run: npm run i18n:check
+
       - name: Typecheck
         run: npm run typecheck
 

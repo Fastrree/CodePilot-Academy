@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { fetchApiHealth, type ApiHealth } from "./api";
 import { AppThemeToggle } from "./app/AppThemeToggle";
 import { LanguageSwitcher } from "./app/LanguageSwitcher";
@@ -9,6 +10,7 @@ import styles from "./App.module.css";
 type Status = { kind: "loading" } | { kind: "ok"; data: ApiHealth } | { kind: "error" };
 
 export function App() {
+  const { t } = useTranslation();
   const [status, setStatus] = useState<Status>({ kind: "loading" });
 
   useEffect(() => {
@@ -33,35 +35,36 @@ export function App() {
             CP
           </span>
           <Stack gap="1" className={styles.titles}>
+            {/* The product name is a proper noun: never translated. */}
             <Heading level={1}>{brand.name}</Heading>
             <Text tone="primary" weight="semibold">
-              {brand.slogan}
+              {t("slogan", { ns: "app" })}
             </Text>
           </Stack>
         </Inline>
 
         <Text tone="secondary" className={styles.tagline}>
-          {brand.tagline}
+          {t("tagline", { ns: "app" })}
         </Text>
 
         <div className={styles.status} aria-live="polite">
-          {status.kind === "loading" && <Badge>Checking API…</Badge>}
+          {status.kind === "loading" && <Badge>{t("health.checking", { ns: "app" })}</Badge>}
           {status.kind === "ok" && (
             <Badge tone="success">
-              API: {status.data.status} · {status.data.service}
+              {t("health.status", {
+                ns: "app",
+                status: status.data.status,
+                service: status.data.service,
+              })}
             </Badge>
           )}
-          {status.kind === "error" && <Badge tone="danger">API unreachable</Badge>}
+          {status.kind === "error" && <Badge tone="danger">{t("health.unreachable", { ns: "app" })}</Badge>}
         </div>
 
         <Inline gap="5" wrap align="center" justify="center">
           <AppThemeToggle />
           <LanguageSwitcher />
         </Inline>
-
-        <Text tone="muted" size="sm">
-          {brand.phaseNote}
-        </Text>
       </Stack>
     </main>
   );

@@ -1,10 +1,12 @@
 /**
  * Compile-time translation keys.
  *
- * The English catalogs are the canonical key source: `t("app:slogan")` is checked
- * against them, so a typo or a removed key fails the build. Locale parity (every
- * language defines the same keys/placeholders/plural forms) is enforced at runtime
- * by `npm run i18n:check`.
+ * The English catalogs are the canonical key source: default-namespace keys are
+ * written without a prefix (`t("theme.label")`) and other namespaces are selected
+ * through the options object (`t("slogan", { ns: "app" })`), so a typo or a removed
+ * key fails the build. Locale parity (every language defines the same
+ * keys/placeholders/plural forms) is enforced by `npm run i18n:check` in CI and by
+ * the catalogue tests.
  *
  * `typeof import(...)` is a type-only construct, so listing the resource files here
  * does not pull them into any bundle.
