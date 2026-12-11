@@ -42,6 +42,31 @@ describe("i18n bootstrap", () => {
     expect(resolveInitialLocale()).toBe("en");
   });
 
+  it("resolves the first-open locale from storage and the browser", () => {
+    const cases: Array<{ stored: string | null; browser: string; expected: string }> = [
+      { stored: "tr", browser: "en-US", expected: "tr" },
+      { stored: "en", browser: "tr-TR", expected: "en" },
+      { stored: null, browser: "tr-TR", expected: "tr" },
+      { stored: null, browser: "en-US", expected: "en" },
+      { stored: null, browser: "de-DE", expected: "en" },
+      { stored: "xx", browser: "tr-TR", expected: "tr" },
+      { stored: "xx", browser: "de-DE", expected: "en" },
+    ];
+
+    for (const scenario of cases) {
+      window.localStorage.clear();
+      if (scenario.stored !== null) {
+        window.localStorage.setItem(LOCALE_STORAGE_KEY, scenario.stored);
+      }
+      vi.stubGlobal("navigator", { languages: [scenario.browser], language: scenario.browser });
+
+      expect(
+        resolveInitialLocale(),
+        `stored=${scenario.stored ?? "none"} browser=${scenario.browser}`,
+      ).toBe(scenario.expected);
+    }
+  });
+
   it("loads the startup namespaces and applies lang/dir before returning", async () => {
     const { i18n, locale } = await prepareI18n({ initialLocale: "tr", loader: loaderFor(trModules) });
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchApiHealth, type ApiHealth } from "./api";
 import { AppThemeToggle } from "./app/AppThemeToggle";
+import { LanguageSwitcher } from "./app/LanguageSwitcher";
 import { brand } from "./brand";
 import { Badge, Heading, Inline, Stack, Text } from "./components";
 import styles from "./App.module.css";
@@ -53,7 +54,10 @@ export function App() {
           {status.kind === "error" && <Badge tone="danger">API unreachable</Badge>}
         </div>
 
-        <AppThemeToggle />
+        <Inline gap="5" wrap align="center" justify="center">
+          <AppThemeToggle />
+          <LanguageSwitcher />
+        </Inline>
 
         <Text tone="muted" size="sm">
           {brand.phaseNote}

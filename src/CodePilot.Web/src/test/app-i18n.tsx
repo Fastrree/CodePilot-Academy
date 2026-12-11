@@ -1,7 +1,14 @@
 import { type i18n as I18nInstance } from "i18next";
 import { useState, type ReactNode } from "react";
 import { I18nextProvider } from "react-i18next";
-import { addNamespaceResources, createI18n, type LocaleCode, type Namespace, type ResourceModule } from "../i18n";
+import {
+  LocaleProvider,
+  addNamespaceResources,
+  createI18n,
+  type LocaleCode,
+  type Namespace,
+  type ResourceModule,
+} from "../i18n";
 import enApp from "../i18n/locales/en/app.json";
 import enCommon from "../i18n/locales/en/common.json";
 import enErrors from "../i18n/locales/en/errors.json";
@@ -34,13 +41,17 @@ export interface AppTestProvidersProps {
   theme?: ThemeMode;
 }
 
-/** Provider tree used by app-layer component tests (i18n + theme). */
+/** Provider tree used by app-layer component tests (i18n + locale + theme). */
 export function AppTestProviders({ children, locale = "en", theme = "light" }: AppTestProvidersProps) {
   const [i18n] = useState(() => createTestI18n(locale));
 
   return (
     <I18nextProvider i18n={i18n}>
-      <ThemeProvider initialMode={theme}>{children}</ThemeProvider>
+      <ThemeProvider initialMode={theme}>
+        <LocaleProvider initialLocale={locale} namespaces={["common", "app"]}>
+          {children}
+        </LocaleProvider>
+      </ThemeProvider>
     </I18nextProvider>
   );
 }
