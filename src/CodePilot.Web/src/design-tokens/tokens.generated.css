@@ -121,6 +121,7 @@
   --cp-color-text-inverse: #ffffff;
   --cp-color-border: #e2e8f0;
   --cp-color-border-strong: #cbd5e1;
+  --cp-color-control-border: #7d8899;
   --cp-color-primary: #2661b8;
   --cp-color-primary-hover: #1f52a0;
   --cp-color-primary-active: #1a4587;
@@ -162,6 +163,7 @@
   --cp-color-text-inverse: #101827;
   --cp-color-border: rgba(255, 255, 255, 0.14);
   --cp-color-border-strong: rgba(255, 255, 255, 0.26);
+  --cp-color-control-border: #636d7c;
   --cp-color-primary: #7db0fa;
   --cp-color-primary-hover: #9cc4fb;
   --cp-color-primary-active: #b9d6fd;

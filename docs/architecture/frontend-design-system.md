@@ -48,12 +48,12 @@ defaults, focus-visible styling and the reduced-motion rule.
 
 Source: `src/design-tokens/tokens.ts`. Generator:
 `scripts/generate-css-tokens.mjs` → `src/design-tokens/tokens.generated.css`
-(174 tokens). The generated file is deterministic; `npm run tokens:check` fails on
+(176 tokens). The generated file is deterministic; `npm run tokens:check` fails on
 any drift and runs in CI. **Never edit the generated CSS by hand.**
 
 | Category | Tokens |
 |---|---|
-| Color (semantic, per theme) | `color-bg`, `color-surface`, `color-surface-elevated`, `color-surface-sunken`, `color-text`, `color-text-secondary`, `color-text-muted`, `color-text-inverse`, `color-border`, `color-border-strong`, `color-primary(-hover/-active/-contrast/-subtle)`, `color-accent`, `color-accent-soft`, `color-success/-warning/-danger/-info` (+ `-bg`, `-border`), `color-danger-strong`, `color-focus`, `color-overlay`, `color-selection-bg`, `color-skeleton(-highlight)` |
+| Color (semantic, per theme) | `color-bg`, `color-surface`, `color-surface-elevated`, `color-surface-sunken`, `color-text`, `color-text-secondary`, `color-text-muted`, `color-text-inverse`, `color-border`, `color-border-strong`, `color-control-border`, `color-primary(-hover/-active/-contrast/-subtle)`, `color-accent`, `color-accent-soft`, `color-success/-warning/-danger/-info` (+ `-bg`, `-border`), `color-danger-strong`, `color-focus`, `color-overlay`, `color-selection-bg`, `color-skeleton(-highlight)` |
 | Typography | `font-sans`, `font-mono`, `font-size-xs…5xl`, `font-weight-regular…bold`, `line-height-tight…relaxed`, `letter-spacing-*`, `heading-1…6-{size,line-height,weight,letter-spacing}`, `code-size` |
 | Spacing | `space-0,1,2,3,4,5,6,8,10,12,16,20,24` (4px base) |
 | Radius | `radius-none,sm,md,lg,xl,2xl,full` |

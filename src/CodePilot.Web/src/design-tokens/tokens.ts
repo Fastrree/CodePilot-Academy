@@ -160,6 +160,10 @@ export const lightTokens: TokenRecord = {
   "color-text-inverse": "#ffffff",
   "color-border": "#e2e8f0",
   "color-border-strong": "#cbd5e1",
+  // Form-control boundary (WCAG 2.2 AA 1.4.11). Purpose-built for the weighted
+  // control edge; NOT decorative. Use `color-border`/`color-border-strong` for
+  // cards, dividers and soft control chrome.
+  "color-control-border": "#7d8899",
   "color-primary": "#2661b8",
   "color-primary-hover": "#1f52a0",
   "color-primary-active": "#1a4587",
@@ -199,6 +203,8 @@ export const darkTokens: TokenRecord = {
   "color-text-inverse": "#101827",
   "color-border": "rgba(255, 255, 255, 0.14)",
   "color-border-strong": "rgba(255, 255, 255, 0.26)",
+  // Form-control boundary (WCAG 2.2 AA 1.4.11) — see `lightTokens`.
+  "color-control-border": "#636d7c",
   "color-primary": "#7db0fa",
   "color-primary-hover": "#9cc4fb",
   "color-primary-active": "#b9d6fd",

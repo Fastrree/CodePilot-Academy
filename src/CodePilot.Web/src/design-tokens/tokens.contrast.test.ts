@@ -63,3 +63,29 @@ describe("design token contrast (WCAG 2.2 AA)", () => {
     expect(Object.keys(lightTokens).sort()).toEqual(Object.keys(darkTokens).sort());
   });
 });
+
+/**
+ * M39-4F-001 (Alternative B): the identifying visual boundary of a form control
+ * is its weighted 2px bottom border (`color-control-border`). WCAG 2.2 AA 1.4.11
+ * requires that boundary to reach 3:1 against the colours adjacent to it — the
+ * control's own surface and the surfaces a control can be placed on (page
+ * background, elevated cards/dialogs). Values come from the token source, so the
+ * test can never drift from the shipped colours.
+ */
+function assertControlBorderContrast(tokens: Record<string, string>, label: string) {
+  const adjacentSurfaces = ["color-surface", "color-bg", "color-surface-elevated"];
+  for (const background of adjacentSurfaces) {
+    const ratio = contrast(tokens["color-control-border"], tokens[background]);
+    expect(ratio, `${label}: color-control-border on ${background} = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(3);
+  }
+}
+
+describe("form control border contrast (WCAG 2.2 AA 1.4.11 — non-text)", () => {
+  it("light theme control border reaches 3:1 against adjacent surfaces", () => {
+    assertControlBorderContrast(lightTokens, "light");
+  });
+
+  it("dark theme control border reaches 3:1 against adjacent surfaces (incl. elevated)", () => {
+    assertControlBorderContrast(darkTokens, "dark");
+  });
+});

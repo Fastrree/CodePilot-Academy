@@ -2,11 +2,19 @@
   width: 100%;
   height: var(--cp-control-height-md);
   padding-inline: var(--cp-space-3);
+  /*
+   * Alternative B (M39-4F-001): soft top/side borders are preserved and the 2px
+   * bottom edge carries the >=3:1 identifying contrast (WCAG 2.2 AA 1.4.11).
+   */
   border: var(--cp-border-width) solid var(--cp-color-border-strong);
+  border-bottom: var(--cp-border-width-strong) solid var(--cp-color-control-border);
   border-radius: var(--cp-radius-md);
   background: var(--cp-color-surface);
   color: var(--cp-color-text);
   font-size: var(--cp-font-size-sm);
+  /* Subtle inset highlight — a lift on the dark surface, a no-op on white. */
+  --control-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: var(--control-inset);
   transition:
     border-color var(--cp-transition-fast),
     box-shadow var(--cp-transition-fast);
@@ -19,7 +27,8 @@
 .select:focus {
   border-color: var(--cp-color-primary);
   outline: none;
-  box-shadow: 0 0 0 var(--cp-focus-ring-width) var(--cp-color-focus);
+  /* Keep the inset; the ring sits outside the 2px edge, never over it. */
+  box-shadow: var(--control-inset), 0 0 0 var(--cp-focus-ring-width) var(--cp-color-focus);
 }
 
 .select:disabled {
