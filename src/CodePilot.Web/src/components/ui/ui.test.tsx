@@ -71,6 +71,48 @@ describe("IconButton", () => {
     await user.click(button);
     expect(onClick).toHaveBeenCalledOnce();
   });
+
+  it("marks the visible glyph as decorative so it is not read again", () => {
+    render(<IconButton aria-label="Settings">⚙</IconButton>);
+
+    const button = screen.getByRole("button", { name: "Settings" });
+    expect(button.querySelector('[aria-hidden="true"]')?.textContent).toBe("⚙");
+    // The accessible name comes from the label only, never from the glyph.
+    expect(screen.queryByRole("button", { name: /⚙/ })).toBeNull();
+  });
+
+  it("activates with the keyboard", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(
+      <IconButton aria-label="Settings" onClick={onClick}>
+        ⚙
+      </IconButton>,
+    );
+
+    const button = screen.getByRole("button", { name: "Settings" });
+    button.focus();
+    await user.keyboard("{Enter}");
+    await user.keyboard(" ");
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not fire when disabled", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(
+      <IconButton aria-label="Settings" disabled onClick={onClick}>
+        ⚙
+      </IconButton>,
+    );
+
+    const button = screen.getByRole("button", { name: "Settings" }) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    await user.click(button);
+    button.focus();
+    await user.keyboard("{Enter}");
+    expect(onClick).not.toHaveBeenCalled();
+  });
 });
 
 describe("Link", () => {

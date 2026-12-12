@@ -63,7 +63,7 @@ export function Pagination({ page, pageCount, onPageChange, labels, siblingCount
             disabled={page <= 1}
             aria-label={labels.previous}
           >
-            ‹
+            <span aria-hidden="true">‹</span>
           </button>
         </li>
         {pages.map((entry, index) =>
@@ -93,7 +93,7 @@ export function Pagination({ page, pageCount, onPageChange, labels, siblingCount
             disabled={page >= pageCount}
             aria-label={labels.next}
           >
-            ›
+            <span aria-hidden="true">›</span>
           </button>
         </li>
       </ul>

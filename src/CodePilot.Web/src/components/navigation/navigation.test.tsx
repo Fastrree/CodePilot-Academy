@@ -127,4 +127,26 @@ describe("Pagination", () => {
     expect(screen.getByRole("button", { name: "Önceki sayfa" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Previous page" })).toBeNull();
   });
+
+  it("marks the previous/next glyphs as decorative so they are not re-read", () => {
+    render(<Pagination page={2} pageCount={5} onPageChange={() => undefined} labels={labels} />);
+
+    const previous = screen.getByRole("button", { name: "Previous page" });
+    const next = screen.getByRole("button", { name: "Next page" });
+    expect(previous.querySelector('[aria-hidden="true"]')?.textContent).toBe("‹");
+    expect(next.querySelector('[aria-hidden="true"]')?.textContent).toBe("›");
+    // The glyphs never leak into the accessible name.
+    expect(screen.queryByRole("button", { name: /[‹›]/ })).toBeNull();
+  });
+
+  it("supports keyboard activation of the controls", async () => {
+    const user = userEvent.setup();
+    const onPageChange = vi.fn();
+    render(<Pagination page={2} pageCount={5} onPageChange={onPageChange} labels={labels} />);
+
+    const next = screen.getByRole("button", { name: "Next page" });
+    next.focus();
+    await user.keyboard("{Enter}");
+    expect(onPageChange).toHaveBeenCalledWith(3);
+  });
 });

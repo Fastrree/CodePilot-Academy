@@ -76,7 +76,12 @@ export function IconButton({
       aria-busy={loading || undefined}
       {...rest}
     >
-      {loading ? <span className={styles.spinner} aria-hidden="true" /> : children}
+      {loading ? (
+        <span className={styles.spinner} aria-hidden="true" />
+      ) : (
+        // The visible glyph is decorative; the button is named by `aria-label`.
+        <span aria-hidden="true">{children}</span>
+      )}
     </button>
   );
 }
