@@ -118,7 +118,7 @@ export function ShowcaseApp() {
               <Text>
                 Inline code looks like <CodeText>dotnet build</CodeText> and block code below.
               </Text>
-              <CodeText block>{`public static class CodePilot\n{\n    public const string Name = "CodePilot Academy";\n}`}</CodeText>
+              <CodeText block label="Example: a C# class declaration">{`public static class CodePilot\n{\n    public const string Name = "CodePilot Academy";\n}`}</CodeText>
             </Stack>
           </Section>
 

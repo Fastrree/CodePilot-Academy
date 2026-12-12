@@ -1,4 +1,4 @@
-import type { ElementType, HTMLAttributes, ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ElementType, type HTMLAttributes, type ReactNode } from "react";
 import { cx } from "../utils/cx";
 import styles from "./typography.module.css";
 
@@ -71,16 +71,66 @@ export function Label({ required = false, className, children, ...rest }: LabelP
 export interface CodeTextProps extends HTMLAttributes<HTMLElement> {
   /** Renders a block `<pre><code>` instead of inline `<code>`. */
   block?: boolean;
+  /**
+   * Accessible name for a block code area. A block that overflows becomes a
+   * keyboard-focusable scroll region, so give it a short description (e.g.
+   * "C# class example") instead of repeating the code itself as the name.
+   */
+  label?: string;
   children?: ReactNode;
+}
+
+/**
+ * Block code. Only a genuinely scrollable region becomes a tab stop: overflow is
+ * measured at runtime (and re-measured on resize) so short snippets do not add an
+ * empty tab stop. This makes the horizontal/vertical scroll reachable by keyboard
+ * in every engine (Chromium, Firefox, WebKit) rather than relying on Chromium's
+ * implicit focusability of overflow containers.
+ */
+function CodeBlock({ label, className, children, ...rest }: Omit<CodeTextProps, "block">) {
+  const ref = useRef<HTMLPreElement>(null);
+  const [scrollable, setScrollable] = useState(false);
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) {
+      return;
+    }
+    const measure = () => {
+      // 1px slack absorbs sub-pixel rounding before a scrollbar is really needed.
+      setScrollable(element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1);
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measure);
+      return () => window.removeEventListener("resize", measure);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [children]);
+
+  return (
+    <pre
+      ref={ref}
+      className={cx(styles.codeBlock, className)}
+      // Keyboard access to the scrollable area (WCAG 2.1.1, 2.4.3, 2.4.7).
+      tabIndex={scrollable ? 0 : undefined}
+      aria-label={label}
+      {...rest}
+    >
+      <code>{children}</code>
+    </pre>
+  );
 }
 
 /** Monospace code text (inline or block). */
 export function CodeText({ block = false, className, children, ...rest }: CodeTextProps) {
   if (block) {
     return (
-      <pre className={cx(styles.codeBlock, className)} {...rest}>
-        <code>{children}</code>
-      </pre>
+      <CodeBlock className={className} {...rest}>
+        {children}
+      </CodeBlock>
     );
   }
 
