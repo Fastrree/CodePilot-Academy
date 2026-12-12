@@ -79,7 +79,7 @@ export function ShowcaseApp() {
         </Container>
       </header>
 
-      <Container size="xl">
+      <Container as="main" size="xl">
         <Stack gap="12">
           <Section id="tokens" title="Color tokens">
             <Grid columns="auto" minColumnWidth="10rem" gap="3">

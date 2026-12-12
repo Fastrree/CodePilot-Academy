@@ -32,6 +32,12 @@ describe("ShowcaseApp (development-only)", () => {
     }
   });
 
+  it("provides exactly one main landmark", () => {
+    renderShowcase();
+
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+  });
+
   it("demonstrates the theme control", () => {
     renderShowcase();
     expect(screen.getByRole("group", { name: "Theme" })).toBeTruthy();
