@@ -80,7 +80,10 @@ export function IconButton({
         <span className={styles.spinner} aria-hidden="true" />
       ) : (
         // The visible glyph is decorative; the button is named by `aria-label`.
-        <span aria-hidden="true">{children}</span>
+        // sm keeps a 36x36 visible icon inside a 44x44 reserved hit target (C+, M39-4F-005).
+        <span className={cx(size === "sm" && styles.iconGlyphSm)} aria-hidden="true">
+          {children}
+        </span>
       )}
     </button>
   );

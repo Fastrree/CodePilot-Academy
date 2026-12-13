@@ -56,8 +56,11 @@
 
 .close {
   flex: none;
-  width: 2rem;
-  height: 2rem;
+  /* C+ reserved hit area (M39-4F-005): 44x44 target, transparent box, glyph unchanged. */
+  width: var(--cp-control-height-md);
+  height: var(--cp-control-height-md);
+  display: grid;
+  place-items: center;
   border: 0;
   border-radius: var(--cp-radius-md);
   background: transparent;

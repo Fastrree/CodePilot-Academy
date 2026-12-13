@@ -113,6 +113,24 @@ describe("IconButton", () => {
     await user.keyboard("{Enter}");
     expect(onClick).not.toHaveBeenCalled();
   });
+
+  it("keeps the accessible name across the sm, md and lg variants", () => {
+    render(
+      <>
+        <IconButton size="sm" aria-label="Small action">
+          ⚙
+        </IconButton>
+        <IconButton aria-label="Medium action">⚙</IconButton>
+        <IconButton size="lg" aria-label="Large action">
+          ⚙
+        </IconButton>
+      </>,
+    );
+
+    for (const name of ["Small action", "Medium action", "Large action"]) {
+      expect(screen.getByRole("button", { name })).toBeTruthy();
+    }
+  });
 });
 
 describe("Link", () => {

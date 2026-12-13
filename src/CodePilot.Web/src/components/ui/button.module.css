@@ -125,9 +125,12 @@
     color var(--cp-transition-fast);
 }
 
+/* C+ reserved hit area (M39-4F-005): the sm variant reserves the same 44x44 target
+   as md inside the layout (normal flow, no absolute positioning, no overlap); only
+   the visible icon stays 36x36 — see .iconGlyphSm. */
 .icon-size-sm {
-  width: var(--cp-control-height-sm);
-  height: var(--cp-control-height-sm);
+  width: var(--cp-control-height-md);
+  height: var(--cp-control-height-md);
 }
 .icon-size-md {
   width: var(--cp-control-height-md);
@@ -136,6 +139,14 @@
 .icon-size-lg {
   width: var(--cp-control-height-lg);
   height: var(--cp-control-height-lg);
+}
+
+/* Visible icon of the sm variant: 36x36, centred inside the 44x44 hit box. */
+.iconGlyphSm {
+  display: grid;
+  place-items: center;
+  width: var(--cp-control-height-sm);
+  height: var(--cp-control-height-sm);
 }
 
 .icon-ghost:hover:not(:disabled) {

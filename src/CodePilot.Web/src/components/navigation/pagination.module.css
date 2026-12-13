@@ -13,8 +13,11 @@
 }
 
 .control {
-  min-width: var(--cp-control-height-sm);
-  height: var(--cp-control-height-sm);
+  /* C+ reserved hit area (M39-4F-005): every pagination control reserves a
+     44x44 target in layout (= control-height-md, the WCAG-2.5.8-comfortable
+     default). The glyph keeps its size; the box itself is the hit area. */
+  min-width: var(--cp-control-height-md);
+  height: var(--cp-control-height-md);
   padding-inline: var(--cp-space-2);
   border: var(--cp-border-width) solid var(--cp-color-border);
   border-radius: var(--cp-radius-md);

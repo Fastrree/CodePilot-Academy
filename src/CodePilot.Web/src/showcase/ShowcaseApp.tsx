@@ -164,7 +164,9 @@ export function ShowcaseApp() {
                 <Button size="lg">Large</Button>
                 <Button loading>Loading</Button>
                 <Button disabled>Disabled</Button>
+                <IconButton size="sm" aria-label="Settings, small">⚙</IconButton>
                 <IconButton aria-label="Settings">⚙</IconButton>
+                <IconButton size="lg" aria-label="Settings, large">⚙</IconButton>
               </Inline>
               <Inline>
                 <Link href="#buttons">Internal link</Link>

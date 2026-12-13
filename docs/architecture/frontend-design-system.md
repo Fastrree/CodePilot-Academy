@@ -135,6 +135,25 @@ Target: **WCAG 2.2 AA**. Verified in this milestone:
 - **Semantic HTML first:** `button`, `label`, `fieldset/legend`, `nav`, `ol`, `hr`,
   `role=switch` on a native checkbox — ARIA is used only where needed.
 
+**Touch targets — C+ (reserved hit area).** Icon-only controls (`IconButton`,
+`Pagination` previous/next and page buttons, `Alert` dismiss, `Dialog` close)
+reserve a **44×44 CSS px** hit area **inside the layout** (`--cp-control-height-md`)
+while the glyph keeps its size; the reserved box *is* the DOM/hit box, so
+neighbouring targets never overlap and the target is never borrowed from a
+neighbour. `IconButton`'s default (`size="md"`) is already 44×44.
+
+- **Why 44×44:** it is a **comfort target**, not a WCAG requirement. WCAG 2.2 AA
+  **2.5.8** requires only **24×24** (or the spacing exception); 44×44 follows the
+  AAA 2.5.5 / platform guidance and is adopted as the design-system default for
+  icon-only controls.
+- **Not in scope:** text links, ordinary text buttons, form fields and native
+  checkbox/radio (governed by their own layout and the 2.5.8 spacing exception),
+  and navigation links. Controls already ≥44 are left unchanged.
+- **Variants:** every `IconButton` size reserves a ≥44×44 hit target in layout.
+  `size="sm"` keeps a **36×36 visible icon** centred inside the **44×44** target, so
+  dense toolbars keep their visual density without a sub-44 tap target (no overlap,
+  no absolute positioning).
+
 **A green axe run is not proof of full conformance.** Not automated here and still
 outstanding: `CP-A11Y-007` (manual screen-reader pass) and a full manual audit
 (200% zoom/reflow, forced colors, longer translations). `color-contrast` is
