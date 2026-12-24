@@ -22,6 +22,15 @@ describe("Tabs", () => {
     expect(screen.getByRole("tab", { name: "Locked" }).hasAttribute("disabled")).toBe(true);
   });
 
+  it("wires the selected tab to its panel with aria-controls and aria-labelledby", () => {
+    render(<Tabs label="Lesson sections" items={items} />);
+
+    const panel = screen.getByRole("tabpanel");
+    const selected = screen.getByRole("tab", { name: "Overview" });
+    expect(selected.getAttribute("aria-controls")).toBe(panel.id);
+    expect(panel.getAttribute("aria-labelledby")).toBe(selected.id);
+  });
+
   it("moves selection with the arrow keys, skipping disabled tabs", () => {
     render(<Tabs label="Lesson sections" items={items} />);
 

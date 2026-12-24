@@ -7,13 +7,21 @@
 
 .list {
   display: flex;
+  /*
+   * M39-4F-007: content-driven wrapping instead of a device-named breakpoint.
+   * Tabs stay on one row whenever they fit (desktop) and wrap onto additional rows
+   * when they do not (narrow screens, long labels, longer translations). No
+   * horizontal scrolling and no hidden/clipped tabs — disabled tabs included.
+   */
+  flex-wrap: wrap;
   gap: var(--cp-space-1);
   border-bottom: var(--cp-border-width) solid var(--cp-color-border);
-  overflow-x: auto;
 }
 
 .tab {
   flex: none;
+  /* A single very long label may wrap inside its own tab instead of overflowing. */
+  max-width: 100%;
   padding: var(--cp-space-3) var(--cp-space-4);
   border: 0;
   border-bottom: 2px solid transparent;
@@ -21,7 +29,7 @@
   color: var(--cp-color-text-secondary);
   font-size: var(--cp-font-size-sm);
   font-weight: var(--cp-font-weight-medium);
-  white-space: nowrap;
+  white-space: normal;
   cursor: pointer;
 }
 
