@@ -1,6 +1,6 @@
 # Quality Gates
 
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-24
 **Related:** `opencode.jsonc`, `.github/workflows/`, [`PHASE-GATES.md`](PHASE-GATES.md),
 [`REGRESSION-GUARD.md`](REGRESSION-GUARD.md), [`../README.md`](../README.md)
 
@@ -29,10 +29,32 @@
 - [ ] Authorization/tenant/user-isolation changes have an explicit test.
 - [ ] Execution-service changes have sandbox/limit/timeout tests.
 - [ ] AI changes have prompt-injection and tool-authorization tests.
-- [ ] Accessibility check for user-visible changes (keyboard, focus, contrast).
+- [ ] Accessibility check for user-visible changes (keyboard, focus, contrast; see
+      accessibility re-open triggers below).
 - [ ] No `any` in TypeScript without a documented justification.
 - [ ] No hardcoded user-facing strings (must go through i18n).
 - [ ] Documentation / ADR updated where applicable.
+
+### Accessibility re-open triggers (conditional — mandatory when triggered)
+
+- [ ] **Skip mechanism (WCAG 2.2 SC 2.4.1, Level A):** when repeated header,
+      navigation, sidebar, breadcrumb or toolbar blocks appear across multiple
+      pages/views, evaluate a skip mechanism (skip link or equivalent) and test it
+      with the keyboard. Do **not** treat a single focusable element before
+      `<main>` as a violation by itself — the trigger is a repeated block that must
+      be bypassed.
+- [ ] **Focus not obscured (WCAG 2.2 SC 2.4.11 AA / SC 2.4.12 AAA):** when a
+      sticky/fixed header, topbar, sidebar, bottom navigation, toolbar or any fixed
+      overlay over a scrollable area is added, test Tab and Shift+Tab across all
+      focusables at 320/375/768/1024/1440 (light/dark, Chromium/Firefox/WebKit):
+      focused element visibility, focus-rect vs fixed/sticky-rect overlap, and
+      scroll-offset behavior (`scroll-padding-top` / `scroll-margin-top`).
+      **2.4.11 (AA)** = the focused component must not be *entirely* hidden;
+      **2.4.12 (AAA)** = no part may be hidden — report AAA separately as a
+      stronger target, never as an AA requirement.
+- [ ] **Showcase vs product:** development-only showcase elements (e.g. its sticky
+      header) are not product-shell behaviour; do not use them as evidence for the
+      product shell.
 
 ### Intentionally not yet mandatory in PRs
 

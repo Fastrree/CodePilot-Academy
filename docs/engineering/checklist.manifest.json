@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-11",
+  "updated": "2026-12-24",
   "note": "Machine-readable status for the master checklist. Items not listed here default to status=Open with the domain default priority/phase. Rules: 'Implemented' requires non-empty evidence; 'N/A' requires a non-empty note. Run: node scripts/checklist/generate-status.mjs",
   "items": {
     "CP-GOV-001": { "status": "Implemented", "evidence": "docs/README.md" },
@@ -60,15 +60,16 @@
 
     "CP-TEST-003": { "status": "Implemented", "evidence": "tests/CodePilot.Api.Tests/DatabaseIntegrationTests.cs (real PostgreSQL)" },
     "CP-TEST-004": { "status": "Implemented", "evidence": "tests/CodePilot.Api.Tests/AuthorizationTests.cs (real HTTP + PostgreSQL), AuthorizationPolicyTests.cs, UserContextTests.cs" },
-    "CP-TEST-005": { "status": "Implemented", "evidence": "src/CodePilot.Web/src/**/*.test.tsx — 82 tests (components, theme, axe, App); Vitest + Testing Library" },
-    "CP-A11Y-001": { "status": "Partial", "note": "WCAG 2.2 AA adopted; automated axe + token contrast + keyboard/dialog tests pass; full manual audit (screen reader, 200% zoom, forced colors) outstanding" },
-    "CP-A11Y-002": { "status": "Implemented", "evidence": "Global :focus-visible ring (styles/global.css); keyboard tests in ui/forms/overlays/navigation suites" },
-    "CP-A11Y-003": { "status": "Implemented", "evidence": "Native-first semantics (button/label/fieldset/legend/nav/ol/hr, role=switch on checkbox); axe passes: src/components/a11y.test.tsx" },
-    "CP-A11Y-004": { "status": "Partial", "note": "Text contrast asserted >=4.5:1 and focus >=3:1 via tokens.contrast.test.ts; md/lg controls are 44px+; dense 'sm' controls and a full target-size audit remain" },
+    "CP-TEST-005": { "status": "Implemented", "evidence": "Frontend: src/CodePilot.Web/src/**/*.test.tsx — 186 tests across 26 files (components, i18n, theme, axe, App); Vitest + Testing Library (verified 2026-12-24)" },
+    "CP-A11Y-001": { "status": "Partial", "note": "WCAG 2.2 AA adopted. M39-4F audit (docs/audit/2026-12-24-m39-4f-a11y-audit.md) closed the automated/design-system scope (001-007 fixed; 008/009 N/A with re-open conditions). Manual checks remain open: real screen reader, OS text scaling + 200% zoom/reflow, real Windows forced-colors/High Contrast, long translations/real content, future product screens." },
+    "CP-A11Y-002": { "status": "Implemented", "evidence": "Global :focus-visible ring (styles/global.css); keyboard tests in ui/forms/overlays/navigation suites; M39-4F audit: docs/audit/2026-12-24-m39-4f-a11y-audit.md (008/009 N/A with re-open conditions)" },
+    "CP-A11Y-003": { "status": "Implemented", "evidence": "Native-first semantics (button/label/fieldset/legend/nav/ol/hr, role=switch on checkbox); axe passes: src/components/a11y.test.tsx; M39-4F audit: docs/audit/2026-12-24-m39-4f-a11y-audit.md" },
+    "CP-A11Y-004": { "status": "Partial", "note": "Text/focus contrast asserted via tokens.contrast.test.ts and control-border non-text contrast via M39-4F-001 (#7d8899/#636d7c, >=3:1); C+ reserved 44x44 hit area applied to icon-only controls in M39-4F-005 (Pagination, Alert dismiss, Dialog close, IconButton sm); gradient monogram contrast fixed in M39-4F-006; tabs wrap without horizontal scroll in M39-4F-007. Product screens and future target-size review remain; text buttons/links/form fields are intentionally out of the 44px icon-control scope. See docs/audit/2026-12-24-m39-4f-a11y-audit.md." },
     "CP-A11Y-005": { "status": "Implemented", "evidence": "prefers-reduced-motion rule (styles/global.css) + animations disabled in indicators/button CSS" },
     "CP-A11Y-006": { "status": "Implemented", "evidence": "FormField/FormError wiring + Dialog focus trap/Escape/focus restore: src/components/forms/forms.test.tsx, overlays/overlays.test.tsx" },
+    "CP-A11Y-007": { "status": "Open", "note": "Real screen-reader pass not run yet (axe/AX-tree checks are not a substitute); tracked as an open manual validation in docs/audit/2026-12-24-m39-4f-a11y-audit.md" },
     "CP-A11Y-008": { "status": "Implemented", "evidence": "Spinner/Skeleton/EmptyState/Alert + Progress: src/components/feedback/feedback.test.tsx" },
-    "CP-A11Y-010": { "status": "Implemented", "evidence": "axe-core in src/components/a11y.test.tsx and src/showcase/showcase.test.tsx (light + dark); dev-only dependency" },
+    "CP-A11Y-010": { "status": "Implemented", "evidence": "axe-core in src/components/a11y.test.tsx and src/showcase/showcase.test.tsx (light + dark); dev-only dependency; M39-4F audit: docs/audit/2026-12-24-m39-4f-a11y-audit.md (3 engines, 0 violations)" },
     "CP-TEST-011": { "status": "Implemented", "evidence": ".github/workflows/ci.yml (backend + frontend jobs)" },
 
     "CP-OPS-001": { "status": "Partial", "note": "Compose defines the db service only; application container later" },

@@ -79,6 +79,21 @@ verify each.
 
 - [ ] No new hardcoded user-facing strings; EN + TR both resolve.
 - [ ] Keyboard navigation, visible focus, and contrast still meet WCAG 2.2 AA.
+- [ ] **Only if repeated navigation/content blocks were added** (header, nav,
+      sidebar, breadcrumb, toolbar across multiple views): a skip mechanism is
+      present/evaluated and works from the keyboard (WCAG 2.2 SC 2.4.1). A single
+      focusable element before `<main>` is not by itself a violation — the trigger
+      is a repeated block that must be bypassed.
+- [ ] **Only if a sticky/fixed element was added** (header, topbar, sidebar, bottom
+      navigation, toolbar, fixed overlay over a scrollable area): Tab and Shift+Tab
+      through all focusables at 320/375/768/1024/1440 (light/dark) show the focused
+      element is not obscured (2.4.11 AA) and scroll offset behaves
+      (`scroll-padding-top` / `scroll-margin-top`); report 2.4.12 AAA separately if
+      targeted.
+- [ ] **Responsive + keyboard check** for the changed layout at 320/375/768/1024/1440
+      (no horizontal page overflow; focused element stays visible).
+- [ ] Development-only showcase behaviour (e.g. its sticky header) is not used as
+      evidence for the product shell.
 
 ### G. API contract
 

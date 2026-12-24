@@ -5,7 +5,7 @@
 > [`checklist.manifest.json`](checklist.manifest.json) by
 > `node scripts/checklist/generate-status.mjs`.
 
-**Updated:** 2026-12-11
+**Updated:** 2026-12-24
 
 ## Summary
 
@@ -240,7 +240,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-TEST-002 | Backend unit tests | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-003 | Backend integration tests (real PostgreSQL) | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/DatabaseIntegrationTests.cs (real PostgreSQL) |
 | CP-TEST-004 | API and authorization tests | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/AuthorizationTests.cs (real HTTP + PostgreSQL), AuthorizationPolicyTests.cs, UserContextTests.cs |
-| CP-TEST-005 | Frontend component tests | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Web/src/**/*.test.tsx — 82 tests (components, theme, axe, App); Vitest + Testing Library |
+| CP-TEST-005 | Frontend component tests | P0 | ✅ Implemented | Phase 1 | Frontend: src/CodePilot.Web/src/**/*.test.tsx — 186 tests across 26 files (components, i18n, theme, axe, App); Vitest + Testing Library (verified 2026-12-24) |
 | CP-TEST-006 | Frontend E2E tests (critical flows) | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-007 | Execution-sandbox tests | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-008 | AI orchestration and tool-permission tests | P0 | ○ Open | Phase 1 |  |
@@ -250,16 +250,16 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-TEST-012 | Migration drift check in CI | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-013 | Dependency vulnerability scan | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-014 | Deterministic, non-flaky tests | P0 | ○ Open | Phase 1 |  |
-| CP-A11Y-001 | WCAG 2.2 AA target | P1 | ◐ Partial | Phase 1 | WCAG 2.2 AA adopted; automated axe + token contrast + keyboard/dialog tests pass; full manual audit (screen reader, 200% zoom, forced colors) outstanding |
-| CP-A11Y-002 | Keyboard navigation and visible focus | P1 | ✅ Implemented | Phase 1 | Global :focus-visible ring (styles/global.css); keyboard tests in ui/forms/overlays/navigation suites |
-| CP-A11Y-003 | Semantic HTML and ARIA | P1 | ✅ Implemented | Phase 1 | Native-first semantics (button/label/fieldset/legend/nav/ol/hr, role=switch on checkbox); axe passes: src/components/a11y.test.tsx |
-| CP-A11Y-004 | Contrast and 44×44 touch targets | P1 | ◐ Partial | Phase 1 | Text contrast asserted >=4.5:1 and focus >=3:1 via tokens.contrast.test.ts; md/lg controls are 44px+; dense 'sm' controls and a full target-size audit remain |
+| CP-A11Y-001 | WCAG 2.2 AA target | P1 | ◐ Partial | Phase 1 | WCAG 2.2 AA adopted. M39-4F audit (docs/audit/2026-12-24-m39-4f-a11y-audit.md) closed the automated/design-system scope (001-007 fixed; 008/009 N/A with re-open conditions). Manual checks remain open: real screen reader, OS text scaling + 200% zoom/reflow, real Windows forced-colors/High Contrast, long translations/real content, future product screens. |
+| CP-A11Y-002 | Keyboard navigation and visible focus | P1 | ✅ Implemented | Phase 1 | Global :focus-visible ring (styles/global.css); keyboard tests in ui/forms/overlays/navigation suites; M39-4F audit: docs/audit/2026-12-24-m39-4f-a11y-audit.md (008/009 N/A with re-open conditions) |
+| CP-A11Y-003 | Semantic HTML and ARIA | P1 | ✅ Implemented | Phase 1 | Native-first semantics (button/label/fieldset/legend/nav/ol/hr, role=switch on checkbox); axe passes: src/components/a11y.test.tsx; M39-4F audit: docs/audit/2026-12-24-m39-4f-a11y-audit.md |
+| CP-A11Y-004 | Contrast and 44×44 touch targets | P1 | ◐ Partial | Phase 1 | Text/focus contrast asserted via tokens.contrast.test.ts and control-border non-text contrast via M39-4F-001 (#7d8899/#636d7c, >=3:1); C+ reserved 44x44 hit area applied to icon-only controls in M39-4F-005 (Pagination, Alert dismiss, Dialog close, IconButton sm); gradient monogram contrast fixed in M39-4F-006; tabs wrap without horizontal scroll in M39-4F-007. Product screens and future target-size review remain; text buttons/links/form fields are intentionally out of the 44px icon-control scope. See docs/audit/2026-12-24-m39-4f-a11y-audit.md. |
 | CP-A11Y-005 | Reduced-motion support | P1 | ✅ Implemented | Phase 1 | prefers-reduced-motion rule (styles/global.css) + animations disabled in indicators/button CSS |
 | CP-A11Y-006 | Accessible forms and dialogs | P1 | ✅ Implemented | Phase 1 | FormField/FormError wiring + Dialog focus trap/Escape/focus restore: src/components/forms/forms.test.tsx, overlays/overlays.test.tsx |
-| CP-A11Y-007 | Screen-reader pass | P1 | ○ Open | Phase 1 |  |
+| CP-A11Y-007 | Screen-reader pass | P1 | ○ Open | Phase 1 | Real screen-reader pass not run yet (axe/AX-tree checks are not a substitute); tracked as an open manual validation in docs/audit/2026-12-24-m39-4f-a11y-audit.md |
 | CP-A11Y-008 | Loading / empty / error states | P1 | ✅ Implemented | Phase 1 | Spinner/Skeleton/EmptyState/Alert + Progress: src/components/feedback/feedback.test.tsx |
 | CP-A11Y-009 | Clear, understandable language | P1 | ○ Open | Phase 1 |  |
-| CP-A11Y-010 | Automated a11y checks (axe) | P1 | ✅ Implemented | Phase 1 | axe-core in src/components/a11y.test.tsx and src/showcase/showcase.test.tsx (light + dark); dev-only dependency |
+| CP-A11Y-010 | Automated a11y checks (axe) | P1 | ✅ Implemented | Phase 1 | axe-core in src/components/a11y.test.tsx and src/showcase/showcase.test.tsx (light + dark); dev-only dependency; M39-4F audit: docs/audit/2026-12-24-m39-4f-a11y-audit.md (3 engines, 0 violations) |
 | CP-PERF-001 | Query optimization and indexes | P1 | ○ Open | Phase 9 |  |
 | CP-PERF-002 | Caching strategy | P1 | ○ Open | Phase 9 |  |
 | CP-PERF-003 | Pagination | P1 | ○ Open | Phase 9 |  |

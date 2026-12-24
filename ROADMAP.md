@@ -29,7 +29,7 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending · `[!]` deferred/block
 - [x] Authentication security hardening (Data Protection key persistence, CORS, cookie lifetime review)
 - [x] Authorization policy framework and default-deny fallback (M3.7)
 - [x] Design system: brand tokens, light/dark/system theming, component library (M3.8)
-- [ ] Add i18n (EN + TR) architecture
+- [x] Add i18n (EN + TR) architecture (M3.9 4A–4E: locale catalogues, race-safe locale switching, LanguageSwitcher, localized shell)
 - [ ] Introduces first MCP integrations, verified (`docs/development/OPENCODE_SETUP.md`)
 
 ## Phase 2 — Curriculum and learning experience

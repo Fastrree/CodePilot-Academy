@@ -1,6 +1,6 @@
 # Frontend Design System
 
-**Last updated:** 2026-12-11
+**Last updated:** 2026-12-24
 **Related:** ADR-0005 (i18n/brand/theming), ADR-0011 (design system), ADR-0006
 (solution layout), `docs/architecture/overview.md`, `docs/product/non-functional-requirements.md`
 
@@ -153,20 +153,32 @@ neighbour. `IconButton`'s default (`size="md"`) is already 44×44.
   `size="sm"` keeps a **36×36 visible icon** centred inside the **44×44** target, so
   dense toolbars keep their visual density without a sub-44 tap target (no overlap,
   no absolute positioning).
+- **Scope limit:** the 44px policy covers icon-only controls in the design system
+  and the current shell; real product screens do not exist yet and will be audited
+  when introduced.
+
+The complete M39-4F results — M39-4F-001–007 fixed/verified, M39-4F-008 and
+M39-4F-009 justified N/A for the current shell with re-open conditions, and the
+remaining manual validations — are recorded in
+[`../audit/2026-12-24-m39-4f-a11y-audit.md`](../audit/2026-12-24-m39-4f-a11y-audit.md).
 
 **A green axe run is not proof of full conformance.** Not automated here and still
-outstanding: `CP-A11Y-007` (manual screen-reader pass) and a full manual audit
-(200% zoom/reflow, forced colors, longer translations). `color-contrast` is
+outstanding: `CP-A11Y-007` (real screen-reader pass), real OS text scaling /
+200% zoom/reflow, a real Windows forced-colors/High Contrast session, longer
+translations/real content density, and future product screens. `color-contrast` is
 disabled in the jsdom axe runs (no layout engine) and verified separately against
-the tokens.
+the tokens; the M39-4F audit added real-browser axe + manual measurements (see the
+audit report).
 
 ## 7. Responsive
 
-Real-browser (Chromium, via Playwright) checks at **320 / 375 / 768 / 1024 / 1440**
-for both the app and the showcase: **0 px horizontal overflow** at every
-combination; the only elements crossing the viewport (showcase at 320/375) sit
-inside intentional horizontal scrollers (tab list, code block). Screenshots were
-captured for each combination. See the milestone report for the measurements.
+Real-browser (Chromium / Firefox / WebKit, via Playwright) checks at
+**320 / 375 / 768 / 1024 / 1440** for the app and the showcase: **0 px horizontal
+overflow** at every combination. The code block keeps an intentional horizontal
+scroller, while the tab list wraps onto additional rows at narrow widths (no
+horizontal tab scrolling — M39-4F-007). Earlier screenshots were captured per width
+in Chromium; the M39-4F audit added multi-engine measurements (see
+[`../audit/2026-12-24-m39-4f-a11y-audit.md`](../audit/2026-12-24-m39-4f-a11y-audit.md)).
 
 ## 8. Showcase (development only)
 
@@ -181,8 +193,11 @@ bundle contains **no** showcase code (verified by inspecting `dist/`).
 
 ## 9. Testing
 
-- `npm test` — Vitest + Testing Library; 82 tests across 12 files (behavior,
-  keyboard, dialog focus, theme, contrast, axe).
+- `npm test` — Vitest + Testing Library; **186 frontend tests across 26 files**
+  (behavior, keyboard, dialog focus, theme, contrast, axe, i18n) — verified
+  2026-12-24.
+- Backend tests are a separate xUnit suite (see `PROJECT_STATUS.md`); frontend and
+  backend counts are never combined into one total.
 - Dev-only test tooling: `axe-core` and `@testing-library/user-event` are
   **devDependencies** (not in the runtime bundle).
 - `npm run typecheck` (strict), `npm run lint`, `npm run tokens:check`,

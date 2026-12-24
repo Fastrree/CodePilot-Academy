@@ -100,6 +100,7 @@ here.
 |---|---|---|
 | [`audit/AUDIT-METHODOLOGY.md`](audit/AUDIT-METHODOLOGY.md) | Independent audit method and finding format | Produces dated reports in `docs/audit/` |
 | [`audit/2026-12-09-phase0-audit.md`](audit/2026-12-09-phase0-audit.md) | Phase 0 independent audit + remediation report | Evidence for the Phase 0 gate |
+| [`audit/2026-12-24-m39-4f-a11y-audit.md`](audit/2026-12-24-m39-4f-a11y-audit.md) | M39-4F visual & accessibility audit results (M39-4F-001–009) | Canonical record for M39-4F; referenced by checklist, quality gates and regression guard |
 
 ## 8. Templates (`docs/templates/`)
 
