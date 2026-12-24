@@ -1,0 +1,28 @@
+.routeState {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  padding: var(--cp-space-8);
+}
+
+.fullPageState {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--cp-space-8);
+  background: var(--cp-color-bg);
+}
+
+.stateCard {
+  width: 100%;
+  max-width: 30rem;
+}
+
+.accessDenied {
+  padding-block: var(--cp-space-16);
+}
+
+.centered {
+  display: grid;
+  place-items: center;
+}

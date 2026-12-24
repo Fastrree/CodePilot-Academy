@@ -1,7 +1,8 @@
 # Local Development
 
-How to run CodePilot Academy locally. This milestone covers the database
-foundation (PostgreSQL + EF Core).
+How to run CodePilot Academy locally: database (PostgreSQL + EF Core), API and
+frontend, including the first learner experience (register/verify/sign in,
+learning path, lessons, static exercises and progress).
 
 ## Prerequisites
 
@@ -51,6 +52,10 @@ Migrations in this repository:
 - `InitialCreate` — infrastructure `schema_info` table.
 - `AddIdentitySchema` — ASP.NET Core Identity tables + role seed (`learner`,
   `content-editor`, `administrator`). No user accounts are seeded.
+- `AddDataProtectionKeys` — persisted Data Protection key ring.
+- `AddLessonProgress` — per-user `lesson_progress` table (viewed/completed
+  timestamps, FK to `AspNetUsers`, index for last-viewed lookup). See
+  [`../architecture/learning.md`](../architecture/learning.md).
 
 ## 4. Run the API
 
@@ -74,18 +79,36 @@ dotnet test CodePilot.sln -c Release
 
 Without the variable, those tests are reported as **skipped** (not failed).
 
-## 6. Email verification and password reset (development)
+## 6. Run the frontend
+
+```powershell
+cd src\CodePilot.Web
+npm ci
+npm run dev
+# http://localhost:5173  (API base URL defaults to http://localhost:5080)
+```
+
+The frontend includes the public landing/auth pages and the authenticated learner
+experience (`/app`, `/app/learn`, `/app/learn/:slug`, `/app/profile`). The
+development-only design-system showcase remains available at `/?showcase`.
+
+## 7. Email verification and password reset (development)
 
 No real email provider is configured. In **Development** a log-only sender is used, so
 generated links are available for local testing without exposing them in API responses.
 
-1. `POST /api/v1/auth/register` → the confirmation link is written to the application
-   log as `[DEV EMAIL — NOT SENT] ... Link: http://localhost:5173/verify-email?userId=..&token=..`.
-2. Complete verification: open the link, or call `POST /api/v1/auth/verify-email`
-   with `{ "userId": "...", "token": "..." }`.
-3. `POST /api/v1/auth/forgot-password` → the reset link is logged; complete with
-   `POST /api/v1/auth/reset-password` `{ "email": "...", "token": "...", "newPassword": "..." }`.
+1. `POST /api/v1/auth/register` (or the `/register` screen) → the confirmation link is
+   written to the application log as `[DEV EMAIL — NOT SENT] To=... Subject=... Body=...`
+   followed by `http://localhost:5173/verify-email?userId=..&token=..`.
+2. Complete verification: open the link (the `/verify-email` screen confirms it), or
+   call `POST /api/v1/auth/verify-email` with `{ "userId": "...", "token": "..." }`.
+3. `POST /api/v1/auth/forgot-password` → the reset link is logged; complete on
+   `/reset-password` or with `POST /api/v1/auth/reset-password`
+   `{ "email": "...", "token": "...", "newPassword": "..." }`.
 4. Login requires a **confirmed** account (`RequireConfirmedEmail = true`).
+5. After sign-in, learning endpoints live under `/api/v1/learning` (learner role,
+   CSRF-protected mutations); see [`../architecture/learning.md`](../architecture/learning.md).
+   Code exercises are checked statically — no C# is compiled or executed yet.
 
 **Production:** no provider is integrated in this milestone. The fail-safe sender does
 **not** send and does **not** log tokens; production email delivery requires an approved

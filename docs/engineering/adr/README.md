@@ -1,7 +1,7 @@
 # Architecture Decision Records (ADR)
 
 **Canonical location:** `docs/engineering/adr/`
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-25
 
 This directory records CodePilot Academy's expensive-to-reverse architecture
 decisions. The goal is not "what we did" but **"why we did it, which alternative
@@ -35,6 +35,7 @@ we rejected, and what we put at risk"** — answerable six months later.
 | [ADR-0009](ADR-0009-data-protection-keys.md) | Data Protection key storage and production hardening | Accepted | 2026-12-10 |
 | [ADR-0010](ADR-0010-authorization-architecture.md) | Authorization architecture (deny-by-default, central policies, user context) | Accepted | 2026-12-10 |
 | [ADR-0011](ADR-0011-frontend-design-system.md) | Frontend design system (tokens, theming, component library) | Accepted | 2026-12-11 |
+| [ADR-0012](ADR-0012-learning-experience-and-progress.md) | Learning content, learner progress and static exercise checks | Accepted | 2026-12-25 |
 
 ## When an ADR is written
 

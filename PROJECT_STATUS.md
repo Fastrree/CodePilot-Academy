@@ -6,12 +6,12 @@
 
 - **Product:** CodePilot Academy
 - **Repository:** `codepilot-academy`
-- **Current phase:** Phase 1 — Core foundation
-- **Current milestone:** **M3.9 — i18n (EN + TR) architecture** — 4A–4F implemented
-  and pushed; **4G documentation updates applied in the working tree** (pending
-  review/commit)
-- **Last updated:** 2026-12-24
-- **HEAD / origin/main:** `c7e2188`
+- **Current phase:** Phase 1 foundation + first learner slice (early Phase 2/3
+  capabilities)
+- **Current milestone:** **M3.10 — First learner experience (vertical slice)** —
+  implemented, tested and committed on `main` (see `git log -1`)
+- **Last updated:** 2026-12-25
+- **HEAD / origin/main:** M3.10 commit on `main` (verify with `git log -1`)
 
 ---
 
@@ -21,115 +21,132 @@
 |---|---|---|
 | M3.1–M3.7 | Identity, API foundations, cookie auth, email flows, hardening, authorization | Done |
 | M3.8 | Design system & frontend UI foundation | Done |
-| M3.9 | i18n (EN + TR) architecture + M39-4F visual/a11y audit | 4A–4E Done; 4F audit closed; 4G documentation applied (pending commit) |
+| M3.9 | i18n (EN + TR) architecture + M39-4F visual/a11y audit + 4G docs | Done (`f4a0b84`) |
+| M3.10 | First learner experience: public/auth screens, learner shell, dashboard, learning path, lessons, static exercises, persistent progress | Done (see `git log`) |
 
-### M3.9 — sub-phases
+### M3.10 — First learner experience
 
-- **4A–4E (i18n):** locale catalogues `src/CodePilot.Web/src/i18n/locales/{en,tr}/{app,common,errors,forms}.json`
-  (2 locales × 4 namespaces), `LocaleProvider` with race-safe locale switching,
-  app-layer `LanguageSwitcher`, localized app shell (`react-i18next`), and
-  `npm run i18n:check` catalogue validation enforced in CI. Pushed in `9d13eae`,
-  `b2215c4`, `18b94f9`, `bade2dc`, `99a3b00` (and earlier 4a–4b commits).
-- **4F (visual & accessibility audit):** canonical record
-  [`docs/audit/2026-12-24-m39-4f-a11y-audit.md`](docs/audit/2026-12-24-m39-4f-a11y-audit.md).
-  - M39-4F-001–007 **PASS** (control border contrast `52ac29a`, CodeText keyboard
-    `0bb8bfe`, icon accessible names `22bdbd5`, showcase main landmark `ae24a88`,
-    C+ reserved 44×44 touch targets `838a411`, brand monogram contrast `fec01a4`,
-    responsive tabs `c7e2188`).
-  - M39-4F-008 (skip link) and M39-4F-009 (sticky header focus obstruction) are
-    **justified N/A** for the current shell, with re-open conditions in the audit
-    report and `QUALITY-GATES.md` / `REGRESSION-GUARD.md`.
-- **4G (documentation):** 4F results recorded in `docs/audit/` and indexed;
-  `checklist.manifest.json` updated and `MASTER-CHECKLIST-STATUS.md` regenerated;
-  `QUALITY-GATES.md` and `REGRESSION-GUARD.md` accessibility re-open triggers
-  added; `frontend-design-system.md`, `APPLICABLE-CHECKLIST.md`, `PROJECT_STATUS.md`
-  and `ROADMAP.md` aligned with the real state. **Uncommitted — awaiting owner
-  review/commit.**
+Canonical design: [`ADR-0012`](docs/engineering/adr/ADR-0012-learning-experience-and-progress.md),
+[`docs/architecture/learning.md`](docs/architecture/learning.md).
+Verification record:
+[`docs/audit/2026-12-25-learner-experience-verification.md`](docs/audit/2026-12-25-learner-experience-verification.md).
 
-### M3.8 — Design system (foundation)
+- **Backend (`CodePilot.Learning`):**
+  - Embedded localized curriculum catalog `Content/curriculum-{en,tr}.json`
+    (course **C# Foundations**; 2 modules; published
+    `variables-and-data-types` and `operators-and-expressions`; coming-soon
+    `conditionals` and `loops`). `LearningCatalog` validates structure, IDs,
+    answer keys, regexes and EN/TR parity at startup.
+  - `lesson_progress` table (`LessonProgress` + configuration, migration
+    `AddLessonProgress`): composite key `(UserId, LessonSlug)`, cascade FK,
+    `(UserId, LastViewedAtUtc)` index.
+  - `LearningService`: localized curriculum/lesson DTOs (answer keys/patterns
+    never exposed), per-user progress from `IUserContext.UserId`, idempotent
+    view/completion, static single-choice + code requirement checks.
+  - Endpoints under `/api/v1/learning` with `LearnerAccess` policy and
+    antiforgery-protected mutations: `GET /curriculum`, `GET /lessons/{slug}`,
+    `POST /lessons/{slug}/view`, `PUT /lessons/{slug}/completion`,
+    `POST /lessons/{slug}/exercises/{exerciseId}/check`.
+  - `/health` module list includes `CodePilot.Learning`.
+- **Frontend (`src/CodePilot.Web`):**
+  - Dependency-free History API router; typed API client (cookie credentials,
+    `Accept-Language`, CSRF token cache/retry, RFC 9457 error mapping, 401
+    session event); `AuthProvider` (identity only from `/api/v1/auth/me`).
+  - Public pages: landing, sign in, register, verify email (resend), forgot and
+    reset password.
+  - Learner shell: skip link to `#main-content`, static responsive header/nav,
+    theme/language controls, account menu (profile/sign out); protected routes
+    redirect anonymous users with internal-only `returnTo`; non-learners see an
+    access-denied state.
+  - Screens: dashboard (continue/start/complete states, progress, path overview),
+    learning path (modules/lessons, statuses, coming soon), lesson (objectives,
+    blocks, code/tables/callouts, common mistakes, exercises, completion, next
+    lesson), profile, not found.
+  - i18n: `auth` + `learning` namespaces added (6 namespaces × EN/TR = 12 files);
+    all UI strings localized; lesson content localized by the backend.
+  - Accessibility: M39-4F-008 trigger fired → skip link implemented and keyboard
+    tested; M39-4F-009 still N/A (static header); page axe tests + real Chromium
+    axe 10 runs 0 violations; 75 overflow checks 0 failures.
+- **Static-check honesty:** code exercises are checked structurally; **no C# is
+  compiled or executed**; the UI states this explicitly. Real execution remains
+  the isolated execution milestone (ADR-0004).
+- **OpenCode autonomy:** `opencode.jsonc` now allows `shell` and
+  `external_directory` for the owner-approved autonomous mission; hard policies
+  still deny force-push, DROP DATABASE, `git reset --hard`, `git clean -f` and
+  `secrets/**`. See `docs/development/OPENCODE_SETUP.md` §4.
 
-- **Single token source:** `src/CodePilot.Web/src/design-tokens/tokens.ts`
-  (**176 tokens** — verified via `npm run tokens:check`), generated into
-  `tokens.generated.css` by `scripts/generate-css-tokens.mjs`; drift is rejected
-  locally and in CI. ADR-0011.
-- **Theming:** light / dark / system via `ThemeProvider` + `data-theme` +
-  `color-scheme`, persisted in `localStorage`, applied pre-paint by an inline
-  script in `index.html` (no flash); storage/matchMedia failures never block the
-  app.
-- **Component library (33 components):** layout, typography, actions, forms,
-  feedback, overlays, navigation — CSS Modules, token-based, strict TypeScript,
-  native-first a11y.
-- **Accessibility:** axe-core over component compositions + showcase (light/dark);
-  token contrast asserted (≥4.5:1 text, ≥3:1 focus and control-border non-text);
-  keyboard + dialog focus tests; 4F audit added multi-engine real-browser
-  measurements (Chromium/Firefox/WebKit). **Manual checks remain open** (see
-  "Open items").
-- **Responsive:** real-browser checks at 320/375/768/1024/1440 — **0 px horizontal
-  overflow**; tabs wrap instead of scrolling horizontally (M39-4F-007).
-- **Showcase:** development-only (`?showcase`, `import.meta.env.DEV`); the
-  production bundle contains no showcase code or showcase-only CSS (verified by
-  inspecting `dist/`).
-- **Dev-only deps:** `axe-core` (MPL-2.0) and `@testing-library/user-event` (MIT) —
-  devDependencies only (runtime `dependencies` unchanged: react, react-dom).
+### M3.9 — i18n and 4F/4G records (completed)
+
+- i18n EN/TR foundation (`common`, `forms`, `errors`, `app` namespaces),
+  race-safe locale switching, `LanguageSwitcher`, `npm run i18n:check`.
+- M39-4F audit: `docs/audit/2026-12-24-m39-4f-a11y-audit.md` (001–007 PASS;
+  008 skip link N/A → re-opened and implemented in M3.10; 009 still N/A with
+  re-open condition).
+- M39-4G documentation commit `f4a0b84` (pushed, CI + docs-check green).
 
 ### Verified commands (real results)
 
 | Command | Result |
 |---|---|
+| `dotnet build CodePilot.sln -c Release` | 0 warnings, 0 errors (2026-12-25) |
+| `dotnet test CodePilot.sln -c Release` (isolated PostgreSQL 18) | **101 passed, 0 skipped** (92 baseline + 9 `LearningTests`) — verified 2026-12-25 |
+| `dotnet ef migrations has-pending-model-changes` | clean — no pending model changes (2026-12-25) |
+| `dotnet ef database update` | `AddLessonProgress` applied on PostgreSQL (2026-12-25) |
 | `npm run typecheck` (frontend, strict) | clean |
 | `npm run lint` | clean |
-| `npm run tokens:check` | in sync (**176 tokens**) — verified 2026-12-24 |
-| `npm run i18n:check` | OK — 2 locales × 4 namespaces = 8 files |
-| `npm test` (frontend) | **186 passed, 26 files** — verified 2026-12-24 |
-| `npm run build` | success; no showcase code |
-| Chromium/Firefox/WebKit checks (320/375/768/1024/1440, light/dark) | 0 px horizontal overflow; 4F measurements pass |
-| `dotnet build CodePilot.sln -c Release` | last recorded: 0 warnings, 0 errors (2026-12-13) |
-| `dotnet test CodePilot.sln -c Release` (isolated PostgreSQL) | **92 passed, 0 skipped** — last recorded local run (2026-12-11); CI `backend` job **success** on `c7e2188` |
-| CI on `c7e2188` | `ci` (backend + frontend) **success**; `docs-check` **success** |
+| `npm run tokens:check` | in sync (**176 tokens**) |
+| `npm run i18n:check` | OK — 2 locales × 6 namespaces = 12 files |
+| `npm test` (frontend) | **230 passed, 32 files** — verified 2026-12-25 |
+| `npm run build` | success; no showcase code in production bundle |
+| Real-browser Chromium verification (local API + Vite) | 25 steps; **75 overflow checks, 0 failures**; **10 axe runs, 0 violations** (color contrast enabled); 0 page errors |
 | repo checks (links / checklist / config / architecture) | all OK |
 
-> Scope rule: frontend counts (186 tests / 26 files) and backend counts (92 tests)
-> are separate suites and are never combined into a single total.
+> Scope rule: frontend counts (230 tests / 32 files) and backend counts (101
+> tests) are separate suites and are never combined.
 >
-> Environment note (2026-12-24): a local `dotnet test` re-run was **not possible**
-> because `global.json` requires .NET SDK 10.0.401 while only 8.0.427 / 10.0.204 /
-> 11.0.101 are installed; the backend suite is green in CI on `c7e2188`. No
-> `global.json` change was made.
+> Environment note (2026-12-25): this machine's installed .NET SDKs did not
+> include the `global.json` requirement (10.0.401), so local backend
+> verification used a temporary install of SDK 10.0.401 under the temp directory.
+> `global.json` was not changed; CI uses `setup-dotnet` with `global.json`.
 
 ## How to resume
 
 1. Read `AGENTS.md`, then `docs/README.md`.
-2. Read `docs/audit/2026-12-24-m39-4f-a11y-audit.md`,
-   `docs/architecture/frontend-design-system.md`, ADR-0011,
-   `docs/architecture/authorization.md`, `authentication.md`, `identity.md`, `api.md`.
-3. Run the gates: frontend `npm run tokens:check && npm run typecheck && npm run lint &&
-   npm test && npm run build`; `npm run i18n:check`; backend build/test; repo checks.
+2. Read `docs/architecture/learning.md`, `ADR-0012`,
+   `docs/audit/2026-12-25-learner-experience-verification.md`,
+   `docs/architecture/frontend-design-system.md`, `ADR-0011`, and the
+   auth/authorization docs.
+3. Run the gates: frontend `npm run tokens:check && npm run typecheck && npm run
+   lint && npm test && npm run build`; `npm run i18n:check`; backend build/test
+   (PostgreSQL `CODEPILOT_TEST_POSTGRES` required for DB tests); `dotnet ef
+   migrations has-pending-model-changes`; repo checks.
 
 ## Open items / known limitations
 
-- **M39-4G documentation updates are uncommitted** — review and commit require
-  owner approval.
-- **Manual accessibility validations remain open** (not closed by M39-4F):
-  real screen-reader pass (`CP-A11Y-007`, Open), real OS text scaling / 200%
-  zoom & reflow, real Windows forced-colors / High Contrast, long translations /
-  real content density, future product screens.
-- **Conditional follow-ups:** skip link (M39-4F-008) when repeated navigation /
-  content blocks are added; focus-obstruction test (M39-4F-009) when sticky/fixed
-  elements are added — see `QUALITY-GATES.md` and `REGRESSION-GUARD.md`.
-- **Separate observation:** WebKit restores focus to `BODY` (not the trigger)
-  after closing the Dialog with Escape; Chromium/Firefox restore to the trigger.
-  Tracked separately from M39-4F-009.
-- **No product screens yet** — design system, shell and showcase only (no login UI,
-  dashboard, lessons, Monaco, AI chat, or backend integration).
-- **Theming requires JavaScript** for the pre-paint decision (no-JS → light theme).
-- **Deployment-dependent (unchanged):** real email provider, HTTPS, Data
-  Protection key persistence, trusted proxy — not production-ready.
-- **Local env notes:** a stale `MSBuildSDKsPath` breaks `.NET` builds; backend DB
-  suite needs a PostgreSQL instance (`CODEPILOT_TEST_POSTGRES`); the harness sets
-  `BASE_URL` (do not use that name in scripts).
+- **Manual accessibility validations remain open:** real screen-reader pass
+  (`CP-A11Y-007`, Open), real OS text scaling / 200% zoom & reflow, real Windows
+  forced-colors / High Contrast, long translations / real content density,
+  future product screens; WebKit Dialog Escape focus-restore observation
+  (separate). New screens were browser-verified in Chromium only (not
+  Firefox/WebKit).
+- **Code exercises are static checks** — no C# compilation/execution; the UI
+  says so. Isolated execution service (ADR-0004) remains future work.
+- **Content is an embedded catalog** — no authoring/CMS workflow; adding lessons
+  requires catalog changes and a deploy.
+- **Progress model** stores viewed/completed timestamps only; mastery estimation,
+  spaced repetition and learning-event analytics are future work.
+- **Development email is log-only**; production email provider, HTTPS, trusted
+  proxy, secret store and deployment hardening remain deployment prerequisites.
+- **E2E verification is currently a one-off browser script** outside the repo;
+  an automated E2E suite in CI remains future work (`CP-TEST-006`).
+- **Local env notes:** `global.json` requires SDK 10.0.401; a stale
+  `MSBuildSDKsPath` breaks `.NET` builds; backend DB suite needs PostgreSQL
+  (`CODEPILOT_TEST_POSTGRES`); temp PostgreSQL cluster used for verification was
+  stopped after use.
 
 ## Next step
 
-Await owner review/approval to commit the M39-4G documentation changes, then the
-next milestone/step as explicitly approved. Do not start M39-4H or any further
-work without approval.
+Await owner direction. Recommended next valuable work: (1) expand the published
+C# path with the next lessons/exercises using the same content validation, or
+(2) start the isolated C# execution milestone (ADR-0004) as a separate
+security-critical effort before claiming real code execution.

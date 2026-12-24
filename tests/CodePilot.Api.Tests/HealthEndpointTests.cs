@@ -21,6 +21,7 @@ public sealed class HealthEndpointTests
         Assert.Contains("CodePilot.AI", body.Modules);
         Assert.Contains("CodePilot.Database", body.Modules);
         Assert.Contains("CodePilot.Execution", body.Modules);
+        Assert.Contains("CodePilot.Learning", body.Modules);
     }
 
     private sealed record HealthResponse(string Status, string Service, string[] Modules, DateTimeOffset Utc);

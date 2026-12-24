@@ -17,7 +17,13 @@ import { dirname, join, basename } from "node:path";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
 
-const MODULES = new Set(["CodePilot.AI", "CodePilot.Execution", "CodePilot.Database", "CodePilot.Identity"]);
+const MODULES = new Set([
+  "CodePilot.AI",
+  "CodePilot.Execution",
+  "CodePilot.Database",
+  "CodePilot.Identity",
+  "CodePilot.Learning",
+]);
 const COMPOSITION_ROOT = "CodePilot.Api";
 
 function findCsproj(dir, acc = []) {

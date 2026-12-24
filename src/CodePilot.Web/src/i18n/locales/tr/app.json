@@ -6,5 +6,82 @@
     "checking": "API kontrol ediliyor…",
     "unreachable": "API'ye ulaşılamıyor",
     "status": "API: {{status}} · {{service}}"
+  },
+  "landing": {
+    "eyebrow": "Yaparak C# öğren",
+    "title": "C# öğren. Gerçek programlar geliştir. Ustalaş.",
+    "description": "CodePilot Academy ilk değişkeninden güvenle problem çözmeye kadar kısa dersler, uygulamalı alıştırmalar ve net geri bildirimlerle size yol gösterir.",
+    "primaryCta": "Öğrenmeye başla",
+    "continueCta": "Öğrenmeye devam et",
+    "secondaryCta": "Giriş yap",
+    "featuresTitle": "Başlamak için ihtiyacınız olan her şey",
+    "features": {
+      "path": {
+        "title": "Net bir öğrenme yolu",
+        "body": "Değişkenler ve türlerden koşullara ve döngülere kadar yapılandırılmış bir C# yolunu izleyin — sırada ne olduğunu her zaman bilin."
+      },
+      "practice": {
+        "title": "Geri bildirimle pratik yapın",
+        "body": "Kısa alıştırmalarla anladığınızı kontrol edin. Kod cevapları statik olarak denetlenir ve açıkça işaretlenir — henüz sunucuda hiçbir şey çalıştırılmaz."
+      },
+      "bilingual": {
+        "title": "İngilizce ve Türkçe",
+        "body": "Dili istediğiniz zaman değiştirin. Dersler ve arayüz her iki dilde de mevcut."
+      }
+    },
+    "pathPreviewTitle": "C# Temelleri ile başlayın",
+    "pathPreviewBody": "İki yayınlanmış ders ve yenileri yolda. İlerlemenizi kaydetmek için ücretsiz hesap oluşturun.",
+    "pathPreviewPoint1": "Değişkenler ve Veri Türleri",
+    "pathPreviewPoint2": "Operatörler ve İfadeler",
+    "pathPreviewPoint3": "Koşullar ve döngüler yakında"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "greeting": "Tekrar hoş geldiniz, {{name}}",
+    "subtitle": "Kaldığınız yerden devam edin ve C# becerilerinizi geliştirmeye devam edin.",
+    "continueTitle": "Öğrenmeye devam et",
+    "continueEmptyTitle": "İlk dersiniz hazır",
+    "continueEmptyBody": "Değişkenler ve Veri Türleri ile başlayın. İlerlemeniz otomatik olarak kaydedilir.",
+    "startFirst": "İlk derse başla",
+    "continueLesson": "Derse devam et",
+    "reviewLesson": "Dersi tekrar et",
+    "allCompleteTitle": "Mevcut tüm dersleri tamamladınız",
+    "allCompleteBody": "Harika iş. Yeni dersler hazırlanıyor — öğrendiklerinizi istediğiniz zaman tekrar edin.",
+    "progressTitle": "İlerlemeniz",
+    "progressSummary": "{{total}} dersten {{completed}} tanesi tamamlandı",
+    "progressLabel": "Kurs tamamlama",
+    "minutesLabel": "Tahmini kurs süresi",
+    "minutesValue": "{{minutes}} dk",
+    "nextUp": "Sıradaki",
+    "pathTitle": "Öğrenme yolunuz",
+    "viewPath": "Tüm öğrenme yolunu gör",
+    "loading": "Öğrenme yolunuz yükleniyor…",
+    "loadErrorTitle": "Öğrenme yolunuz yüklenemedi",
+    "loadErrorBody": "Bağlantınızı kontrol edip tekrar deneyin."
+  },
+  "profile": {
+    "title": "Profil",
+    "subtitle": "Hesap bilgileriniz ve öğrenme özetiniz.",
+    "accountTitle": "Hesap",
+    "displayName": "Görünen ad",
+    "email": "E-posta",
+    "preferredLanguage": "Tercih edilen dil",
+    "roles": "Roller",
+    "learningTitle": "Öğrenme özeti",
+    "learningSummary": "{{total}} dersten {{completed}} tanesi tamamlandı (%{{percent}})",
+    "signOut": "Çıkış yap",
+    "signOutHint": "Bu cihazda oturumu kapat.",
+    "loading": "Özetiniz yükleniyor…"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Aradığınız sayfa mevcut değil veya taşınmış.",
+    "home": "Ana sayfaya git",
+    "dashboard": "Panele git"
+  },
+  "accessDenied": {
+    "title": "Öğrenci erişimi gerekli",
+    "body": "Bu alan öğrenci hesapları içindir. {{email}} olarak giriş yaptınız.",
+    "signOut": "Çıkış yap"
   }
 }

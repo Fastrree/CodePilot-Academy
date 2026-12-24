@@ -1,6 +1,6 @@
 # Quality Gates
 
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 **Related:** `opencode.jsonc`, `.github/workflows/`, [`PHASE-GATES.md`](PHASE-GATES.md),
 [`REGRESSION-GUARD.md`](REGRESSION-GUARD.md), [`../README.md`](../README.md)
 
@@ -42,7 +42,9 @@
       pages/views, evaluate a skip mechanism (skip link or equivalent) and test it
       with the keyboard. Do **not** treat a single focusable element before
       `<main>` as a violation by itself — the trigger is a repeated block that must
-      be bypassed.
+      be bypassed. **Status 2026-12-25:** the product shell now has repeated
+      header/nav blocks and a skip link to `<main id="main-content">`; keep the
+      keyboard check in every change that touches the shell.
 - [ ] **Focus not obscured (WCAG 2.2 SC 2.4.11 AA / SC 2.4.12 AAA):** when a
       sticky/fixed header, topbar, sidebar, bottom navigation, toolbar or any fixed
       overlay over a scrollable area is added, test Tab and Shift+Tab across all

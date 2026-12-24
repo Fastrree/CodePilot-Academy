@@ -1,0 +1,124 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--cp-space-6);
+  align-items: start;
+}
+
+.loadingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cp-space-6);
+}
+
+.card {
+  padding: var(--cp-space-6);
+  border: var(--cp-border-width) solid var(--cp-color-border);
+  border-radius: var(--cp-radius-xl);
+  background: var(--cp-color-surface);
+  box-shadow: var(--cp-shadow-xs);
+  min-width: 0;
+}
+
+.primaryLink,
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--cp-space-2) var(--cp-space-5);
+  border: var(--cp-border-width) solid transparent;
+  border-radius: var(--cp-radius-md);
+  font-size: var(--cp-font-size-sm);
+  font-weight: var(--cp-font-weight-semibold);
+  text-decoration: none;
+}
+
+.primaryLink {
+  background: var(--cp-color-primary);
+  color: var(--cp-color-primary-contrast);
+}
+
+.primaryLink:hover {
+  background: var(--cp-color-primary-hover);
+}
+
+.secondaryLink {
+  border-color: var(--cp-color-border-strong);
+  color: var(--cp-color-text);
+}
+
+.secondaryLink:hover {
+  border-color: var(--cp-color-primary);
+  color: var(--cp-color-primary);
+}
+
+.pathList {
+  display: grid;
+  gap: var(--cp-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pathLessons {
+  display: grid;
+  gap: var(--cp-space-2);
+  margin: var(--cp-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pathLesson {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cp-space-2);
+  padding: var(--cp-space-2) var(--cp-space-3);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-surface-sunken);
+  font-size: var(--cp-font-size-sm);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cp-space-4);
+  margin: 0;
+}
+
+.stat dt {
+  color: var(--cp-color-text-secondary);
+  font-size: var(--cp-font-size-sm);
+}
+
+.stat dd {
+  margin: var(--cp-space-1) 0 0;
+  font-weight: var(--cp-font-weight-semibold);
+}
+
+.nextUp {
+  display: grid;
+  gap: var(--cp-space-1);
+  padding: var(--cp-space-3);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-primary-subtle);
+}
+
+@media (max-width: 860px) {
+  .grid,
+  .loadingGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--cp-space-5);
+  }
+
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

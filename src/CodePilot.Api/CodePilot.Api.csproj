@@ -10,6 +10,7 @@
     <ProjectReference Include="..\CodePilot.Database\CodePilot.Database.csproj" />
     <ProjectReference Include="..\CodePilot.Execution\CodePilot.Execution.csproj" />
     <ProjectReference Include="..\CodePilot.Identity\CodePilot.Identity.csproj" />
+    <ProjectReference Include="..\CodePilot.Learning\CodePilot.Learning.csproj" />
   </ItemGroup>
 
 </Project>

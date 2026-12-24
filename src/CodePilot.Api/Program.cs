@@ -8,6 +8,7 @@ using CodePilot.AI;
 using CodePilot.Database;
 using CodePilot.Execution;
 using CodePilot.Identity;
+using CodePilot.Learning;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 
@@ -66,6 +67,7 @@ builder.Services.AddOpenApi();
 // Identity + cookie authentication + antiforgery, and per-IP rate limiting.
 builder.Services.AddApiIdentity(builder.Configuration, builder.Environment);
 builder.Services.AddApiRateLimiting(builder.Configuration);
+builder.Services.AddLearningModule();
 
 var app = builder.Build();
 
@@ -84,7 +86,14 @@ app.MapGet("/health", () => Results.Ok(new
 {
     status = "healthy",
     service = "CodePilot.Api",
-    modules = new[] { AiModule.Name, DatabaseModule.Name, ExecutionModule.Name, IdentityModule.Name },
+    modules = new[]
+    {
+        AiModule.Name,
+        DatabaseModule.Name,
+        ExecutionModule.Name,
+        IdentityModule.Name,
+        LearningModule.Name,
+    },
     utc = DateTimeOffset.UtcNow,
 })).AllowAnonymous();
 
@@ -94,6 +103,7 @@ app.MapHealthChecks("/healthz").AllowAnonymous();
 
 app.MapApiV1();
 app.MapAuthEndpoints();
+app.MapLearningEndpoints();
 app.MapAuthorizationTestEndpoints(app.Configuration);
 app.MapFaultInjection(app.Configuration);
 

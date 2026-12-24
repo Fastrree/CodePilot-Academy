@@ -1,6 +1,6 @@
 # OpenCode Setup
 
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-25
 **Verified against:** OpenCode **v2.5.0**
 **Source of truth:** <https://opencode.ai/docs/> and the published schema
 <https://opencode.ai/config.json>
@@ -66,8 +66,13 @@ come first and exceptions after. Effects: `allow` / `ask` / `deny`. When no rule
 matches, OpenCode asks.
 
 The project policy (see `opencode.jsonc` for the full list): routine
-read/edit/build/test allowed; `git push`, PR create/merge, `rm`, `docker`,
-external directories ask; reading secrets and force-push/DROP DATABASE deny.
+read/edit/build/test allowed. During the owner-approved autonomous development
+mission (2026-12-25) `shell` and `external_directory` are allowed so the agent can
+run builds, tests, migrations, local PostgreSQL/browser verification, commits and
+`origin/main` pushes without interactive approval; `.env` reads still ask and
+hard policies deny force-push, DROP DATABASE, `git reset --hard`, `git clean -f`
+and reading `secrets/**`. Revert the broad `shell`/`external_directory` allows if
+continuous autonomy is no longer wanted.
 
 ## 5. MCP servers
 
@@ -111,6 +116,7 @@ server.
 | 2026-12-09 | `node scripts/opencode/validate-config.mjs` | OK — agents=9, commands=5, permissions=55, policies=9 |
 | 2026-12-09 | `opencode debug agents` | agents loaded; effective permissions verified |
 | 2026-12-09 | Agents/skills/commands discovered | see Phase 0 gate report |
+| 2026-12-25 | `node scripts/opencode/validate-config.mjs` | OK — agents=9, commands=5, permissions=55, policies=11 (autonomous mission permissions) |
 
 ## 7. Troubleshooting
 

@@ -23,7 +23,7 @@ export const LOCALES = [
 ] as const satisfies readonly LocaleDefinition[];
 
 /** Translation namespaces. Adding one widens {@link Namespace} automatically. */
-export const NAMESPACES = ["common", "forms", "errors", "app"] as const;
+export const NAMESPACES = ["common", "forms", "errors", "app", "auth", "learning"] as const;
 
 /** Used when no preference/browser language matches. Also the canonical language. */
 export const DEFAULT_LOCALE = "en" as const;

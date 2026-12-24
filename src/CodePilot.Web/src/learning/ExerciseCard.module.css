@@ -1,0 +1,40 @@
+.card {
+  padding: var(--cp-space-5);
+  border: var(--cp-border-width) solid var(--cp-color-border);
+  border-radius: var(--cp-radius-lg);
+  background: var(--cp-color-surface);
+}
+
+.form {
+  display: grid;
+  gap: var(--cp-space-4);
+}
+
+.codeInput {
+  font-family: var(--cp-font-mono);
+  font-size: var(--cp-font-size-sm);
+  line-height: var(--cp-line-height-relaxed);
+  tab-size: 2;
+}
+
+.requirementHintList,
+.resultList {
+  margin: var(--cp-space-2) 0 0;
+  padding-inline-start: var(--cp-space-5);
+  display: grid;
+  gap: var(--cp-space-1);
+  font-size: var(--cp-font-size-sm);
+  color: var(--cp-color-text-secondary);
+}
+
+.resultList {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.resultItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cp-space-2);
+}

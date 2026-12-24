@@ -1,0 +1,114 @@
+.page {
+  width: 100%;
+}
+
+.hero {
+  padding-block: var(--cp-space-16) var(--cp-space-12);
+  background:
+    radial-gradient(circle at top right, var(--cp-color-primary-subtle), transparent 55%),
+    var(--cp-color-bg);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--cp-space-10);
+  align-items: center;
+}
+
+.lead {
+  max-width: 38rem;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--cp-space-3) var(--cp-space-6);
+  border: var(--cp-border-width) solid transparent;
+  border-radius: var(--cp-radius-md);
+  font-weight: var(--cp-font-weight-semibold);
+  text-decoration: none;
+}
+
+.primaryCta {
+  background: var(--cp-color-primary);
+  color: var(--cp-color-primary-contrast);
+}
+
+.primaryCta:hover {
+  background: var(--cp-color-primary-hover);
+}
+
+.secondaryCta {
+  border-color: var(--cp-color-border-strong);
+  background: var(--cp-color-surface);
+  color: var(--cp-color-text);
+}
+
+.secondaryCta:hover {
+  border-color: var(--cp-color-primary);
+  color: var(--cp-color-primary);
+}
+
+.previewCard {
+  padding: var(--cp-space-6);
+  border: var(--cp-border-width) solid var(--cp-color-border);
+  border-radius: var(--cp-radius-xl);
+  background: var(--cp-color-surface);
+  box-shadow: var(--cp-shadow-md);
+}
+
+.previewList {
+  display: grid;
+  gap: var(--cp-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.previewItem {
+  display: flex;
+  align-items: center;
+  gap: var(--cp-space-3);
+  color: var(--cp-color-text);
+}
+
+.previewNumber {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: var(--cp-radius-full);
+  background: var(--cp-color-primary-subtle);
+  color: var(--cp-color-primary);
+  font-size: var(--cp-font-size-sm);
+  font-weight: var(--cp-font-weight-bold);
+}
+
+.features {
+  padding-block: var(--cp-space-12) var(--cp-space-16);
+  border-top: var(--cp-border-width) solid var(--cp-color-border);
+}
+
+.featureCard {
+  padding: var(--cp-space-5);
+  border: var(--cp-border-width) solid var(--cp-color-border);
+  border-radius: var(--cp-radius-lg);
+  background: var(--cp-color-surface);
+  box-shadow: var(--cp-shadow-xs);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding-block: var(--cp-space-10) var(--cp-space-8);
+  }
+
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cp-space-8);
+  }
+}

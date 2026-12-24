@@ -34,17 +34,17 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending · `[!]` deferred/block
 
 ## Phase 2 — Curriculum and learning experience
 
-- [ ] Curriculum data model
-- [ ] Module/lesson management and authoring
-- [ ] Lesson pages, objectives, knowledge checks
-- [ ] Initial high-quality curriculum
+- [x] Curriculum data model (embedded EN/TR catalog + validation; ADR-0012)
+- [~] Module/lesson management and authoring (static catalog; authoring UI later)
+- [x] Lesson pages, objectives, knowledge checks (static checks; execution later)
+- [~] Initial high-quality curriculum (C# Foundations: 2 published lessons; more upcoming)
 
 ## Phase 3 — Assessment and progress
 
-- [ ] Question types and answer evaluation
-- [ ] Explanations and hints
-- [ ] Progress tracking and mastery estimates
-- [ ] Learner dashboard and learning events
+- [~] Question types and answer evaluation (single-choice + static code checks)
+- [~] Explanations and hints (first lessons include explanations and hints)
+- [~] Progress tracking and mastery estimates (per-user progress; mastery later)
+- [~] Learner dashboard and learning events (dashboard done; event analytics later)
 
 ## Phase 4 — Coding environment
 

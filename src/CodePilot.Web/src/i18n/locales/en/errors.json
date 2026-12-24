@@ -3,7 +3,12 @@
     "unreachable": "Network error. Please try again."
   },
   "unexpected": "An unexpected error occurred.",
+  "generic": "Something went wrong. Please try again.",
   "notFound": "The page you are looking for was not found.",
+  "forbidden": "You do not have permission to view this content.",
+  "badRequest": "Please check the form and try again.",
+  "rateLimited": "Too many requests. Please wait a moment and try again.",
+  "server": "The server had a problem. Please try again.",
   "language": {
     "load": "The selected language could not be loaded. Please try again."
   }

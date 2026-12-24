@@ -3,7 +3,12 @@
     "unreachable": "Ağ hatası. Lütfen tekrar deneyin."
   },
   "unexpected": "Beklenmeyen bir hata oluştu.",
+  "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
   "notFound": "Aradığınız sayfa bulunamadı.",
+  "forbidden": "Bu içeriği görüntüleme izniniz yok.",
+  "badRequest": "Lütfen formu kontrol edip tekrar deneyin.",
+  "rateLimited": "Çok fazla istek. Lütfen biraz bekleyip tekrar deneyin.",
+  "server": "Sunucuda bir sorun oluştu. Lütfen tekrar deneyin.",
   "language": {
     "load": "Seçilen dil yüklenemedi. Lütfen tekrar deneyin."
   }

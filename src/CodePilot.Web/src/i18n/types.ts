@@ -19,6 +19,8 @@ declare module "i18next" {
       forms: typeof import("./locales/en/forms.json");
       errors: typeof import("./locales/en/errors.json");
       app: typeof import("./locales/en/app.json");
+      auth: typeof import("./locales/en/auth.json");
+      learning: typeof import("./locales/en/learning.json");
     };
   }
 }

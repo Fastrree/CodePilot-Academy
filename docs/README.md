@@ -47,6 +47,7 @@ here.
 | [`architecture/authentication.md`](architecture/authentication.md) | Cookie authentication: endpoints, cookie/CSRF configuration, flows | Realizes ADR-0008 |
 | [`architecture/authorization.md`](architecture/authorization.md) | Deny-by-default policies, role matrix, anonymous inventory, `IUserContext` | Realizes ADR-0010 |
 | [`architecture/frontend-design-system.md`](architecture/frontend-design-system.md) | Design tokens, theming, component library, a11y and responsive results | Realizes ADR-0011 |
+| [`architecture/learning.md`](architecture/learning.md) | Learner experience: embedded localized curriculum, progress model, static exercises, endpoints and frontend routes | Realizes ADR-0012 |
 
 ## 2b. Architecture decision records (`docs/engineering/adr/`)
 
@@ -63,6 +64,7 @@ here.
 | [`adr/ADR-0009-data-protection-keys.md`](engineering/adr/ADR-0009-data-protection-keys.md) | Data Protection key storage and production hardening | Security-critical |
 | [`adr/ADR-0010-authorization-architecture.md`](engineering/adr/ADR-0010-authorization-architecture.md) | Authorization architecture (deny-by-default, policies, user context) | Security-critical |
 | [`adr/ADR-0011-frontend-design-system.md`](engineering/adr/ADR-0011-frontend-design-system.md) | Frontend design system (tokens, theming, component library) | Cross-cutting UI |
+| [`adr/ADR-0012-learning-experience-and-progress.md`](engineering/adr/ADR-0012-learning-experience-and-progress.md) | Learning content, learner progress and static exercise checks | First learner slice; precedes execution sandbox |
 
 ## 3. Product (`docs/product/`)
 
@@ -101,6 +103,7 @@ here.
 | [`audit/AUDIT-METHODOLOGY.md`](audit/AUDIT-METHODOLOGY.md) | Independent audit method and finding format | Produces dated reports in `docs/audit/` |
 | [`audit/2026-12-09-phase0-audit.md`](audit/2026-12-09-phase0-audit.md) | Phase 0 independent audit + remediation report | Evidence for the Phase 0 gate |
 | [`audit/2026-12-24-m39-4f-a11y-audit.md`](audit/2026-12-24-m39-4f-a11y-audit.md) | M39-4F visual & accessibility audit results (M39-4F-001–009) | Canonical record for M39-4F; referenced by checklist, quality gates and regression guard |
+| [`audit/2026-12-25-learner-experience-verification.md`](audit/2026-12-25-learner-experience-verification.md) | First learner experience verification (tests, migration, real-browser flow, responsive, axe, open manual items) | Evidence for M3.10 / ADR-0012; keeps manual a11y validations open |
 
 ## 8. Templates (`docs/templates/`)
 

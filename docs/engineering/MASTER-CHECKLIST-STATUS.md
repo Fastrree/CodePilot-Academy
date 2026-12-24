@@ -5,23 +5,23 @@
 > [`checklist.manifest.json`](checklist.manifest.json) by
 > `node scripts/checklist/generate-status.mjs`.
 
-**Updated:** 2026-12-24
+**Updated:** 2026-12-25
 
 ## Summary
 
 | Status | Count |
 |---|---:|
-| ✅ Implemented | 47 |
-| ◐ Partial | 15 |
-| ○ Open | 125 |
+| ✅ Implemented | 59 |
+| ◐ Partial | 19 |
+| ○ Open | 109 |
 | ⏸ Deferred | 0 |
 | — N/A | 0 |
 | **Total** | **187** |
 
 Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, PERF, PRD, TEST.
 
-- **P0:** 89 items — 28 implemented, 61 open/partial.
-- **P1:** 98 items — 19 implemented, 79 open/partial.
+- **P0:** 89 items — 32 implemented, 57 open/partial.
+- **P1:** 98 items — 27 implemented, 71 open/partial.
 
 ## P0 open items
 
@@ -37,8 +37,7 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-PRD-008 | Curriculum scope and levels defined | ○ Open | Phase 1 |  |
 | CP-PRD-009 | Content targets (modules/lessons/questions/projects) | ○ Open | Phase 1 |  |
 | CP-PRD-010 | Competitive/reference analysis | ○ Open | Phase 1 |  |
-| CP-DB-002 | EF Core model and mappings | ◐ Partial | Phase 1 | EF Core model + mappings for schema_info and Identity (ApplicationUser/roles); product domain model later |
-| CP-DB-004 | Indexes and constraints | ○ Open | Phase 1 |  |
+| CP-DB-004 | Indexes and constraints | ◐ Partial | Phase 1 | Composite PK, cascade FK and (UserId, LastViewedAtUtc) index on lesson_progress; Identity/schema_info constraints; query/index tuning later |
 | CP-DB-005 | Transactions for critical operations | ○ Open | Phase 1 |  |
 | CP-DB-006 | Concurrency handling | ○ Open | Phase 1 |  |
 | CP-DB-007 | Auditability for important operations | ○ Open | Phase 1 |  |
@@ -73,19 +72,16 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AI-012 | Usage/cost tracking and rate limits | ○ Open | Phase 6 |  |
 | CP-AI-013 | Privacy controls and data minimization | ○ Open | Phase 6 |  |
 | CP-AI-014 | AI evaluation suite (not self-graded only) | ○ Open | Phase 6 |  |
-| CP-AUTH-007 | Cross-user data isolation | ◐ Partial | Phase 1 | User-scope enforced on /me (identity only from validated claims; spoof test); object-level ownership checks apply when domain resources exist (docs/architecture/authorization.md §7) |
-| CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | ◐ Partial | Phase 1 | CSRF (antiforgery) implemented; XSS/SQLi/SSRF/traversal via framework and later reviews |
+| CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | ◐ Partial | Phase 1 | CSRF (antiforgery) implemented for login/logout and learner mutations (view/completion/exercise check); XSS/SQLi/SSRF/traversal via framework and later reviews |
 | CP-AUTH-010 | Secret management | ○ Open | Phase 1 |  |
 | CP-AUTH-011 | Audit logging | ◐ Partial | Phase 1 | Identity logs auth events; dedicated audit log table later |
 | CP-AUTH-012 | Account deletion and consent | ○ Open | Phase 1 |  |
 | CP-TEST-001 | Test strategy / pyramid | ○ Open | Phase 1 |  |
 | CP-TEST-002 | Backend unit tests | ○ Open | Phase 1 |  |
-| CP-TEST-006 | Frontend E2E tests (critical flows) | ○ Open | Phase 1 |  |
+| CP-TEST-006 | Frontend E2E tests (critical flows) | ◐ Partial | Phase 1 | Real-browser Chromium end-to-end verification performed 2026-12-25 (register->verify->login->lesson->exercises->complete->persistence->TR/theme->signout); docs/audit/2026-12-25-learner-experience-verification.md; automated E2E suite not yet in CI |
 | CP-TEST-007 | Execution-sandbox tests | ○ Open | Phase 1 |  |
 | CP-TEST-008 | AI orchestration and tool-permission tests | ○ Open | Phase 1 |  |
-| CP-TEST-009 | Content-validation tests | ○ Open | Phase 1 |  |
 | CP-TEST-010 | Regression test per fix | ○ Open | Phase 1 |  |
-| CP-TEST-012 | Migration drift check in CI | ○ Open | Phase 1 |  |
 | CP-TEST-013 | Dependency vulnerability scan | ○ Open | Phase 1 |  |
 | CP-TEST-014 | Deterministic, non-flaky tests | ○ Open | Phase 1 |  |
 
@@ -119,8 +115,8 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-PRD-009 | Content targets (modules/lessons/questions/projects) | P0 | ○ Open | Phase 1 |  |
 | CP-PRD-010 | Competitive/reference analysis | P0 | ○ Open | Phase 1 |  |
 | CP-ARCH-001 | Architecture overview documented | P1 | ✅ Implemented | Phase 1 | docs/architecture/overview.md |
-| CP-ARCH-002 | Modular monolith boundaries | P1 | ◐ Partial | Phase 1 | Module projects (Api/AI/Execution/Database) exist; Database now has real content |
-| CP-ARCH-003 | Clean Architecture dependency rule | P1 | ◐ Partial | Phase 1 | Api is composition root; full Domain/Application/Infrastructure rules later |
+| CP-ARCH-002 | Modular monolith boundaries | P1 | ◐ Partial | Phase 1 | Module projects (Api/AI/Execution/Database/Identity/Learning) exist; Database, Identity and Learning have real content; AI/Execution remain seams (ADR-0012) |
+| CP-ARCH-003 | Clean Architecture dependency rule | P1 | ◐ Partial | Phase 1 | Api is composition root; modules separated (Identity, Database, Learning); full Domain/Application/Infrastructure rules later |
 | CP-ARCH-004 | SOLID principles applied | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-005 | Architecture Decision Records | P1 | ○ Open | Phase 1 |  |
 | CP-ARCH-006 | Architecture trade-off analysis | P1 | ○ Open | Phase 1 |  |
@@ -128,19 +124,19 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-ARCH-008 | Cross-cutting concerns (logging/config/errors) | P1 | ◐ Partial | Phase 1 | Centralized errors + correlation + structured logging; full observability later |
 | CP-ARCH-009 | API versioning strategy | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Endpoints/ApiV1Endpoints.cs (/api/v1); tests/CodePilot.Api.Tests/ApiV1RoutingTests.cs |
 | CP-ARCH-010 | Background processing model | P1 | ○ Open | Phase 1 |  |
-| CP-ARCH-011 | Extensibility for new languages/learning paths | P1 | ○ Open | Phase 1 |  |
+| CP-ARCH-011 | Extensibility for new languages/learning paths | P1 | ◐ Partial | Phase 1 | Locale registry + embedded EN/TR catalog support new languages/paths via content files and validation; full authoring/extensibility workflow later |
 | CP-ARCH-012 | Deployment topology documented | P1 | ○ Open | Phase 1 |  |
 | CP-FE-001 | React + TypeScript project (strict mode) | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Web/package.json; src/CodePilot.Web/tsconfig.json |
 | CP-FE-002 | No `any` without documented justification | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Web/tsconfig.json (strict); ESLint; no `any` in src (verified) |
 | CP-FE-003 | Component architecture and design-system usage | P1 | ✅ Implemented | Phase 1 | Component library + tokens + CSS Modules: src/CodePilot.Web/src/components, design-tokens, theme; docs/architecture/frontend-design-system.md; ADR-0011 |
-| CP-FE-004 | Client-side routing | P1 | ○ Open | Phase 1 |  |
-| CP-FE-005 | Data-fetching and caching strategy | P1 | ○ Open | Phase 1 |  |
-| CP-FE-006 | State-management approach | P1 | ○ Open | Phase 1 |  |
-| CP-FE-007 | Form validation | P1 | ◐ Partial | Phase 1 | Accessible validation states (aria-invalid/describedby + FormError) implemented; validation rules stay server-side (CP-FE-007 closes with the first real form milestone) |
+| CP-FE-004 | Client-side routing | P1 | ✅ Implemented | Phase 1 | Dependency-free History API router: src/CodePilot.Web/src/router.tsx; tests src/router.test.tsx; routes documented in docs/architecture/learning.md |
+| CP-FE-005 | Data-fetching and caching strategy | P1 | ◐ Partial | Phase 1 | Typed fetch API client (cookie credentials, Accept-Language, CSRF cache/retry, RFC 9457 error mapping) + explicit loading/error states; no query cache/invalidation library yet |
+| CP-FE-006 | State-management approach | P1 | ◐ Partial | Phase 1 | React context providers for theme/locale/auth/router + local component state; global state store not needed yet |
+| CP-FE-007 | Form validation | P1 | ✅ Implemented | Phase 1 | Accessible validation states + localized server field errors: src/CodePilot.Web/src/pages/auth (FormField/FormError); tests src/pages/auth/auth-pages.test.tsx |
 | CP-FE-008 | Monaco editor integration | P1 | ○ Open | Phase 1 |  |
 | CP-FE-009 | Light / dark / system theming | P1 | ✅ Implemented | Phase 1 | Light/Dark/System themes: src/CodePilot.Web/src/theme (ThemeProvider, ThemeToggle, pre-paint script); tests/theme.test.tsx; ADR-0011 |
-| CP-FE-010 | i18n in the UI (no hardcoded strings) | P1 | ○ Open | Phase 1 | i18n not wired yet; English strings hardcoded temporarily (Phase 1 i18n milestone) |
-| CP-FE-011 | Responsive layouts (desktop/tablet/mobile) | P1 | ◐ Partial | Phase 1 | Design-system components verified in a real browser at 320/375/768/1024/1440 (0px overflow); product screens/pages later |
+| CP-FE-010 | i18n in the UI (no hardcoded strings) | P1 | ✅ Implemented | Phase 1 | i18next wired with 6 namespaces x EN/TR = 12 files (npm run i18n:check); all UI strings localized; lesson content localized via Accept-Language; tests auth/learning pages + browser TR verification (docs/audit/2026-12-25-learner-experience-verification.md) |
+| CP-FE-011 | Responsive layouts (desktop/tablet/mobile) | P1 | ✅ Implemented | Phase 1 | Real-browser Chromium checks at 320/375/768/1024/1440 across public and learner pages: 75 checks, 0 horizontal overflow (light/dark, TR); docs/audit/2026-12-25-learner-experience-verification.md; manual OS scaling remains open under CP-A11Y-001 |
 | CP-FE-012 | PWA (manifest, offline for cached content) | P1 | ○ Open | Phase 1 |  |
 | CP-BE-001 | ASP.NET Core Web API on .NET 10 LTS | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/CodePilot.Api.csproj; ADR-0002 |
 | CP-BE-002 | Dependency injection and composition root | P1 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Program.cs |
@@ -155,9 +151,9 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-BE-011 | Background jobs / job queue | P1 | ○ Open | Phase 1 |  |
 | CP-BE-012 | Configuration and secrets via environment | P1 | ◐ Partial | Phase 1 | Connection string from environment (fail-fast); no secret store/rotation yet |
 | CP-DB-001 | PostgreSQL configured | P0 | ✅ Implemented | Phase 1 | docker-compose.yml; src/CodePilot.Database (Npgsql); ADR-0007 |
-| CP-DB-002 | EF Core model and mappings | P0 | ◐ Partial | Phase 1 | EF Core model + mappings for schema_info and Identity (ApplicationUser/roles); product domain model later |
-| CP-DB-003 | Explicit migrations | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Database/Migrations; .github/workflows/ci.yml (drift check) |
-| CP-DB-004 | Indexes and constraints | P0 | ○ Open | Phase 1 |  |
+| CP-DB-002 | EF Core model and mappings | P0 | ✅ Implemented | Phase 1 | EF Core model + mappings for schema_info, Identity (ApplicationUser/roles) and lesson_progress: src/CodePilot.Database/CodePilotDbContext.cs, Configurations/*; migration AddLessonProgress |
+| CP-DB-003 | Explicit migrations | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Database/Migrations (InitialCreate, AddIdentitySchema, AddDataProtectionKeys, AddLessonProgress); .github/workflows/ci.yml (drift check) |
+| CP-DB-004 | Indexes and constraints | P0 | ◐ Partial | Phase 1 | Composite PK, cascade FK and (UserId, LastViewedAtUtc) index on lesson_progress; Identity/schema_info constraints; query/index tuning later |
 | CP-DB-005 | Transactions for critical operations | P0 | ○ Open | Phase 1 |  |
 | CP-DB-006 | Concurrency handling | P0 | ○ Open | Phase 1 |  |
 | CP-DB-007 | Auditability for important operations | P0 | ○ Open | Phase 1 |  |
@@ -166,26 +162,26 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-DB-010 | Extensibility toward vector search (pgvector) | P0 | ○ Open | Phase 1 |  |
 | CP-DB-011 | Backup and restore path | P0 | ○ Open | Phase 1 |  |
 | CP-DB-012 | Data retention and deletion | P0 | ○ Open | Phase 1 |  |
-| CP-CUR-001 | Learning path → module → lesson hierarchy | P1 | ○ Open | Phase 2 |  |
-| CP-CUR-002 | Lesson template (objectives/examples/mistakes/summary) | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-001 | Learning path → module → lesson hierarchy | P1 | ✅ Implemented | Phase 2 | Learning path -> module -> lesson catalog: src/CodePilot.Learning/Content/curriculum-{en,tr}.json, LearningCatalog; API/UI; tests LearningTests + learning-pages.test.tsx; ADR-0012 |
+| CP-CUR-002 | Lesson template (objectives/examples/mistakes/summary) | P1 | ✅ Implemented | Phase 2 | Published lessons include objectives, sections (code/tables/callouts), common mistakes, exercises and explanations; enforced by LearningCatalog validation; ADR-0012 |
 | CP-CUR-003 | Required curriculum levels (1–10) | P1 | ○ Open | Phase 2 |  |
 | CP-CUR-004 | Version metadata on lessons (C#/.NET version) | P1 | ○ Open | Phase 2 |  |
 | CP-CUR-005 | Evidence-informed teaching methods | P1 | ○ Open | Phase 2 |  |
 | CP-CUR-006 | No fixed learner-type labeling | P1 | ○ Open | Phase 2 |  |
 | CP-CUR-007 | Progression sequence for difficult concepts | P1 | ○ Open | Phase 2 |  |
 | CP-CUR-008 | Mastery estimation from multiple signals | P1 | ○ Open | Phase 2 |  |
-| CP-CUR-009 | Content-validation tooling | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-009 | Content-validation tooling | P1 | ✅ Implemented | Phase 2 | LearningCatalog startup validation (structure, IDs, answer keys, regexes, EN/TR parity) + tests/CodePilot.Api.Tests/LearningTests.cs (catalog test) |
 | CP-CUR-010 | Authoritative references (official docs) | P1 | ○ Open | Phase 2 |  |
-| CP-CUR-011 | Original content (no wholesale copying) | P1 | ○ Open | Phase 2 |  |
-| CP-CUR-012 | Content management (draft/review/published/archived) | P1 | ○ Open | Phase 2 |  |
+| CP-CUR-011 | Original content (no wholesale copying) | P1 | ✅ Implemented | Phase 2 | Original EN/TR lessons authored in src/CodePilot.Learning/Content; no wholesale copying |
+| CP-CUR-012 | Content management (draft/review/published/archived) | P1 | ◐ Partial | Phase 2 | Published/coming-soon status in embedded catalog; no authoring/review/archive workflow or CMS yet |
 | CP-ASMT-001 | Multiple question types (full set) | P1 | ○ Open | Phase 3 |  |
 | CP-ASMT-002 | Question metadata | P1 | ○ Open | Phase 3 |  |
-| CP-ASMT-003 | Answer evaluation (programmatic where possible) | P1 | ○ Open | Phase 3 |  |
-| CP-ASMT-004 | Explanations and plausible distractors | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-003 | Answer evaluation (programmatic where possible) | P1 | ◐ Partial | Phase 3 | Server-side single-choice check + static regex requirement checks: src/CodePilot.Learning/LearningService.cs (CheckExerciseAsync); real code compilation/execution deferred (ADR-0004) |
+| CP-ASMT-004 | Explanations and plausible distractors | P1 | ◐ Partial | Phase 3 | Explanations and plausible distractors included in the first two lessons; full question bank and pedagogical review later |
 | CP-ASMT-005 | Progressive hints | P1 | ○ Open | Phase 3 |  |
 | CP-ASMT-006 | No ambiguous or trick questions | P1 | ○ Open | Phase 3 |  |
 | CP-ASMT-007 | Duplicate detection | P1 | ○ Open | Phase 3 |  |
-| CP-ASMT-008 | Executable coding exercises | P1 | ○ Open | Phase 3 |  |
+| CP-ASMT-008 | Executable coding exercises | P1 | ○ Open | Phase 3 | Static answer checks only; executable coding exercises require the isolated execution service (ADR-0004) |
 | CP-ASMT-009 | Spaced-repetition suitability flags | P1 | ○ Open | Phase 3 |  |
 | CP-ASMT-010 | Answer-key validation | P1 | ○ Open | Phase 3 |  |
 | CP-IDE-001 | Monaco editor | P1 | ○ Open | Phase 4 |  |
@@ -224,42 +220,42 @@ Domains (16): A11Y, AI, ARCH, ASMT, AUTH, BE, CUR, DB, EXEC, FE, GOV, IDE, OPS, 
 | CP-AI-012 | Usage/cost tracking and rate limits | P0 | ○ Open | Phase 6 |  |
 | CP-AI-013 | Privacy controls and data minimization | P0 | ○ Open | Phase 6 |  |
 | CP-AI-014 | AI evaluation suite (not self-graded only) | P0 | ○ Open | Phase 6 |  |
-| CP-AUTH-001 | Registration / login / logout | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs, AuthLoginTests.cs, AuthSessionTests.cs |
-| CP-AUTH-002 | Password reset and email verification | P0 | ✅ Implemented | Phase 1 | Email verification + password reset: src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/EmailVerificationTests.cs, PasswordResetTests.cs |
+| CP-AUTH-001 | Registration / login / logout | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs, AuthLoginTests.cs, AuthSessionTests.cs; frontend auth pages: src/CodePilot.Web/src/pages/auth; browser verification docs/audit/2026-12-25-learner-experience-verification.md |
+| CP-AUTH-002 | Password reset and email verification | P0 | ✅ Implemented | Phase 1 | Email verification + password reset: src/CodePilot.Api/Endpoints/AuthEndpoints.cs; tests/CodePilot.Api.Tests/EmailVerificationTests.cs, PasswordResetTests.cs; frontend verify/reset pages + tests |
 | CP-AUTH-003 | Secure password hashing | P0 | ✅ Implemented | Phase 1 | ASP.NET Core Identity PBKDF2 hashing; tests/CodePilot.Api.Tests/AuthRegistrationTests.cs |
 | CP-AUTH-004 | Secure session management | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/Identity/ApiIdentityExtensions.cs (cookie + Data Protection keys in DB); tests/CodePilot.Api.Tests/CookieTests.cs, DataProtectionTests.cs |
 | CP-AUTH-005 | Server-side authorization | P0 | ✅ Implemented | Phase 1 | Deny-by-default fallback policy + central policies: src/CodePilot.Api/Authorization/AuthorizationPolicies.cs; src/CodePilot.Api/Program.cs; tests/CodePilot.Api.Tests/AuthorizationTests.cs, AuthorizationPolicyTests.cs; ADR-0010 |
 | CP-AUTH-006 | Role separation (learner/editor/admin) | P0 | ✅ Implemented | Phase 1 | Roles mapped to policies (learner/content-editor/administrator): src/CodePilot.Api/Authorization/AuthorizationPolicies.cs; tests/CodePilot.Api.Tests/AuthorizationTests.cs; docs/architecture/authorization.md |
-| CP-AUTH-007 | Cross-user data isolation | P0 | ◐ Partial | Phase 1 | User-scope enforced on /me (identity only from validated claims; spoof test); object-level ownership checks apply when domain resources exist (docs/architecture/authorization.md §7) |
+| CP-AUTH-007 | Cross-user data isolation | P0 | ✅ Implemented | Phase 1 | Per-user learner progress derived only from IUserContext.UserId: src/CodePilot.Learning/LearningService.cs; cross-user isolation test: tests/CodePilot.Api.Tests/LearningTests.cs (Progress_IsPersistedPerUser_AndOtherLearnersAreIsolated); docs/architecture/learning.md |
 | CP-AUTH-008 | Brute-force protection and rate limiting | P0 | ✅ Implemented | Phase 1 | src/CodePilot.Api/RateLimiting/RateLimitingExtensions.cs; AuthLoginTests (lockout) |
-| CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | P0 | ◐ Partial | Phase 1 | CSRF (antiforgery) implemented; XSS/SQLi/SSRF/traversal via framework and later reviews |
+| CP-AUTH-009 | CSRF/XSS/SQLi/SSRF/path-traversal protections | P0 | ◐ Partial | Phase 1 | CSRF (antiforgery) implemented for login/logout and learner mutations (view/completion/exercise check); XSS/SQLi/SSRF/traversal via framework and later reviews |
 | CP-AUTH-010 | Secret management | P0 | ○ Open | Phase 1 |  |
 | CP-AUTH-011 | Audit logging | P0 | ◐ Partial | Phase 1 | Identity logs auth events; dedicated audit log table later |
 | CP-AUTH-012 | Account deletion and consent | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-001 | Test strategy / pyramid | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-002 | Backend unit tests | P0 | ○ Open | Phase 1 |  |
-| CP-TEST-003 | Backend integration tests (real PostgreSQL) | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/DatabaseIntegrationTests.cs (real PostgreSQL) |
-| CP-TEST-004 | API and authorization tests | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/AuthorizationTests.cs (real HTTP + PostgreSQL), AuthorizationPolicyTests.cs, UserContextTests.cs |
-| CP-TEST-005 | Frontend component tests | P0 | ✅ Implemented | Phase 1 | Frontend: src/CodePilot.Web/src/**/*.test.tsx — 186 tests across 26 files (components, i18n, theme, axe, App); Vitest + Testing Library (verified 2026-12-24) |
-| CP-TEST-006 | Frontend E2E tests (critical flows) | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-003 | Backend integration tests (real PostgreSQL) | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/DatabaseIntegrationTests.cs, LearningTests.cs (real PostgreSQL) |
+| CP-TEST-004 | API and authorization tests | P0 | ✅ Implemented | Phase 1 | tests/CodePilot.Api.Tests/AuthorizationTests.cs (real HTTP + PostgreSQL), AuthorizationPolicyTests.cs, UserContextTests.cs, LearningTests.cs (401/403/CSRF/isolation) |
+| CP-TEST-005 | Frontend component tests | P0 | ✅ Implemented | Phase 1 | Frontend: src/CodePilot.Web/src/**/*.test.tsx ? 230 tests across 32 files (components, i18n, theme, router, API client, auth, learning pages, axe); Vitest + Testing Library (verified 2026-12-25) |
+| CP-TEST-006 | Frontend E2E tests (critical flows) | P0 | ◐ Partial | Phase 1 | Real-browser Chromium end-to-end verification performed 2026-12-25 (register->verify->login->lesson->exercises->complete->persistence->TR/theme->signout); docs/audit/2026-12-25-learner-experience-verification.md; automated E2E suite not yet in CI |
 | CP-TEST-007 | Execution-sandbox tests | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-008 | AI orchestration and tool-permission tests | P0 | ○ Open | Phase 1 |  |
-| CP-TEST-009 | Content-validation tests | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-009 | Content-validation tests | P0 | ✅ Implemented | Phase 1 | LearningCatalog validation + tests/CodePilot.Api.Tests/LearningTests.cs (CurriculumCatalog_HasMatchingLocales_AndPublishedLessonsAreComplete) |
 | CP-TEST-010 | Regression test per fix | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-011 | CI build/test gates | P0 | ✅ Implemented | Phase 1 | .github/workflows/ci.yml (backend + frontend jobs) |
-| CP-TEST-012 | Migration drift check in CI | P0 | ○ Open | Phase 1 |  |
+| CP-TEST-012 | Migration drift check in CI | P0 | ✅ Implemented | Phase 1 | .github/workflows/ci.yml (dotnet ef migrations has-pending-model-changes); verified locally 2026-12-25 |
 | CP-TEST-013 | Dependency vulnerability scan | P0 | ○ Open | Phase 1 |  |
 | CP-TEST-014 | Deterministic, non-flaky tests | P0 | ○ Open | Phase 1 |  |
-| CP-A11Y-001 | WCAG 2.2 AA target | P1 | ◐ Partial | Phase 1 | WCAG 2.2 AA adopted. M39-4F audit (docs/audit/2026-12-24-m39-4f-a11y-audit.md) closed the automated/design-system scope (001-007 fixed; 008/009 N/A with re-open conditions). Manual checks remain open: real screen reader, OS text scaling + 200% zoom/reflow, real Windows forced-colors/High Contrast, long translations/real content, future product screens. |
-| CP-A11Y-002 | Keyboard navigation and visible focus | P1 | ✅ Implemented | Phase 1 | Global :focus-visible ring (styles/global.css); keyboard tests in ui/forms/overlays/navigation suites; M39-4F audit: docs/audit/2026-12-24-m39-4f-a11y-audit.md (008/009 N/A with re-open conditions) |
-| CP-A11Y-003 | Semantic HTML and ARIA | P1 | ✅ Implemented | Phase 1 | Native-first semantics (button/label/fieldset/legend/nav/ol/hr, role=switch on checkbox); axe passes: src/components/a11y.test.tsx; M39-4F audit: docs/audit/2026-12-24-m39-4f-a11y-audit.md |
-| CP-A11Y-004 | Contrast and 44×44 touch targets | P1 | ◐ Partial | Phase 1 | Text/focus contrast asserted via tokens.contrast.test.ts and control-border non-text contrast via M39-4F-001 (#7d8899/#636d7c, >=3:1); C+ reserved 44x44 hit area applied to icon-only controls in M39-4F-005 (Pagination, Alert dismiss, Dialog close, IconButton sm); gradient monogram contrast fixed in M39-4F-006; tabs wrap without horizontal scroll in M39-4F-007. Product screens and future target-size review remain; text buttons/links/form fields are intentionally out of the 44px icon-control scope. See docs/audit/2026-12-24-m39-4f-a11y-audit.md. |
+| CP-A11Y-001 | WCAG 2.2 AA target | P1 | ◐ Partial | Phase 1 | WCAG 2.2 AA adopted. M39-4F closed automated/design-system scope; first learner screens added with page axe tests + real Chromium axe (10 checks, 0 violations incl. color contrast). Manual checks remain open: real screen reader, OS text scaling + 200% zoom/reflow, real Windows forced-colors / High Contrast, long translations/real content, future screens. See docs/audit/2026-12-24-m39-4f-a11y-audit.md and docs/audit/2026-12-25-learner-experience-verification.md. |
+| CP-A11Y-002 | Keyboard navigation and visible focus | P1 | ✅ Implemented | Phase 1 | Global :focus-visible ring; keyboard tests; M39-4F 008/009 decisions; learner/public shell skip link (first Tab -> visible skip link -> Enter focuses #main-content) + route focus management: src/CodePilot.Web/src/layouts/PublicLayout.tsx, AppShell.tsx, App.tsx; browser verification docs/audit/2026-12-25-learner-experience-verification.md |
+| CP-A11Y-003 | Semantic HTML and ARIA | P1 | ✅ Implemented | Phase 1 | Native-first semantics; component axe tests; page-level axe tests src/pages/a11y-pages.test.tsx; real Chromium axe 0 violations on landing/login/dashboard/curriculum/lesson/profile; docs/audit/2026-12-25-learner-experience-verification.md |
+| CP-A11Y-004 | Contrast and 44×44 touch targets | P1 | ◐ Partial | Phase 1 | Token contrast assertions + control-border fix (M39-4F-001), C+ 44x44 icon hit areas (M39-4F-005), monogram contrast (M39-4F-006), wrapping tabs (M39-4F-007). New learner screens pass real Chromium axe with color-contrast enabled (0 violations); manual/OS contrast checks and future target-size review remain; text buttons/links/form fields are outside the 44px icon-control scope. |
 | CP-A11Y-005 | Reduced-motion support | P1 | ✅ Implemented | Phase 1 | prefers-reduced-motion rule (styles/global.css) + animations disabled in indicators/button CSS |
-| CP-A11Y-006 | Accessible forms and dialogs | P1 | ✅ Implemented | Phase 1 | FormField/FormError wiring + Dialog focus trap/Escape/focus restore: src/components/forms/forms.test.tsx, overlays/overlays.test.tsx |
+| CP-A11Y-006 | Accessible forms and dialogs | P1 | ✅ Implemented | Phase 1 | FormField/FormError wiring + Dialog focus trap/Escape/focus restore tests; auth forms and ExerciseCard use FormField/RadioGroup/Checkbox; src/pages/auth tests + src/learning/ExerciseCard.tsx |
 | CP-A11Y-007 | Screen-reader pass | P1 | ○ Open | Phase 1 | Real screen-reader pass not run yet (axe/AX-tree checks are not a substitute); tracked as an open manual validation in docs/audit/2026-12-24-m39-4f-a11y-audit.md |
-| CP-A11Y-008 | Loading / empty / error states | P1 | ✅ Implemented | Phase 1 | Spinner/Skeleton/EmptyState/Alert + Progress: src/components/feedback/feedback.test.tsx |
+| CP-A11Y-008 | Loading / empty / error states | P1 | ✅ Implemented | Phase 1 | Spinner/Skeleton/EmptyState/Alert/Progress components + page loading/empty/error/success states (dashboard, curriculum, lesson, auth, profile); tests src/pages/auth/auth-pages.test.tsx, src/pages/learning-pages.test.tsx |
 | CP-A11Y-009 | Clear, understandable language | P1 | ○ Open | Phase 1 |  |
-| CP-A11Y-010 | Automated a11y checks (axe) | P1 | ✅ Implemented | Phase 1 | axe-core in src/components/a11y.test.tsx and src/showcase/showcase.test.tsx (light + dark); dev-only dependency; M39-4F audit: docs/audit/2026-12-24-m39-4f-a11y-audit.md (3 engines, 0 violations) |
+| CP-A11Y-010 | Automated a11y checks (axe) | P1 | ✅ Implemented | Phase 1 | axe-core in component/showcase tests and page-level src/pages/a11y-pages.test.tsx; real Chromium axe 10 runs (light/dark, EN/TR) 0 violations incl. color-contrast: docs/audit/2026-12-25-learner-experience-verification.md |
 | CP-PERF-001 | Query optimization and indexes | P1 | ○ Open | Phase 9 |  |
 | CP-PERF-002 | Caching strategy | P1 | ○ Open | Phase 9 |  |
 | CP-PERF-003 | Pagination | P1 | ○ Open | Phase 9 |  |

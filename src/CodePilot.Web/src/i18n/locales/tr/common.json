@@ -7,8 +7,13 @@
   },
   "actions": {
     "close": "Kapat",
-    "dismiss": "Kapat"
+    "dismiss": "Kapat",
+    "retry": "Tekrar dene",
+    "back": "Geri dön",
+    "continue": "Devam et"
   },
+  "loading": "Yükleniyor…",
+  "skipToContent": "Ana içeriğe geç",
   "navigation": {
     "breadcrumb": {
       "label": "Sayfa yolu"
@@ -23,5 +28,26 @@
   "language": {
     "label": "Dil",
     "changed": "Dil {{language}} olarak değiştirildi"
+  },
+  "shell": {
+    "brandHome": "CodePilot Academy ana sayfa",
+    "primaryNav": "Ana gezinme",
+    "dashboard": "Panel",
+    "learn": "Öğrenme yolu",
+    "profile": "Profil",
+    "accountMenu": "{{name}} için hesap menüsü",
+    "signOut": "Çıkış yap",
+    "signingOut": "Çıkış yapılıyor…"
+  },
+  "status": {
+    "completed": "Tamamlandı",
+    "inProgress": "Devam ediyor",
+    "notStarted": "Başlanmadı",
+    "comingSoon": "Yakında"
+  },
+  "roles": {
+    "learner": "Öğrenci",
+    "content-editor": "İçerik editörü",
+    "administrator": "Yönetici"
   }
 }

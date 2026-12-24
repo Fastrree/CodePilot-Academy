@@ -49,7 +49,8 @@ verify each.
 
 - [ ] Server-side enforcement intact (not only frontend).
 - [ ] Cross-user and cross-role access is still denied (student → editor → admin).
-- [ ] A user cannot read or mutate another user's data.
+- [ ] A user cannot read or mutate another user's data (including learner
+      progress rows; ownership is derived only from the validated user context).
 - [ ] No secret now reaches the client bundle or logs.
 
 ### C. Data model / migrations
@@ -79,9 +80,11 @@ verify each.
 
 - [ ] No new hardcoded user-facing strings; EN + TR both resolve.
 - [ ] Keyboard navigation, visible focus, and contrast still meet WCAG 2.2 AA.
-- [ ] **Only if repeated navigation/content blocks were added** (header, nav,
-      sidebar, breadcrumb, toolbar across multiple views): a skip mechanism is
-      present/evaluated and works from the keyboard (WCAG 2.2 SC 2.4.1). A single
+- [ ] **If repeated navigation/content blocks exist** (header, nav, sidebar,
+      breadcrumb, toolbar across multiple views): a skip mechanism is present and
+      works from the keyboard (WCAG 2.2 SC 2.4.1) — first Tab focuses the skip
+      link, Enter moves focus to `<main id="main-content">`. The product shell has
+      had a skip link since 2026-12-25; keep this check for shell changes. A single
       focusable element before `<main>` is not by itself a violation — the trigger
       is a repeated block that must be bypassed.
 - [ ] **Only if a sticky/fixed element was added** (header, topbar, sidebar, bottom

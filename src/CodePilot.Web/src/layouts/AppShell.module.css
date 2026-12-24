@@ -1,0 +1,123 @@
+.page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--cp-color-bg);
+}
+
+.skipLink {
+  position: absolute;
+  left: var(--cp-space-4);
+  top: var(--cp-space-2);
+  z-index: var(--cp-z-tooltip);
+  padding: var(--cp-space-2) var(--cp-space-4);
+  border: var(--cp-border-width-strong) solid var(--cp-color-focus);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-surface);
+  color: var(--cp-color-text);
+  font-weight: var(--cp-font-weight-semibold);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}
+
+.header {
+  border-bottom: var(--cp-border-width) solid var(--cp-color-border);
+  background: var(--cp-color-surface);
+}
+
+.headerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cp-space-3) var(--cp-space-5);
+  padding-block: var(--cp-space-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cp-space-3);
+  color: var(--cp-color-text);
+  font-weight: var(--cp-font-weight-bold);
+  font-size: var(--cp-font-size-lg);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brandName {
+  overflow-wrap: anywhere;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cp-space-1);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--cp-space-2) var(--cp-space-3);
+  border-radius: var(--cp-radius-md);
+  color: var(--cp-color-text-secondary);
+  font-size: var(--cp-font-size-sm);
+  font-weight: var(--cp-font-weight-medium);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  background: var(--cp-color-surface-sunken);
+  color: var(--cp-color-text);
+}
+
+.navLinkActive {
+  background: var(--cp-color-primary-subtle);
+  color: var(--cp-color-primary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cp-space-3);
+  margin-inline-start: auto;
+  min-width: 0;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.mainInner {
+  padding-block: var(--cp-space-8);
+}
+
+.footer {
+  border-top: var(--cp-border-width) solid var(--cp-color-border);
+  padding-block: var(--cp-space-6);
+  background: var(--cp-color-surface);
+}
+
+@media (max-width: 860px) {
+  .actions {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .mainInner {
+    padding-block: var(--cp-space-6);
+  }
+}

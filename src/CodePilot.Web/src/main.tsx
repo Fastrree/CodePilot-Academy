@@ -3,7 +3,7 @@ import { StrictMode, useEffect, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { I18nextProvider } from "react-i18next";
 import { App } from "./App";
-import { LocaleProvider, prepareI18n, removeSplash, type LocaleCode } from "./i18n";
+import { LocaleProvider, NAMESPACES, prepareI18n, removeSplash, type LocaleCode } from "./i18n";
 import { ThemeProvider } from "./theme";
 import "./styles/global.css";
 
@@ -33,7 +33,7 @@ function renderApp(i18n: I18nInstance, locale: LocaleCode, content: ReactNode) {
     <StrictMode>
       <I18nextProvider i18n={i18n}>
         <ThemeProvider>
-          <LocaleProvider initialLocale={locale}>
+          <LocaleProvider initialLocale={locale} namespaces={NAMESPACES}>
             <SplashRemover />
             {content}
           </LocaleProvider>

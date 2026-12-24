@@ -1,0 +1,84 @@
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-space-2);
+}
+
+.progressCard {
+  padding: var(--cp-space-5);
+  border: var(--cp-border-width) solid var(--cp-color-border);
+  border-radius: var(--cp-radius-xl);
+  background: var(--cp-color-surface);
+}
+
+.modules {
+  display: grid;
+  gap: var(--cp-space-8);
+}
+
+.module {
+  min-width: 0;
+}
+
+.lessonList {
+  display: grid;
+  gap: var(--cp-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lessonCard {
+  padding: var(--cp-space-5);
+  border: var(--cp-border-width) solid var(--cp-color-border);
+  border-radius: var(--cp-radius-lg);
+  background: var(--cp-color-surface);
+  box-shadow: var(--cp-shadow-xs);
+}
+
+.lessonHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cp-space-2) var(--cp-space-4);
+}
+
+.lessonTitleLink {
+  color: var(--cp-color-text);
+  text-decoration: none;
+}
+
+.lessonTitleLink:hover {
+  color: var(--cp-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.objectives {
+  margin: var(--cp-space-2) 0 0;
+  padding-inline-start: var(--cp-space-5);
+  display: grid;
+  gap: var(--cp-space-1);
+  color: var(--cp-color-text-secondary);
+  font-size: var(--cp-font-size-sm);
+}
+
+.lessonLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--cp-space-2) var(--cp-space-4);
+  border: var(--cp-border-width) solid var(--cp-color-border-strong);
+  border-radius: var(--cp-radius-md);
+  color: var(--cp-color-text);
+  font-size: var(--cp-font-size-sm);
+  font-weight: var(--cp-font-weight-semibold);
+  text-decoration: none;
+}
+
+.lessonLink:hover {
+  border-color: var(--cp-color-primary);
+  color: var(--cp-color-primary);
+}

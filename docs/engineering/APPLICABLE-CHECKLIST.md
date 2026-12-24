@@ -4,48 +4,96 @@
 > status and evidence. The full generated matrix is
 > [`MASTER-CHECKLIST-STATUS.md`](MASTER-CHECKLIST-STATUS.md).
 
-**Last updated:** 2026-12-24
-**Scope:** Phase 1 — Core foundation (current): design system, application shell,
-M3.9 i18n (EN + TR) and the M39-4F visual & accessibility audit. Phase 0 governance
-records are retained in §4.
+**Last updated:** 2026-12-25
+**Scope:** Phase 1 foundation + **M3.10 first learner experience** (public/auth
+screens, learner shell, learning path, two published C# lessons EN/TR, static
+exercises, persistent per-user progress) + M39-4F/4G accessibility records.
+Phase 0 governance records are retained in §6.
 
 Statuses follow [`checklist.manifest.json`](checklist.manifest.json);
-`Implemented` requires evidence. `Partial`/`Open` items list what remains. Master
-checklist IDs are permanent and unchanged.
+`Implemented` requires evidence. Master checklist IDs are permanent and unchanged.
 
-## Status summary (current scope)
+## Status summary (current scope listed below)
 
 | Status | Count |
 |---|---:|
-| Implemented | 12 |
-| Partial | 3 |
+| Implemented | 27 |
+| Partial | 8 |
 | Open | 1 |
 | N/A | 0 |
 
-## 1. Current-scope items (frontend / i18n / accessibility)
+## 1. Current-scope items
 
 | ID | Item | Status | Evidence / remaining |
 |---|---|---|---|
 | CP-FE-001 | React + TypeScript (strict) | Implemented | `src/CodePilot.Web/package.json`; `tsconfig.json` |
 | CP-FE-002 | No `any` without justification | Implemented | strict `tsconfig.json`; ESLint; no `any` in `src` |
 | CP-FE-003 | Component architecture and design-system usage | Implemented | `src/components`, `design-tokens`, `theme`; `docs/architecture/frontend-design-system.md`; ADR-0011 |
-| CP-FE-009 | Light / dark / system theming | Implemented | `src/theme` (ThemeProvider, ThemeToggle, pre-paint script); `tests/theme.test.tsx`; ADR-0011 |
-| CP-FE-011 | Responsive layouts (desktop/tablet/mobile) | Partial | Design system + shell verified at 320/375/768/1024/1440 (0 px overflow; multi-engine in the 4F audit); product screens later |
-| CP-TEST-005 | Frontend component tests | Implemented | **Frontend:** 186 tests across 26 files (Vitest + Testing Library; verified 2026-12-24) |
+| CP-FE-004 | Client-side routing | Implemented | `src/router.tsx`; `src/router.test.tsx`; routes in `docs/architecture/learning.md` |
+| CP-FE-005 | Data-fetching and caching strategy | Partial | typed fetch client (credentials, `Accept-Language`, CSRF cache/retry, RFC 9457 errors) + loading/error states; no query cache library yet |
+| CP-FE-006 | State-management approach | Partial | React context providers (theme/locale/auth/router) + local state; global store not needed yet |
+| CP-FE-007 | Form validation | Implemented | auth forms with FormField/FormError + localized server field errors; `src/pages/auth/auth-pages.test.tsx` |
+| CP-FE-009 | Light / dark / system theming | Implemented | `src/theme`; `tests/theme.test.tsx`; browser dark/light checks |
+| CP-FE-010 | i18n in the UI (no hardcoded strings) | Implemented | 6 namespaces × EN/TR = 12 files (`npm run i18n:check`); all UI strings localized; lesson content localized via `Accept-Language`; TR browser verification |
+| CP-FE-011 | Responsive layouts | Implemented | real-browser Chromium 320/375/768/1024/1440 on public + learner pages: 75 checks, 0 horizontal overflow; manual OS scaling still open under CP-A11Y-001 |
+| CP-AUTH-001 | Registration / login / logout | Implemented | backend endpoints + tests; frontend `src/pages/auth`, browser register/verify/login/sign-out flow |
+| CP-AUTH-002 | Password reset and email verification | Implemented | backend endpoints + tests; `/verify-email`, `/forgot-password`, `/reset-password` pages + tests |
+| CP-AUTH-007 | Cross-user data isolation | Implemented | progress ownership only from `IUserContext.UserId`; two-learner isolation test in `LearningTests` |
+| CP-CUR-001 | Learning path → module → lesson hierarchy | Implemented | embedded `curriculum-{en,tr}.json`; `LearningCatalog`; API/UI; tests |
+| CP-CUR-002 | Lesson template (objectives/examples/mistakes/summary) | Implemented | published lessons include objectives, sections, code/tables/callouts, common mistakes, exercises, explanations; validated at startup |
+| CP-CUR-009 | Content-validation tooling | Implemented | `LearningCatalog` startup validation + EN/TR parity test in `LearningTests` |
+| CP-CUR-011 | Original content | Implemented | original EN/TR lessons authored in `src/CodePilot.Learning/Content` |
+| CP-CUR-012 | Content management (draft/review/published/archived) | Partial | published/coming-soon status in embedded catalog; no authoring/review/archive workflow or CMS yet |
+| CP-ASMT-003 | Answer evaluation (programmatic where possible) | Partial | server-side single-choice + static code requirement checks; no C# compilation/execution yet (ADR-0004) |
+| CP-ASMT-004 | Explanations and plausible distractors | Partial | first two lessons include explanations/distractors; full question bank later |
+| CP-TEST-003 | Backend integration tests (real PostgreSQL) | Implemented | `DatabaseIntegrationTests.cs`, `LearningTests.cs`; 101 backend tests passed locally |
+| CP-TEST-004 | API and authorization tests | Implemented | `AuthorizationTests`, `AuthorizationPolicyTests`, `UserContextTests`, `LearningTests` (401/403/CSRF/isolation) |
+| CP-TEST-005 | Frontend component tests | Implemented | **230 tests across 32 files** (Vitest + Testing Library; verified 2026-12-25) |
+| CP-TEST-006 | Frontend E2E tests (critical flows) | Partial | real-browser Chromium verification 2026-12-25 (25 steps, 75 overflow checks, 10 axe runs); automated E2E suite not yet in CI |
+| CP-TEST-009 | Content-validation tests | Implemented | catalog structure/parity/published-invariants test in `LearningTests` |
 | CP-TEST-011 | CI build/test gates | Implemented | `.github/workflows/ci.yml` |
-| CP-A11Y-001 | WCAG 2.2 AA target | Partial | 4F audit closed the automated/design-system scope; manual checks open (see §2) |
-| CP-A11Y-002 | Keyboard navigation and visible focus | Implemented | Global `:focus-visible` ring; keyboard tests; 4F audit (008/009 N/A with re-open conditions) |
-| CP-A11Y-003 | Semantic HTML and ARIA | Implemented | Native-first semantics; axe (`src/components/a11y.test.tsx`); 4F audit (showcase main landmark) |
-| CP-A11Y-004 | Contrast and 44×44 touch targets | Partial | M39-4F-001/005/006/007 fixes + C+ policy (icon-only controls); product screens and future target-size review remain; text buttons/links/form fields are outside the 44px icon-control scope |
-| CP-A11Y-005 | Reduced-motion support | Implemented | `prefers-reduced-motion` rule (`styles/global.css`) + animations disabled in indicators/button CSS |
-| CP-A11Y-006 | Accessible forms and dialogs | Implemented | FormField/FormError wiring + Dialog focus trap/Escape/focus restore tests |
+| CP-TEST-012 | Migration drift check in CI | Implemented | `.github/workflows/ci.yml`; verified locally 2026-12-25 |
+| CP-A11Y-001 | WCAG 2.2 AA target | Partial | automated/design-system + new-screen axe scope closed; **manual checks remain open** (see §4) |
+| CP-A11Y-002 | Keyboard navigation and visible focus | Implemented | global `:focus-visible`; skip link (first Tab → Enter focuses `#main-content`); route focus management; browser verification |
+| CP-A11Y-003 | Semantic HTML and ARIA | Implemented | native-first semantics; component + page axe tests; real Chromium axe 0 violations |
+| CP-A11Y-004 | Contrast and 44×44 touch targets | Partial | token contrast + 4F fixes; new screens pass real Chromium axe with color-contrast enabled; manual/OS checks and future target-size review remain |
+| CP-A11Y-005 | Reduced-motion support | Implemented | `prefers-reduced-motion` rule + animations disabled in indicators/button CSS |
+| CP-A11Y-006 | Accessible forms and dialogs | Implemented | FormField/FormError/RadioGroup/Checkbox wiring in auth + exercises; Dialog focus tests |
 | CP-A11Y-007 | Screen-reader pass | Open | **Not run** — real screen-reader pass outstanding (axe/AX tree are not a substitute) |
-| CP-A11Y-008 | Loading / empty / error states | Implemented | Spinner/Skeleton/EmptyState/Alert + Progress tests |
-| CP-A11Y-010 | Automated a11y checks (axe) | Implemented | axe in `components/a11y.test.tsx` and `showcase.test.tsx` (light + dark); 4F audit 3 engines, 0 violations |
+| CP-A11Y-008 | Loading / empty / error states | Implemented | components + explicit loading/empty/error/success states across dashboard, curriculum, lesson, auth, profile |
+| CP-A11Y-010 | Automated a11y checks (axe) | Implemented | component/showcase/page axe tests; real Chromium 10 axe runs (light/dark, EN/TR) 0 violations incl. color contrast |
 
-## 2. M39-4F audit results (summary — canonical record linked)
+## 2. M3.10 learner experience — implemented slice
 
-Canonical record: [`docs/audit/2026-12-24-m39-4f-a11y-audit.md`](../audit/2026-12-24-m39-4f-a11y-audit.md).
+Canonical design: [`ADR-0012`](adr/ADR-0012-learning-experience-and-progress.md),
+[`docs/architecture/learning.md`](../architecture/learning.md).
+Verification record:
+[`docs/audit/2026-12-25-learner-experience-verification.md`](../audit/2026-12-25-learner-experience-verification.md).
+
+- **Backend:** `CodePilot.Learning` module; embedded EN/TR catalog (course
+  C# Foundations; published `variables-and-data-types` and
+  `operators-and-expressions`; coming-soon `conditionals`, `loops`);
+  `lesson_progress` table + `AddLessonProgress` migration; learner-only
+  `/api/v1/learning/*` endpoints with CSRF-protected mutations; static exercise
+  checks (no execution).
+- **Frontend:** dependency-free router; API client with CSRF/401 handling;
+  `AuthProvider`; landing, login, register, verify-email (resend), forgot/reset
+  password; learner shell with skip link + static responsive header + account
+  menu; dashboard, learning path, lesson page with exercises, profile/not-found.
+- **Content:** two complete original C# lessons in EN + TR (objectives, 5
+  sections each, code examples, tables, callouts, common mistakes, 2 exercises
+  each with explanations); coming-soon lessons ship metadata only.
+- **Security:** identity only from validated cookie claims; learner role exact
+  policy; progress filtered by user id; answer keys/patterns never sent to the
+  client; mutations require antiforgery token.
+- **Honest limit:** code exercises use static structural checks and the UI says
+  code is not executed; real execution remains the isolated execution milestone
+  (ADR-0004).
+
+## 3. M39-4F audit results (canonical record)
+
+Canonical record:
+[`docs/audit/2026-12-24-m39-4f-a11y-audit.md`](../audit/2026-12-24-m39-4f-a11y-audit.md).
 
 | ID | Result | Commit / note |
 |---|---|---|
@@ -56,25 +104,27 @@ Canonical record: [`docs/audit/2026-12-24-m39-4f-a11y-audit.md`](../audit/2026-1
 | M39-4F-005 | PASS | `838a411` — C+ reserved 44×44 touch targets |
 | M39-4F-006 | PASS | `fec01a4` — brand monogram contrast (light) |
 | M39-4F-007 | PASS | `c7e2188` — responsive wrapping tabs |
-| M39-4F-008 | N/A (justified) | Skip link: no repeated navigation/content blocks in the current shell; re-open when repeated header/nav/sidebar/breadcrumb/toolbar blocks appear across views |
-| M39-4F-009 | N/A (justified) | Sticky header & focus obstruction: no sticky/fixed elements in the product shell; re-open when sticky/fixed header/topbar/sidebar/bottom-nav/toolbar or fixed overlay is added |
+| M39-4F-008 | N/A → **re-opened & implemented** | Trigger fired with repeated shell nav; skip link added and keyboard-tested (2026-12-25) |
+| M39-4F-009 | N/A (justified) | No sticky/fixed product header; re-open if one is added |
 
-**Open manual validations (not closed by 4F):** real screen-reader pass
-(`CP-A11Y-007`, Open); real OS text scaling / 200% zoom & reflow; real Windows
-forced-colors / High Contrast; long translations / real content density; future
-product screens; WebKit Dialog Escape focus-restore observation (separate item).
+## 4. Open manual validations (not closed)
 
-## 3. M3.9 i18n (EN + TR) — implementation evidence
+Real screen-reader pass (`CP-A11Y-007`, Open) · real OS text scaling / 200% zoom
+& reflow · real Windows forced-colors / High Contrast · long translations / real
+content density · future product screens · WebKit Dialog Escape focus-restore
+observation (separate item).
 
-- Locale catalogues: `src/CodePilot.Web/src/i18n/locales/{en,tr}/{app,common,errors,forms}.json`
-  (2 locales × 4 namespaces = 8 files); `npm run i18n:check` passes.
+## 5. M3.9 i18n (EN + TR) — implementation evidence
+
+- Locale catalogues: `src/CodePilot.Web/src/i18n/locales/{en,tr}/{common,forms,errors,app,auth,learning}.json`
+  (2 locales × 6 namespaces = 12 files); `npm run i18n:check` passes.
 - Locale provider, race-safe switching and the app-layer `LanguageSwitcher`
-  (`src/i18n/`, `src/app/LanguageSwitcher.tsx`); shell localized via `react-i18next`.
-- Applied in commits `9d13eae`, `b2215c4`, `18b94f9`, `bade2dc`, `99a3b00`.
-- This is the **i18n feature implementation**; the M39-4G documentation work does
-  not change checklist statuses for i18n items.
+  (`src/i18n/`, `src/app/LanguageSwitcher.tsx`); public and learner shells
+  localized via `react-i18next`.
+- Applied in commits `9d13eae`, `b2215c4`, `18b94f9`, `bade2dc`, `99a3b00` and
+  extended with `auth`/`learning` namespaces in M3.10.
 
-## 4. Governance foundation — Phase 0 records (retained)
+## 6. Governance foundation — Phase 0 records (retained)
 
 | ID | Item | Status | Evidence |
 |---|---|---|---|
@@ -94,12 +144,13 @@ product screens; WebKit Dialog Escape focus-restore observation (separate item).
 | CP-GOV-014 | Skills catalog maintained | Implemented | `docs/development/SKILLS_CATALOG.md` |
 | CP-GOV-015 | Resumable project status | Implemented | `PROJECT_STATUS.md` |
 
-## 5. Other domains / later phases
+## 7. Other domains / later phases
 
-Other Phase 1 domains (`PRD`, `ARCH`, `BE`, `DB`, `AUTH`, `TEST` backend) are
-tracked in the generated matrix [`MASTER-CHECKLIST-STATUS.md`](MASTER-CHECKLIST-STATUS.md).
-Later-phase domains (`CUR`, `ASMT`, `IDE`, `EXEC`, `AI`, `PERF`, `OPS`) remain
-deferred per [`PHASE-GATES.md`](PHASE-GATES.md).
+Other domains (`PRD`, `BE`, `DB`, `ARCH`, `AI`, `IDE`, `EXEC`, `PERF`, `OPS`,
+etc.) are tracked in the generated matrix
+[`MASTER-CHECKLIST-STATUS.md`](MASTER-CHECKLIST-STATUS.md). Later-phase
+capabilities (`EXEC`, `AI` implementation, `PERF`, `OPS`) remain deferred per
+[`PHASE-GATES.md`](PHASE-GATES.md).
 
 ## Rules
 

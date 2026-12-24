@@ -7,8 +7,13 @@
   },
   "actions": {
     "close": "Close",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "retry": "Try again",
+    "back": "Go back",
+    "continue": "Continue"
   },
+  "loading": "Loading…",
+  "skipToContent": "Skip to main content",
   "navigation": {
     "breadcrumb": {
       "label": "Breadcrumb"
@@ -23,5 +28,26 @@
   "language": {
     "label": "Language",
     "changed": "Language changed to {{language}}"
+  },
+  "shell": {
+    "brandHome": "CodePilot Academy home",
+    "primaryNav": "Primary navigation",
+    "dashboard": "Dashboard",
+    "learn": "Learning path",
+    "profile": "Profile",
+    "accountMenu": "Account menu for {{name}}",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…"
+  },
+  "status": {
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "notStarted": "Not started",
+    "comingSoon": "Coming soon"
+  },
+  "roles": {
+    "learner": "Learner",
+    "content-editor": "Content editor",
+    "administrator": "Administrator"
   }
 }

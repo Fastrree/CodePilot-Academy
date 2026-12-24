@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\CodePilot.Database\CodePilot.Database.csproj" />
+    <ProjectReference Include="..\CodePilot.Identity\CodePilot.Identity.csproj" />
+  </ItemGroup>
+
+  <!-- Curriculum content is embedded in the assembly so it ships with the API
+       without a runtime file dependency. EN is canonical; TR mirrors its structure.
+       Files use a hyphen (not a culture dot) so they stay in the main assembly
+       instead of becoming satellite resources. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Content\curriculum-en.json" />
+    <EmbeddedResource Include="Content\curriculum-tr.json" />
+  </ItemGroup>
+
+</Project>

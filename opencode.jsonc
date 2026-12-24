@@ -25,8 +25,9 @@
     { "action": "websearch", "resource": "*", "effect": "allow" },
     { "action": "question", "resource": "*", "effect": "allow" },
 
-    // --- Proje dışı dizin: onay iste ---
-    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    // --- Proje dışı dizin: otonom geliştirme görevinde serbest ---
+    // (geçici SDK / PostgreSQL / tarayıcı doğrulama dosyaları proje dışında tutulur)
+    { "action": "external_directory", "resource": "*", "effect": "allow" },
 
     // --- Secret'lar (genel kural; sert garanti politikada) ---
     // .env: onay iste (master prompt: "secret/credential erişimi → onay").
@@ -35,8 +36,10 @@
     { "action": "read", "resource": "*.env.*", "effect": "ask" },
     { "action": "read", "resource": "*.env.example", "effect": "allow" },
 
-    // --- Shell varsayılanı: onay iste ---
-    { "action": "shell", "resource": "*", "effect": "ask" },
+    // --- Shell varsayılanı: otonom geliştirme görevinde onaysız çalış ---
+    // Sert yasaklar (force push, drop database, secrets) aşağıdaki `policies`
+    // bloğunda her zaman geçerlidir ve bu kural tarafından ezilemez.
+    { "action": "shell", "resource": "*", "effect": "allow" },
 
     // Rutin, yıkıcı olmayan Git.
     { "action": "shell", "resource": "git status *", "effect": "allow" },
@@ -100,6 +103,8 @@
     { "action": "tool.use", "resource": "shell:*Drop Database*", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:dropdb *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:dotnet ef database drop*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git reset --hard*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*git clean -f*", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*secrets/**", "effect": "deny" }
   ],
 

@@ -30,4 +30,10 @@
   <data name="InvalidOrExpiredToken" xml:space="preserve">
     <value>Belirteç geçersiz veya süresi dolmuş.</value>
   </data>
+  <data name="LessonNotFound" xml:space="preserve">
+    <value>Ders bulunamadı.</value>
+  </data>
+  <data name="ExerciseNotFound" xml:space="preserve">
+    <value>Alıştırma bulunamadı.</value>
+  </data>
 </root>

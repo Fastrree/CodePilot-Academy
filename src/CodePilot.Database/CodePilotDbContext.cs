@@ -21,6 +21,8 @@ public sealed class CodePilotDbContext(DbContextOptions<CodePilotDbContext> opti
 
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
+    public DbSet<LessonProgress> LessonProgress => Set<LessonProgress>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Identity mappings first, then our own configurations (additive).

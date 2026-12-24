@@ -1,0 +1,489 @@
+{
+  "course": {
+    "slug": "csharp-foundations",
+    "title": "C# Temelleri",
+    "description": "Sıfırdan başlayıp net ve doğru C# programları yazmayı öğrenin. Değişkenler, veri türleri ve ifadelerle pratik yapın; ardından koşullara ve döngülere geçin.",
+    "level": "Başlangıç",
+    "estimatedMinutes": 90
+  },
+  "modules": [
+    {
+      "slug": "csharp-basics",
+      "title": "İlk C# Programların",
+      "description": "C#'ın değerleri nasıl sakladığını ve ifadelerin bu değerleri nasıl birleştirdiğini öğrenin. Bu dersler her programda kullanacağınız temel kelime dağarcığını kazandırır.",
+      "lessons": [
+        {
+          "slug": "variables-and-data-types",
+          "title": "Değişkenler ve Veri Türleri",
+          "summary": "Değerleri adlandırılmış değişkenlerde saklayın, doğru yerleşik türü seçin ve klasik decimal ile tür uyuşmazlığı hatalarından kaçının.",
+          "estimatedMinutes": 25,
+          "status": "published",
+          "objectives": [
+            "Bir değişkenin ne olduğunu ve bir değeri bellekte nasıl sakladığını açıklayın.",
+            "int, decimal, bool ve string gibi açık C# türleriyle değişken tanımlayın.",
+            "Sayılar, ölçümler ve para için doğru sayısal türü seçin.",
+            "Tür sağ taraftan açıkça anlaşıldığında var anahtar sözcüğünü güvenle kullanın.",
+            "double sabitini decimal değişkene atamak gibi yaygın hataları fark edin."
+          ],
+          "sections": [
+            {
+              "id": "what-is-a-variable",
+              "title": "Değişken nedir?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Değişken, bellekte bir değer saklayan adlandırılmış bir yerdir. C#'ta her değişkenin bir türü vardır. Tür, derleyiciye değişkenin ne tür bir değer tutabileceğini ve hangi işlemlerin yapılabileceğini söyler. C# statik olarak türlendirilmiş bir dil olduğu için derleyici bu kuralları programınız çalışmadan önce denetler."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Bir değişken değeri bir ad altında saklar",
+                  "code": "int completedLessons = 3;"
+                },
+                {
+                  "kind": "list",
+                  "items": [
+                    "int türdür: değerin bir tam sayı olduğunu söyler.",
+                    "completedLessons addır: değeri okumak veya değiştirmek için programın ilerleyen kısmında bu adı kullanırsınız.",
+                    "3 bellekte saklanan değerdir.",
+                    "Noktalı virgül deyimi bitirir. C# deyimleri noktalı virgülle biter."
+                  ]
+                },
+                {
+                  "kind": "callout",
+                  "tone": "note",
+                  "title": "C# statik olarak türlendirilmiştir",
+                  "text": "Bir değişken int olarak tanımlandıysa yalnızca tam sayı tutabilir. Ona bir metin değeri atamak çalışma zamanında sürpriz değil, derleme zamanı hatasıdır."
+                }
+              ]
+            },
+            {
+              "id": "built-in-types",
+              "title": "Temel yerleşik türler",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "C#, hemen kullanacağınız birkaç temel değer türü ve iki yaygın başvuru türüyle gelir. Küçük bir kümeyle başlayın ve her şey için tek bir tür seçmek yerine bilinçli seçim yapın."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Yaygın yerleşik türler",
+                  "code": "int lessonCount = 8;\ndouble averageScore = 87.5;\ndecimal monthlyPrice = 19.99m;\nbool isEnrolled = true;\nchar trackCode = 'A';\nstring studentName = \"Ada\";"
+                },
+                {
+                  "kind": "list",
+                  "items": [
+                    "int: sayımlar ve indeksler gibi tam sayılar (örneğin 8).",
+                    "double: ölçümler ve puanlar için kullanışlı, ondalık noktalı yaklaşık sayılar.",
+                    "decimal: yüksek duyarlıklı ondalık sayılar; para ve fiyatlar için doğru seçim.",
+                    "bool: doğru veya yanlış; koşullar ve bayraklar için kullanılır.",
+                    "char: tek tırnak içinde tek bir karakter, örneğin 'A'.",
+                    "string: çift tırnak içinde metin, örneğin \"Ada\"."
+                  ]
+                },
+                {
+                  "kind": "callout",
+                  "tone": "tip",
+                  "title": "Para için decimal kullanın",
+                  "text": "double gibi ikili kayan noktalı türler her ondalık kesri tam olarak temsil edemez. Fiyatlar, faturalar ve bakiyeler için decimal kullanın; böylece 19.99 gerçekten 19.99 kalır."
+                }
+              ]
+            },
+            {
+              "id": "choosing-numeric-types",
+              "title": "Doğru sayısal türü seçmek",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Yeni başlayanların ilk günde tüm sayısal türlere ihtiyacı yoktur. Tam sayılar, yaklaşık ölçümler ve kesin para değerleri arasındaki farka odaklanın."
+                },
+                {
+                  "kind": "table",
+                  "headers": ["Tür", "Nerede kullanılır", "Örnek"],
+                  "rows": [
+                    ["int", "Sayımlar ve tam sayılar", "int age = 25;"],
+                    ["long", "Çok büyük tam sayılar", "long population = 8_100_000_000L;"],
+                    ["double", "Yaklaşık ölçümler", "double distance = 12.75;"],
+                    ["decimal", "Para ve kesin ondalıklar", "decimal price = 19.99m;"]
+                  ]
+                },
+                {
+                  "kind": "callout",
+                  "tone": "warning",
+                  "title": "decimal sabitlerinde m son eki isteğe bağlı değildir",
+                  "text": "19.99 gibi bir sayı varsayılan olarak double sabitidir. Onu decimal değişkene atarken 19.99m yazın; aksi halde derleyici tür dönüştürme hatası verir."
+                }
+              ]
+            },
+            {
+              "id": "var-and-inference",
+              "title": "var ve tür çıkarımı",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "var anahtar sözcüğü, derleyicinin bir değişkenin türünü sağ taraftaki değerden çıkarmasını sağlar. Bu C#'ı dinamik türlü yapmaz: değişken tanımlandıktan sonra hâlâ tek ve sabit bir türe sahiptir."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "var türü başlatıcıdan çıkarır",
+                  "code": "var lessonCount = 8;        // int\nvar price = 19.99m;         // decimal\nvar studentName = \"Ada\";    // string"
+                },
+                {
+                  "kind": "callout",
+                  "tone": "warning",
+                  "title": "Önemli anlamı gizlemeyin",
+                  "text": "var value = 0; okuyucuya sayının neyi temsil ettiğini söylemez. Niyeti ilettiğinde açık türü tercih edin ve var anahtar sözcüğünü başlatıcı olmadan asla kullanmayın."
+                }
+              ]
+            },
+            {
+              "id": "putting-it-together",
+              "title": "Bir arada: öğrenci profili",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Aşağıda bir öğrenci profilinin bir bölümünü modelleyen küçük bir tanımlama kümesi var. Her satırı okuyun ve sorun: hangi tür saklanıyor ve bu tür neden seçildi?"
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Birden çok yerleşik tür kullanan öğrenci profili",
+                  "code": "string studentName = \"Ada\";\nint completedLessons = 3;\ndecimal tuition = 149.90m;\nbool isEnrolled = true;\nchar trackCode = 'B';\n\nConsole.WriteLine(studentName);\nConsole.WriteLine(completedLessons);"
+                },
+                {
+                  "kind": "list",
+                  "items": [
+                    "Metin string kullanır ve değer çift tırnak içine alınır.",
+                    "Sayım int kullanır çünkü tam sayıdır.",
+                    "Para, duyarlık kaybı olmaması için m son ekiyle decimal kullanır.",
+                    "Evet/hayır bayrağı bool, tek harf ise tek tırnakla char kullanır."
+                  ]
+                }
+              ]
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "decimal price = 19.99;",
+              "why": "Son eki olmayan 19.99 bir double sabitidir ve C# double'ı decimal'e örtük olarak dönüştürmez.",
+              "fix": "m son ekini ekleyin: decimal price = 19.99m;"
+            },
+            {
+              "mistake": "int age = \"25\";",
+              "why": "Rakam içeren bir string hâlâ metindir, sayı değildir; bu yüzden türler uyuşmaz.",
+              "fix": "Tam sayı sabiti kullanın: int age = 25; Değer metin girdisinden geliyorsa açıkça ayrıştırın ve geçersiz girdiyi ele alın."
+            },
+            {
+              "mistake": "var value = null;",
+              "why": "null bir tür taşımaz; bu yüzden derleyici değişkenin ne olması gerektiğini çıkaramaz.",
+              "fix": "Amaçlanan türü açıkça belirtin, örneğin string? value = null;"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "choose-decimal-type",
+              "kind": "single-choice",
+              "title": "Para için doğru türü seçin",
+              "prompt": "19.99 gibi bir kurs fiyatı saklıyorsunuz. Hangi C# türünü kullanmalısınız?",
+              "options": [
+                { "id": "double", "text": "double" },
+                { "id": "decimal", "text": "decimal" },
+                { "id": "float", "text": "float" },
+                { "id": "int", "text": "int" }
+              ],
+              "answerKey": "decimal",
+              "correctFeedback": "Doğru. decimal ondalık kesirleri 10 tabanında kesin saklar; para hesaplarının ihtiyacı budur.",
+              "incorrectFeedback": "Tam değil. Hangi türün para için ikili yuvarlama hatalarından kaçındığını düşünün.",
+              "explanation": "decimal finansal ve kesin ondalık hesaplar için tasarlanmıştır. double ve float ikili kayan noktalı türlerdir ve 19.99'un 19.989999... olması gibi yuvarlama hatalarına yol açabilir."
+            },
+            {
+              "id": "declare-profile-variables",
+              "kind": "code",
+              "title": "Öğrenci profili değişkenlerini tanımlayın",
+              "prompt": "Dört tanımlama yazın: metin değerli studentName adlı bir string, tam sayı değerli age adlı bir int, m son ekli tuition adlı bir decimal ve true ya da false değerli isEnrolled adlı bir bool. Her deyimi noktalı virgülle bitirin.",
+              "hint": "Her değişken için bir satır kullanın. Ondalık değerde m son ekini, metinde çift tırnakları unutmayın.",
+              "starterCode": "// İstemde anlatılan dört değişkeni tanımlayın.\n",
+              "requirements": [
+                {
+                  "id": "studentName",
+                  "label": "Çift tırnak içinde metin değeri olan studentName adlı string",
+                  "pattern": "\\bstring\\s+studentName\\s*=\\s*\"[^\"]+\"\\s*;"
+                },
+                {
+                  "id": "age",
+                  "label": "Tam sayı değerli age adlı int",
+                  "pattern": "\\bint\\s+age\\s*=\\s*\\d+\\s*;"
+                },
+                {
+                  "id": "tuition",
+                  "label": "Sayısal değerli ve m son ekli tuition adlı decimal",
+                  "pattern": "\\bdecimal\\s+tuition\\s*=\\s*\\d+(\\.\\d+)?m\\s*;"
+                },
+                {
+                  "id": "isEnrolled",
+                  "label": "true ya da false değerli isEnrolled adlı bool",
+                  "pattern": "\\bbool\\s+isEnrolled\\s*=\\s*(true|false)\\s*;"
+                }
+              ],
+              "correctFeedback": "Dört tanımlamanın tümü doğru. Açık türler kullandınız ve decimal için m son ekini eklediniz.",
+              "incorrectFeedback": "Bazı tanımlamalar hâlâ eksik veya yanlış biçimde. Aşağıdaki gereksinimleri kontrol edin.",
+              "explanation": "Her değişken bir tür, ad, atama ve noktalı virgülle biten bir değeri birleştirir. decimal sabitleri için m son eki zorunludur."
+            }
+          ]
+        },
+        {
+          "slug": "operators-and-expressions",
+          "title": "Operatörler ve İfadeler",
+          "summary": "Aritmetik, karşılaştırma ve mantıksal operatörlerle değerleri birleştirin, tam sayı bölmesini anlayın ve önceliği netleştirmek için parantez kullanın.",
+          "estimatedMinutes": 25,
+          "status": "published",
+          "objectives": [
+            "Aritmetik operatörleri kullanın ve tam sayı bölmesi ile ondalık bölmeyi açıklayın.",
+            "Karşılaştırma ve mantıksal operatörlerle bool ifadeleri kurun.",
+            "Operatör önceliğini açık hale getirmek için parantez kullanın.",
+            "Bileşik atama ve artırma operatörlerini güvenle uygulayın."
+          ],
+          "sections": [
+            {
+              "id": "arithmetic-operators",
+              "title": "Aritmetik operatörler",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "İfadeler değerleri ve operatörleri birleştirerek yeni bir değer üretir. C#, tanıdık aritmetik operatörlerin yanı sıra kalan operatörü % destekler."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Aritmetik operatörler iş başında",
+                  "code": "int sum = 10 + 5;          // 15\nint difference = 10 - 5;   // 5\nint product = 10 * 5;      // 50\nint quotient = 10 / 5;     // 2\nint remainder = 10 % 3;    // 1"
+                },
+                {
+                  "kind": "list",
+                  "items": [
+                    "+ iki değeri toplar.",
+                    "- sağdaki değeri soldan çıkarır.",
+                    "* iki değeri çarpar.",
+                    "/ soldaki değeri sağdaki değere böler.",
+                    "% bölme işleminden kalanı döndürür."
+                  ]
+                },
+                {
+                  "kind": "callout",
+                  "tone": "warning",
+                  "title": "Tam sayı bölmesi kesir kısmını atar",
+                  "text": "Her iki işlenen de int olduğunda 7 / 2 sonucu 3.5 değil 3 olur. Kesirli sonuç gerektiğinde decimal veya double işlenen kullanın, örneğin 7m / 2m."
+                }
+              ]
+            },
+            {
+              "id": "comparison-and-logical-operators",
+              "title": "Karşılaştırma ve mantıksal operatörler",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Karşılaştırma operatörleri bool üretir. Mantıksal operatörler bool değerleri birleştirir; böylece \"kayıtlı ve en az bir ders tamamlanmış\" gibi koşullar kurabilirsiniz."
+                },
+                {
+                  "kind": "table",
+                  "headers": ["Operatör", "Anlamı", "Örnek"],
+                  "rows": [
+                    ["==", "Eşittir", "completedLessons == 3"],
+                    ["!=", "Eşit değildir", "trackCode != 'A'"],
+                    ["< / >", "Küçüktür / büyüktür", "progressPercent > 50m"],
+                    ["<= / >=", "Küçük veya eşit / büyük veya eşit", "completedLessons >= 0"],
+                    ["&&", "Her iki taraf da doğru", "isEnrolled && completedLessons > 0"],
+                    ["||", "En az bir taraf doğru", "isEnrolled || isGuest"],
+                    ["!", "Bir bool değeri tersine çevirir", "!isEnrolled"]
+                  ]
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Bool ifadeleri birleştirmek",
+                  "code": "bool isEnrolled = true;\nint completedLessons = 3;\nbool canContinue = isEnrolled && completedLessons > 0;"
+                }
+              ]
+            },
+            {
+              "id": "precedence-and-parentheses",
+              "title": "Öncelik ve parantezler",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Bir ifade birden çok operatör içerdiğinde C# bunları belirli bir sırayla değerlendirir. Çarpma ve bölme, toplama ve çıkarmadan önce; karşılaştırma operatörleri ise aritmetikten sonra çalışır."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Parantezler sonucu değiştirir",
+                  "code": "int withoutParentheses = 2 + 3 * 4;   // 14\nint withParentheses = (2 + 3) * 4;      // 20"
+                },
+                {
+                  "kind": "callout",
+                  "tone": "tip",
+                  "title": "Bir sonraki okuyucu için yazın",
+                  "text": "Önceliği hatırlasanız bile parantezler niyetinizi açık hale getirir. Bir ifade farklı türde operatörleri karıştırıyorsa parantez ekleyin."
+                }
+              ]
+            },
+            {
+              "id": "compound-assignment-and-increment",
+              "title": "Bileşik atama ve artırma",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "C#, bir değişkeni mevcut değerine göre güncellemek için kısayollar sunar. Bileşik atama, değişkenin türünü koruyarak kodu kısaltır."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Bir değişkeni güncellemek",
+                  "code": "int score = 10;\nscore += 5;    // score = score + 5; ile aynı; şimdi 15\nscore -= 3;    // şimdi 12\nscore *= 2;    // şimdi 24\nscore++;       // şimdi 25\nscore--;       // şimdi 24"
+                },
+                {
+                  "kind": "callout",
+                  "tone": "note",
+                  "title": "Yan etkileri basit tutun",
+                  "text": "Daha büyük bir hesaplamanın ortasında değişkeni değiştiren kurnaz ifadeler yerine score = score + 1; veya score++; gibi açık bir deyimi tercih edin."
+                }
+              ]
+            },
+            {
+              "id": "putting-it-together",
+              "title": "Bir arada: ilerleme hesaplama",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Bir öğrenme uygulaması sıklıkla ilerlemeyi hesaplamak zorundadır. Bu örnek, sonucun kesirli kısmını koruması için sayımı bölmeden önce decimal'e dönüştürür."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Ders ilerlemesini hesaplamak",
+                  "code": "int completedLessons = 3;\nint totalLessons = 8;\ndecimal progressPercent = (decimal)completedLessons / totalLessons * 100m;\nbool isHalfway = progressPercent >= 50m;\n\nConsole.WriteLine(progressPercent);   // 37.5\nConsole.WriteLine(isHalfway);          // False"
+                },
+                {
+                  "kind": "list",
+                  "items": [
+                    "(decimal)completedLessons bölmeden önce int değerini decimal'e dönüştürür.",
+                    "Diğer işlenen decimal olduğu için totalLessons otomatik olarak decimal'e dönüştürülür.",
+                    "Bölme artık kesirli kısmı koruduğu için sonuç 0 değil 37.5 olur.",
+                    "progressPercent >= 50m ifadesi false üretir ve bu değer isHalfway içinde saklanır."
+                  ]
+                }
+              ]
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "int average = 7 / 2;",
+              "why": "Her iki işlenen de int olduğu için tam sayı bölmesi sonucu 3'e indirger.",
+              "fix": "decimal veya double işlenen kullanın: decimal average = 7m / 2m;"
+            },
+            {
+              "mistake": "if (isEnrolled = true)",
+              "why": "Tek eşittir işareti karşılaştırmak yerine değer atar ve atama ifadesi de bir bool ürettiği için hatayı gizleyebilir.",
+              "fix": "Eşitlik operatörünü kullanın: if (isEnrolled == true) ya da kısaca if (isEnrolled)."
+            },
+            {
+              "mistake": "int result = 2 + 3 * 4; // 20 bekleniyor",
+              "why": "Çarpmanın toplamadan daha yüksek önceliği vardır; ifade 2 + (3 * 4) olarak değerlendirilir.",
+              "fix": "Niyetinizi ifade etmek için parantez ekleyin: int result = (2 + 3) * 4;"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "integer-division",
+              "kind": "single-choice",
+              "title": "Tam sayı bölmesinin çıktısını tahmin edin",
+              "prompt": "Console.WriteLine(7 / 2); ne yazdırır?",
+              "options": [
+                { "id": "three", "text": "3" },
+                { "id": "three-point-five", "text": "3.5" },
+                { "id": "four", "text": "4" },
+                { "id": "compile-error", "text": "Derleme zamanı hatası" }
+              ],
+              "answerKey": "three",
+              "correctFeedback": "Doğru. Her iki işlenen de int olduğu için tam sayı bölmesi kesirli kısmı atar ve 3 yazdırır.",
+              "incorrectFeedback": "Tam değil. Bölmeden önce iki işlenenin türüne bakın.",
+              "explanation": "7 ve 2 birer int sabitidir. Tam sayı bölmesi kesirli kısmı yok sayar; bu yüzden 7 / 2 sonucu 3'tür. 3.5 elde etmek için en az bir işleneni decimal veya double yapın, örneğin 7m / 2m."
+            },
+            {
+              "id": "write-progress-expression",
+              "kind": "code",
+              "title": "Decimal ilerleme ifadesi yazın",
+              "prompt": "completedLessons (int) ve totalLessons (int) değişkenleri zaten mevcut. (decimal)completedLessons / totalLessons * 100m hesaplayan progress adlı bir decimal değişken tanımlayın. Deyimi noktalı virgülle bitirin.",
+              "hint": "Bölmeden önce completedLessons değerini decimal'e dönüştürün. 100m ile çarpın ve noktalı virgülü ekleyin.",
+              "starterCode": "int completedLessons = 3;\nint totalLessons = 8;\n\n// Aşağıda decimal progress değişkenini tanımlayın:\n",
+              "requirements": [
+                {
+                  "id": "declaration",
+                  "label": "progress adlı bir decimal değişken",
+                  "pattern": "\\bdecimal\\s+progress\\s*="
+                },
+                {
+                  "id": "cast",
+                  "label": "(decimal) ile decimal'e dönüştürülmüş completedLessons",
+                  "pattern": "\\(decimal\\)\\s*completedLessons"
+                },
+                {
+                  "id": "division",
+                  "label": "totalLessons ile bölme",
+                  "pattern": "/\\s*totalLessons"
+                },
+                {
+                  "id": "percent",
+                  "label": "100m ile çarpma",
+                  "pattern": "\\*\\s*100(\\.0+)?m"
+                }
+              ],
+              "correctFeedback": "Doğru. Bölmeden önce decimal'e dönüştürmek kesirli sonucu korur ve 100m hesaplamayı decimal içinde tutar.",
+              "incorrectFeedback": "İfade yakın, ancak bazı gerekli parçalar eksik. Aşağıdaki gereksinimleri kontrol edin.",
+              "explanation": "decimal progress = (decimal)completedLessons / totalLessons * 100m; 8 dersten 3'ü için 37.5 üretir. Bölmeden önce dönüştürmek tam sayı kesilmesini önler."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "control-flow",
+      "title": "Karar Verme ve Tekrar",
+      "description": "Sonraki adımda koşullarla programların değerlere tepki vermesini ve döngülerle işin tekrarlanmasını sağlayacaksınız. Bu dersler hazırlanıyor.",
+      "lessons": [
+        {
+          "slug": "conditionals",
+          "title": "Koşullar: if, else ve switch",
+          "summary": "if/else deyimleri ve switch ifadeleriyle bir programda farklı yollar arasında seçim yapın.",
+          "estimatedMinutes": 25,
+          "status": "coming-soon",
+          "objectives": [
+            "Birbirini dışlayan yollar için if, else if ve else dalları yazın.",
+            "Okunabilirliği kaybetmeden koşulları mantıksal operatörlerle birleştirin.",
+            "Net ve kapsamlı seçimler için switch ifadeleri kullanın."
+          ],
+          "sections": [],
+          "commonMistakes": [],
+          "exercises": []
+        },
+        {
+          "slug": "loops",
+          "title": "Döngüler: for ve while ile Tekrar",
+          "summary": "Bir kod bloğunu bilinen sayıda veya bir koşul değişene kadar tekrarlayın ve sonsuz döngülerden kaçının.",
+          "estimatedMinutes": 30,
+          "status": "coming-soon",
+          "objectives": [
+            "Yineleme sayısı biliniyorsa for döngülerini kullanın.",
+            "Tekrar bir koşula bağlıysa while ve do/while döngülerini kullanın.",
+            "Döngüden güvenle çıkın ve bir eksik/fazla hatalarından kaçının."
+          ],
+          "sections": [],
+          "commonMistakes": [],
+          "exercises": []
+        }
+      ]
+    }
+  ]
+}

@@ -6,5 +6,82 @@
     "checking": "Checking API…",
     "unreachable": "API unreachable",
     "status": "API: {{status}} · {{service}}"
+  },
+  "landing": {
+    "eyebrow": "Learn C# by building",
+    "title": "Learn C#. Build real programs. Master the craft.",
+    "description": "CodePilot Academy guides you from your first variable to confident problem solving with short lessons, practical exercises and clear feedback.",
+    "primaryCta": "Start learning",
+    "continueCta": "Continue learning",
+    "secondaryCta": "Sign in",
+    "featuresTitle": "Everything you need to start",
+    "features": {
+      "path": {
+        "title": "A clear learning path",
+        "body": "Follow a structured C# path from variables and types to conditions and loops — always knowing what comes next."
+      },
+      "practice": {
+        "title": "Practice with feedback",
+        "body": "Check your understanding with short exercises. Code answers are checked statically and clearly marked — nothing runs on a server yet."
+      },
+      "bilingual": {
+        "title": "English and Turkish",
+        "body": "Switch language at any time. Lessons and interface are available in both languages."
+      }
+    },
+    "pathPreviewTitle": "Start with C# Foundations",
+    "pathPreviewBody": "Two published lessons, with more on the way. Create a free account to save your progress.",
+    "pathPreviewPoint1": "Variables and Data Types",
+    "pathPreviewPoint2": "Operators and Expressions",
+    "pathPreviewPoint3": "Conditionals and loops coming soon"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "greeting": "Welcome back, {{name}}",
+    "subtitle": "Pick up where you left off and keep building your C# skills.",
+    "continueTitle": "Continue learning",
+    "continueEmptyTitle": "Your first lesson is ready",
+    "continueEmptyBody": "Start with Variables and Data Types. Your progress will be saved automatically.",
+    "startFirst": "Start first lesson",
+    "continueLesson": "Continue lesson",
+    "reviewLesson": "Review lesson",
+    "allCompleteTitle": "You completed every available lesson",
+    "allCompleteBody": "Great work. New lessons are being prepared — review what you learned any time.",
+    "progressTitle": "Your progress",
+    "progressSummary": "{{completed}} of {{total}} lessons completed",
+    "progressLabel": "Course completion",
+    "minutesLabel": "Estimated course time",
+    "minutesValue": "{{minutes}} min",
+    "nextUp": "Next up",
+    "pathTitle": "Your learning path",
+    "viewPath": "View full learning path",
+    "loading": "Loading your learning path…",
+    "loadErrorTitle": "We could not load your learning path",
+    "loadErrorBody": "Check your connection and try again."
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Your account details and learning summary.",
+    "accountTitle": "Account",
+    "displayName": "Display name",
+    "email": "Email",
+    "preferredLanguage": "Preferred language",
+    "roles": "Roles",
+    "learningTitle": "Learning summary",
+    "learningSummary": "{{completed}} of {{total}} lessons completed ({{percent}}%)",
+    "signOut": "Sign out",
+    "signOutHint": "Sign out on this device.",
+    "loading": "Loading your summary…"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or has moved.",
+    "home": "Go to home",
+    "dashboard": "Go to dashboard"
+  },
+  "accessDenied": {
+    "title": "Learner access required",
+    "body": "This area is for learner accounts. You are signed in as {{email}}.",
+    "signOut": "Sign out"
   }
 }

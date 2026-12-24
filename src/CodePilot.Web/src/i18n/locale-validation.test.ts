@@ -2,17 +2,21 @@ import { describe, expect, it } from "vitest";
 import { FALLBACK_LOCALE, LOCALES, NAMESPACES } from "./catalog";
 import { pluralCategoriesFor, validateLocaleResources } from "./locale-validation";
 import enApp from "./locales/en/app.json";
+import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
 import enErrors from "./locales/en/errors.json";
 import enForms from "./locales/en/forms.json";
+import enLearning from "./locales/en/learning.json";
 import trApp from "./locales/tr/app.json";
+import trAuth from "./locales/tr/auth.json";
 import trCommon from "./locales/tr/common.json";
 import trErrors from "./locales/tr/errors.json";
 import trForms from "./locales/tr/forms.json";
+import trLearning from "./locales/tr/learning.json";
 
 const shippedResources = {
-  en: { common: enCommon, forms: enForms, errors: enErrors, app: enApp },
-  tr: { common: trCommon, forms: trForms, errors: trErrors, app: trApp },
+  en: { common: enCommon, forms: enForms, errors: enErrors, app: enApp, auth: enAuth, learning: enLearning },
+  tr: { common: trCommon, forms: trForms, errors: trErrors, app: trApp, auth: trAuth, learning: trLearning },
 };
 
 function validateSingleLocale(

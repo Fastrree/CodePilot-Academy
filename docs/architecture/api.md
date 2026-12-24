@@ -1,6 +1,6 @@
 # API Foundations
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-25
 **Related:** ADR-0001, ADR-0002, `docs/architecture/overview.md`
 
 The API foundations established in Milestone 3 / M3.3. Authentication endpoints are
@@ -13,7 +13,9 @@ The API foundations established in Milestone 3 / M3.3. Authentication endpoints 
 - Operational endpoints stay at the root: `GET /health` (liveness, no database) and
   `GET /healthz` (readiness, includes the database check).
 - Minimal APIs with **typed results** (`TypedResults`) and endpoint groups.
-- Current endpoints: `GET /api/v1/info`, `POST /api/v1/echo` (both non-sensitive).
+- Current endpoints: `GET /api/v1/info`, `POST /api/v1/echo` (both non-sensitive),
+  the authentication endpoints under `/api/v1/auth` (`authentication.md`) and the
+  learner-only learning endpoints under `/api/v1/learning` (`learning.md`).
 
 ## Error handling (RFC 9457)
 

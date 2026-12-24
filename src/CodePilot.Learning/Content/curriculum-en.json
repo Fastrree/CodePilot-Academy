@@ -1,0 +1,489 @@
+{
+  "course": {
+    "slug": "csharp-foundations",
+    "title": "C# Foundations",
+    "description": "Start from zero and learn to write clear, correct C# programs. You will practice variables, data types and expressions, then build toward decisions and loops.",
+    "level": "Beginner",
+    "estimatedMinutes": 90
+  },
+  "modules": [
+    {
+      "slug": "csharp-basics",
+      "title": "Your First C# Programs",
+      "description": "Learn how C# stores values and how expressions combine them. These lessons give you the vocabulary you will use in every program.",
+      "lessons": [
+        {
+          "slug": "variables-and-data-types",
+          "title": "Variables and Data Types",
+          "summary": "Store values in named variables, pick the right built-in type, and avoid the classic decimal and type-mismatch mistakes.",
+          "estimatedMinutes": 25,
+          "status": "published",
+          "objectives": [
+            "Explain what a variable is and how it stores a value in memory.",
+            "Declare variables with explicit C# types such as int, decimal, bool and string.",
+            "Choose the right numeric type for counts, measurements and money.",
+            "Use var safely when the type is obvious from the right-hand side.",
+            "Recognize common mistakes such as assigning a double literal to a decimal."
+          ],
+          "sections": [
+            {
+              "id": "what-is-a-variable",
+              "title": "What is a variable?",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "A variable is a named place in memory that stores a value. In C#, every variable has a type. The type tells the compiler what kind of value the variable can hold and what operations are allowed on it. Because C# is statically typed, the compiler checks those rules before your program runs."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "A variable stores a value under a name",
+                  "code": "int completedLessons = 3;"
+                },
+                {
+                  "kind": "list",
+                  "items": [
+                    "int is the type: it says the value is a whole number.",
+                    "completedLessons is the name: use it later in the program to read or change the value.",
+                    "3 is the value stored in memory.",
+                    "The semicolon ends the statement. C# statements end with a semicolon."
+                  ]
+                },
+                {
+                  "kind": "callout",
+                  "tone": "note",
+                  "title": "C# is statically typed",
+                  "text": "Once a variable is declared as int, it can only hold whole numbers. Assigning a text value to it is a compile-time error, not a surprise at runtime."
+                }
+              ]
+            },
+            {
+              "id": "built-in-types",
+              "title": "Core built-in types",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "C# ships with several basic value types and two common reference types you will use immediately. Start with a small set and choose deliberately instead of reaching for one type for everything."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Common built-in types",
+                  "code": "int lessonCount = 8;\ndouble averageScore = 87.5;\ndecimal monthlyPrice = 19.99m;\nbool isEnrolled = true;\nchar trackCode = 'A';\nstring studentName = \"Ada\";"
+                },
+                {
+                  "kind": "list",
+                  "items": [
+                    "int: whole numbers such as counts and indices (for example, 8).",
+                    "double: approximate numbers with a decimal point, useful for measurements and scores.",
+                    "decimal: high-precision decimal numbers, the right choice for money and prices.",
+                    "bool: true or false, used for conditions and flags.",
+                    "char: a single character in single quotes, such as 'A'.",
+                    "string: text in double quotes, such as \"Ada\"."
+                  ]
+                },
+                {
+                  "kind": "callout",
+                  "tone": "tip",
+                  "title": "Use decimal for money",
+                  "text": "Binary floating-point types like double cannot represent every decimal fraction exactly. For prices, invoices and balances, use decimal so 19.99 stays 19.99."
+                }
+              ]
+            },
+            {
+              "id": "choosing-numeric-types",
+              "title": "Choosing the right numeric type",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Most beginners do not need every numeric type on day one. Focus on the difference between whole numbers, approximate measurements and exact money values."
+                },
+                {
+                  "kind": "table",
+                  "headers": ["Type", "Use it for", "Example"],
+                  "rows": [
+                    ["int", "Counts and whole numbers", "int age = 25;"],
+                    ["long", "Very large whole numbers", "long population = 8_100_000_000L;"],
+                    ["double", "Approximate measurements", "double distance = 12.75;"],
+                    ["decimal", "Money and exact decimals", "decimal price = 19.99m;"]
+                  ]
+                },
+                {
+                  "kind": "callout",
+                  "tone": "warning",
+                  "title": "The m suffix is not optional for decimal literals",
+                  "text": "A number like 19.99 is a double literal by default. Write 19.99m when you assign it to a decimal variable, otherwise the compiler reports a type conversion error."
+                }
+              ]
+            },
+            {
+              "id": "var-and-inference",
+              "title": "var and type inference",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "The var keyword lets the compiler infer a variable's type from the value on the right-hand side. It does not make C# dynamically typed: the variable still has one fixed type after it is declared."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "var infers the type from the initializer",
+                  "code": "var lessonCount = 8;        // int\nvar price = 19.99m;         // decimal\nvar studentName = \"Ada\";    // string"
+                },
+                {
+                  "kind": "callout",
+                  "tone": "warning",
+                  "title": "Do not hide important meaning",
+                  "text": "var value = 0; tells the reader nothing about what the number represents. Prefer an explicit type when it communicates intent, and never use var without an initializer."
+                }
+              ]
+            },
+            {
+              "id": "putting-it-together",
+              "title": "Putting it together: a student profile",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Here is a small set of declarations that models part of a learner profile. Read each line and ask: what type is stored, and why was that type chosen?"
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "A student profile using several built-in types",
+                  "code": "string studentName = \"Ada\";\nint completedLessons = 3;\ndecimal tuition = 149.90m;\nbool isEnrolled = true;\nchar trackCode = 'B';\n\nConsole.WriteLine(studentName);\nConsole.WriteLine(completedLessons);"
+                },
+                {
+                  "kind": "list",
+                  "items": [
+                    "Text uses string, and the value is wrapped in double quotes.",
+                    "A count uses int because it is a whole number.",
+                    "Money uses decimal with the m suffix so no precision is lost.",
+                    "A yes/no flag uses bool, and a single letter uses char with single quotes."
+                  ]
+                }
+              ]
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "decimal price = 19.99;",
+              "why": "19.99 without a suffix is a double literal, and C# does not implicitly convert double to decimal.",
+              "fix": "Add the m suffix: decimal price = 19.99m;"
+            },
+            {
+              "mistake": "int age = \"25\";",
+              "why": "A string containing digits is still text, not a number, so the types do not match.",
+              "fix": "Use an integer literal: int age = 25; If the value comes from text input, parse it explicitly and handle invalid input."
+            },
+            {
+              "mistake": "var value = null;",
+              "why": "null does not carry a type, so the compiler cannot infer what the variable should be.",
+              "fix": "Declare the intended type explicitly, for example string? value = null;"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "choose-decimal-type",
+              "kind": "single-choice",
+              "title": "Choose the right type for money",
+              "prompt": "You are storing a course price such as 19.99. Which C# type should you use?",
+              "options": [
+                { "id": "double", "text": "double" },
+                { "id": "decimal", "text": "decimal" },
+                { "id": "float", "text": "float" },
+                { "id": "int", "text": "int" }
+              ],
+              "answerKey": "decimal",
+              "correctFeedback": "Correct. decimal stores base-10 fractions precisely, which is what money calculations need.",
+              "incorrectFeedback": "Not quite. Think about which type avoids binary rounding errors for money.",
+              "explanation": "decimal is designed for financial and exact decimal calculations. double and float are binary floating-point types and can introduce rounding errors such as 19.99 becoming 19.989999..."
+            },
+            {
+              "id": "declare-profile-variables",
+              "kind": "code",
+              "title": "Declare a student profile",
+              "prompt": "Write four declarations: a string named studentName with a text value, an int named age with a whole-number value, a decimal named tuition with an m suffix, and a bool named isEnrolled set to true or false. End each statement with a semicolon.",
+              "hint": "Use one line per variable. Remember the m suffix on the decimal value and double quotes around the string.",
+              "starterCode": "// Declare the four variables described in the prompt.\n",
+              "requirements": [
+                {
+                  "id": "studentName",
+                  "label": "A string named studentName with a text value in double quotes",
+                  "pattern": "\\bstring\\s+studentName\\s*=\\s*\"[^\"]+\"\\s*;"
+                },
+                {
+                  "id": "age",
+                  "label": "An int named age with a whole-number value",
+                  "pattern": "\\bint\\s+age\\s*=\\s*\\d+\\s*;"
+                },
+                {
+                  "id": "tuition",
+                  "label": "A decimal named tuition with a numeric value and the m suffix",
+                  "pattern": "\\bdecimal\\s+tuition\\s*=\\s*\\d+(\\.\\d+)?m\\s*;"
+                },
+                {
+                  "id": "isEnrolled",
+                  "label": "A bool named isEnrolled set to true or false",
+                  "pattern": "\\bbool\\s+isEnrolled\\s*=\\s*(true|false)\\s*;"
+                }
+              ],
+              "correctFeedback": "All four declarations are correct. You chose explicit types and used the m suffix for decimal.",
+              "incorrectFeedback": "Some declarations are still missing or use the wrong shape. Check the requirements below.",
+              "explanation": "Each variable combines a type, a name, an assignment and a value ending with a semicolon. The m suffix is required for decimal literals."
+            }
+          ]
+        },
+        {
+          "slug": "operators-and-expressions",
+          "title": "Operators and Expressions",
+          "summary": "Combine values with arithmetic, comparison and logical operators, understand integer division, and use parentheses to make precedence clear.",
+          "estimatedMinutes": 25,
+          "status": "published",
+          "objectives": [
+            "Use arithmetic operators and explain integer division versus decimal division.",
+            "Build boolean expressions with comparison and logical operators.",
+            "Use parentheses to make operator precedence explicit.",
+            "Apply compound assignment and increment operators safely."
+          ],
+          "sections": [
+            {
+              "id": "arithmetic-operators",
+              "title": "Arithmetic operators",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Expressions combine values and operators to produce a new value. C# supports the familiar arithmetic operators, plus the remainder operator %."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Arithmetic operators in action",
+                  "code": "int sum = 10 + 5;          // 15\nint difference = 10 - 5;   // 5\nint product = 10 * 5;      // 50\nint quotient = 10 / 5;     // 2\nint remainder = 10 % 3;    // 1"
+                },
+                {
+                  "kind": "list",
+                  "items": [
+                    "+ adds two values.",
+                    "- subtracts the right value from the left value.",
+                    "* multiplies two values.",
+                    "/ divides the left value by the right value.",
+                    "% returns the remainder after division."
+                  ]
+                },
+                {
+                  "kind": "callout",
+                  "tone": "warning",
+                  "title": "Integer division truncates",
+                  "text": "When both operands are int, 7 / 2 evaluates to 3, not 3.5. Use decimal or double operands when you need a fractional result, for example 7m / 2m."
+                }
+              ]
+            },
+            {
+              "id": "comparison-and-logical-operators",
+              "title": "Comparison and logical operators",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "Comparison operators produce a bool. Logical operators combine bool values so you can express conditions such as \"enrolled and at least one lesson completed\"."
+                },
+                {
+                  "kind": "table",
+                  "headers": ["Operator", "Meaning", "Example"],
+                  "rows": [
+                    ["==", "Equal to", "completedLessons == 3"],
+                    ["!=", "Not equal to", "trackCode != 'A'"],
+                    ["< / >", "Less than / greater than", "progressPercent > 50m"],
+                    ["<= / >=", "Less than or equal / greater than or equal", "completedLessons >= 0"],
+                    ["&&", "Both sides are true", "isEnrolled && completedLessons > 0"],
+                    ["||", "At least one side is true", "isEnrolled || isGuest"],
+                    ["!", "Negates a bool", "!isEnrolled"]
+                  ]
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Combining boolean expressions",
+                  "code": "bool isEnrolled = true;\nint completedLessons = 3;\nbool canContinue = isEnrolled && completedLessons > 0;"
+                }
+              ]
+            },
+            {
+              "id": "precedence-and-parentheses",
+              "title": "Precedence and parentheses",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "When an expression contains several operators, C# evaluates them in a defined order. Multiplication and division happen before addition and subtraction, and comparison operators run after arithmetic."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Parentheses change the result",
+                  "code": "int withoutParentheses = 2 + 3 * 4;   // 14\nint withParentheses = (2 + 3) * 4;      // 20"
+                },
+                {
+                  "kind": "callout",
+                  "tone": "tip",
+                  "title": "Write for the next reader",
+                  "text": "Even when you remember precedence, parentheses make your intent obvious. Add them when an expression mixes different kinds of operators."
+                }
+              ]
+            },
+            {
+              "id": "compound-assignment-and-increment",
+              "title": "Compound assignment and increment",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "C# provides shorthand for updating a variable based on its current value. Compound assignment keeps the code shorter while preserving the type of the variable."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Updating a variable",
+                  "code": "int score = 10;\nscore += 5;    // same as score = score + 5; now 15\nscore -= 3;    // now 12\nscore *= 2;    // now 24\nscore++;       // now 25\nscore--;       // now 24"
+                },
+                {
+                  "kind": "callout",
+                  "tone": "note",
+                  "title": "Keep side effects simple",
+                  "text": "Prefer a clear statement such as score = score + 1; or score++; over clever expressions that change a variable in the middle of a larger calculation."
+                }
+              ]
+            },
+            {
+              "id": "putting-it-together",
+              "title": "Putting it together: progress calculation",
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "text": "A learning app often needs to calculate progress. This example converts a count to decimal before dividing so the result keeps its fractional part."
+                },
+                {
+                  "kind": "code",
+                  "language": "csharp",
+                  "caption": "Calculating lesson progress",
+                  "code": "int completedLessons = 3;\nint totalLessons = 8;\ndecimal progressPercent = (decimal)completedLessons / totalLessons * 100m;\nbool isHalfway = progressPercent >= 50m;\n\nConsole.WriteLine(progressPercent);   // 37.5\nConsole.WriteLine(isHalfway);          // False"
+                },
+                {
+                  "kind": "list",
+                  "items": [
+                    "(decimal)completedLessons converts the int to decimal before the division.",
+                    "totalLessons is converted to decimal automatically because the other operand is decimal.",
+                    "The result is 37.5, not 0, because division now keeps the fractional part.",
+                    "progressPercent >= 50m evaluates to false, which is stored in isHalfway."
+                  ]
+                }
+              ]
+            }
+          ],
+          "commonMistakes": [
+            {
+              "mistake": "int average = 7 / 2;",
+              "why": "Both operands are int, so integer division truncates the result to 3.",
+              "fix": "Use decimal or double operands: decimal average = 7m / 2m;"
+            },
+            {
+              "mistake": "if (isEnrolled = true)",
+              "why": "A single equals sign assigns a value instead of comparing it, and the assignment itself produces a bool that may hide the bug.",
+              "fix": "Use the equality operator: if (isEnrolled == true), or simply if (isEnrolled)."
+            },
+            {
+              "mistake": "int result = 2 + 3 * 4; // expecting 20",
+              "why": "Multiplication has higher precedence than addition, so the expression is evaluated as 2 + (3 * 4).",
+              "fix": "Add parentheses to express your intent: int result = (2 + 3) * 4;"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "integer-division",
+              "kind": "single-choice",
+              "title": "Predict the output of integer division",
+              "prompt": "What does Console.WriteLine(7 / 2); print?",
+              "options": [
+                { "id": "three", "text": "3" },
+                { "id": "three-point-five", "text": "3.5" },
+                { "id": "four", "text": "4" },
+                { "id": "compile-error", "text": "A compile-time error" }
+              ],
+              "answerKey": "three",
+              "correctFeedback": "Correct. Both operands are int, so integer division truncates the fractional part and prints 3.",
+              "incorrectFeedback": "Not quite. Look at the types of the two operands before dividing.",
+              "explanation": "7 and 2 are int literals. Integer division discards the fractional part, so 7 / 2 is 3. To get 3.5, make at least one operand decimal or double, for example 7m / 2m."
+            },
+            {
+              "id": "write-progress-expression",
+              "kind": "code",
+              "title": "Write a decimal progress expression",
+              "prompt": "The variables completedLessons (int) and totalLessons (int) already exist. Declare a decimal variable named progress that computes (decimal)completedLessons / totalLessons * 100m. End the statement with a semicolon.",
+              "hint": "Cast completedLessons to decimal before dividing. Multiply by 100m and include the semicolon.",
+              "starterCode": "int completedLessons = 3;\nint totalLessons = 8;\n\n// Declare decimal progress below:\n",
+              "requirements": [
+                {
+                  "id": "declaration",
+                  "label": "A decimal variable named progress",
+                  "pattern": "\\bdecimal\\s+progress\\s*="
+                },
+                {
+                  "id": "cast",
+                  "label": "completedLessons cast to decimal with (decimal)",
+                  "pattern": "\\(decimal\\)\\s*completedLessons"
+                },
+                {
+                  "id": "division",
+                  "label": "Division by totalLessons",
+                  "pattern": "/\\s*totalLessons"
+                },
+                {
+                  "id": "percent",
+                  "label": "Multiplication by 100m",
+                  "pattern": "\\*\\s*100(\\.0+)?m"
+                }
+              ],
+              "correctFeedback": "Correct. Casting to decimal before dividing preserves the fractional result, and 100m keeps the calculation in decimal.",
+              "incorrectFeedback": "The expression is close, but some required parts are missing. Check the requirements below.",
+              "explanation": "decimal progress = (decimal)completedLessons / totalLessons * 100m; produces 37.5 for 3 of 8 lessons. Casting before division avoids integer truncation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "control-flow",
+      "title": "Making Decisions and Repeating Work",
+      "description": "Next you will make programs react to values with conditions and repeat work with loops. These lessons are being prepared.",
+      "lessons": [
+        {
+          "slug": "conditionals",
+          "title": "Conditionals: if, else and switch",
+          "summary": "Choose between paths in a program with if/else statements and switch expressions.",
+          "estimatedMinutes": 25,
+          "status": "coming-soon",
+          "objectives": [
+            "Write if, else if and else branches for mutually exclusive paths.",
+            "Combine conditions with logical operators without losing readability.",
+            "Use switch expressions for clear, exhaustive choices."
+          ],
+          "sections": [],
+          "commonMistakes": [],
+          "exercises": []
+        },
+        {
+          "slug": "loops",
+          "title": "Loops: Repeating Work with for and while",
+          "summary": "Repeat a block of code a known number of times or until a condition changes, and avoid infinite loops.",
+          "estimatedMinutes": 30,
+          "status": "coming-soon",
+          "objectives": [
+            "Use for loops when the number of iterations is known.",
+            "Use while and do/while loops when repetition depends on a condition.",
+            "Break out of a loop safely and avoid off-by-one errors."
+          ],
+          "sections": [],
+          "commonMistakes": [],
+          "exercises": []
+        }
+      ]
+    }
+  ]
+}

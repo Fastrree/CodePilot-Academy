@@ -30,4 +30,10 @@
   <data name="InvalidOrExpiredToken" xml:space="preserve">
     <value>The token is invalid or has expired.</value>
   </data>
+  <data name="LessonNotFound" xml:space="preserve">
+    <value>Lesson not found.</value>
+  </data>
+  <data name="ExerciseNotFound" xml:space="preserve">
+    <value>Exercise not found.</value>
+  </data>
 </root>
