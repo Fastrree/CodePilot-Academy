@@ -20,6 +20,66 @@
   min-width: 0;
 }
 
+.eyebrow {
+  margin: 0;
+  color: var(--cp-color-primary);
+  font-family: var(--cp-font-mono);
+  font-size: var(--cp-font-size-xs);
+  font-weight: var(--cp-font-weight-semibold);
+  letter-spacing: var(--cp-letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.continueCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: var(--cp-color-flight-border);
+  background:
+    radial-gradient(32rem 16rem at 100% 0%, var(--cp-color-flight-glow), transparent 65%),
+    linear-gradient(160deg, var(--cp-color-flight-surface) 0%, var(--cp-color-flight-bg-deep) 100%);
+  box-shadow: 0 24px 48px -30px var(--cp-color-flight-shadow);
+  color: var(--cp-color-flight-text);
+}
+
+.continueCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--cp-color-flight-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-color-flight-grid) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse at 80% 0%, black 10%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 80% 0%, black 10%, transparent 72%);
+  pointer-events: none;
+}
+
+.continueCard h2,
+.continueCard h3 {
+  color: var(--cp-color-flight-text);
+}
+
+.continueCard p {
+  color: var(--cp-color-flight-text-secondary);
+}
+
+/* Alerts keep their own accessible foreground/background pair inside the panel. */
+.continueCard [role="status"] p,
+.continueCard [role="alert"] p {
+  color: inherit;
+}
+
+.continueCard :global(a).primaryLink {
+  background: var(--cp-color-flight-accent);
+  color: var(--cp-color-flight-on-accent);
+}
+
+.continueCard :global(a).primaryLink:hover {
+  background: var(--cp-color-flight-text);
+}
+
 .primaryLink,
 .secondaryLink {
   display: inline-flex;

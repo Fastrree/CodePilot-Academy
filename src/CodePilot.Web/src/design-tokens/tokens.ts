@@ -14,11 +14,13 @@ export type TokenRecord = Readonly<Record<string, string>>;
 
 /** Theme-independent tokens: typography, spacing, radius, shadows, motion, z-index, layout. */
 export const globalTokens: TokenRecord = {
-  // Typography — families
+  // Typography — families (self-hosted variable fonts; display / body / mono).
+  "font-display":
+    '"Space Grotesk Variable", "Space Grotesk", "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
   "font-sans":
-    'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    '"Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   "font-mono":
-    '"JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
+    '"JetBrains Mono Variable", "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
 
   // Typography — sizes
   "font-size-xs": "0.75rem",
@@ -30,6 +32,7 @@ export const globalTokens: TokenRecord = {
   "font-size-3xl": "1.875rem",
   "font-size-4xl": "2.25rem",
   "font-size-5xl": "3rem",
+  "font-size-hero": "clamp(2.35rem, 4.6vw, 4rem)",
 
   // Typography — weights
   "font-weight-regular": "400",
@@ -45,6 +48,7 @@ export const globalTokens: TokenRecord = {
 
   // Typography — letter spacing
   "letter-spacing-tight": "-0.01em",
+  "letter-spacing-display": "-0.03em",
   "letter-spacing-normal": "0",
   "letter-spacing-wide": "0.02em",
   "letter-spacing-caps": "0.08em",
@@ -116,6 +120,37 @@ export const globalTokens: TokenRecord = {
   "ease-out": "cubic-bezier(0, 0, 0.2, 1)",
   "transition-fast": "120ms cubic-bezier(0.2, 0, 0, 1)",
   "transition-normal": "200ms cubic-bezier(0.2, 0, 0, 1)",
+
+  // Brand constants (theme-independent brand values; the four fixed brand colors).
+  "color-brand-navy": "#101827",
+  "color-brand-blue": "#3987f6",
+  "color-brand-sky": "#8cc8ff",
+
+  // Flight-deck surfaces — fixed deep-navy instrument panels used for dramatic
+  // brand moments (hero, CTA band, app banners, code blocks). They stay dark in
+  // BOTH themes, so every color used inside them must come from this constant
+  // group (never from theme-dependent semantic tokens). Contrast is asserted in
+  // `tokens.contrast.test.ts`.
+  "color-flight-bg": "#0a1222",
+  "color-flight-bg-deep": "#060b16",
+  "color-flight-surface": "#101c31",
+  "color-flight-surface-raised": "#14233d",
+  "color-flight-border": "rgba(140, 200, 255, 0.2)",
+  "color-flight-border-strong": "rgba(140, 200, 255, 0.44)",
+  "color-flight-text": "#f3f7fd",
+  "color-flight-text-secondary": "#c2d1e6",
+  "color-flight-text-muted": "#93a8c6",
+  "color-flight-accent": "#8cc8ff",
+  "color-flight-accent-strong": "#3987f6",
+  "color-flight-on-accent": "#06101f",
+  "color-flight-chip": "rgba(140, 200, 255, 0.12)",
+  "color-flight-grid": "rgba(140, 200, 255, 0.07)",
+  "color-flight-glow": "rgba(57, 135, 246, 0.32)",
+  "color-flight-code-keyword": "#8cc8ff",
+  "color-flight-code-string": "#a7e8c5",
+  "color-flight-code-number": "#fcd38d",
+  "color-flight-code-fn": "#d5e4ff",
+  "color-flight-shadow": "rgba(0, 0, 0, 0.55)",
 
   // Z-index scale
   "z-base": "0",

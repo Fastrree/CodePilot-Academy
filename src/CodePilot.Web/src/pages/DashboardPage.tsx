@@ -14,6 +14,7 @@ export function DashboardPage() {
 
   const heading = (
     <Stack gap="2">
+      <p className={styles.eyebrow}>{t("dashboard.deckEyebrow")}</p>
       <Heading level={1} size="2xl">
         {t("dashboard.greeting", { name: user?.displayName ?? "" })}
       </Heading>
@@ -69,7 +70,10 @@ export function DashboardPage() {
 
       <div className={styles.grid}>
         <Stack gap="6">
-          <section className={styles.card} aria-labelledby="dashboard-continue-title">
+          <section
+            className={`${styles.card} ${styles.continueCard}`}
+            aria-labelledby="dashboard-continue-title"
+          >
             <Stack gap="4">
               <Heading level={2} size="lg" id="dashboard-continue-title">
                 {t("dashboard.continueTitle")}

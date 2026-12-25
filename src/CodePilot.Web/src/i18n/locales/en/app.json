@@ -14,7 +14,28 @@
     "primaryCta": "Start learning",
     "continueCta": "Continue learning",
     "secondaryCta": "Sign in",
+    "factsLabel": "Academy at a glance",
+    "facts": {
+      "pathValue": "2 modules · 4 lessons",
+      "pathLabel": "On the path",
+      "languageValue": "EN + TR",
+      "languageLabel": "Interface and lessons",
+      "feedbackValue": "Instant",
+      "feedbackLabel": "Static exercise feedback"
+    },
+    "pathPreviewLabel": "Flight plan",
+    "pathPreviewFile": "flight-plan.cs",
+    "pathPreviewTitle": "Start with C# Foundations",
+    "pathPreviewBody": "Two published lessons, with more on the way. Create a free account to save your progress.",
+    "pathPreviewReady": "Ready",
+    "pathPreviewSoon": "Soon",
+    "pathPreviewCodeLabel": "Preview",
+    "pathPreviewPoint1": "Variables and Data Types",
+    "pathPreviewPoint2": "Operators and Expressions",
+    "pathPreviewPoint3": "Conditionals and loops coming soon",
+    "featuresEyebrow": "Why CodePilot",
     "featuresTitle": "Everything you need to start",
+    "featuresSubtitle": "A clear route, hands-on practice and instant feedback — built into every lesson.",
     "features": {
       "path": {
         "title": "A clear learning path",
@@ -29,14 +50,31 @@
         "body": "Switch language at any time. Lessons and interface are available in both languages."
       }
     },
-    "pathPreviewTitle": "Start with C# Foundations",
-    "pathPreviewBody": "Two published lessons, with more on the way. Create a free account to save your progress.",
-    "pathPreviewPoint1": "Variables and Data Types",
-    "pathPreviewPoint2": "Operators and Expressions",
-    "pathPreviewPoint3": "Conditionals and loops coming soon"
+    "stepsEyebrow": "How a lesson works",
+    "stepsTitle": "Read, type, check — then take off.",
+    "stepsBody": "Every lesson is a short flight: one concept, one practice, one clear next step.",
+    "steps": {
+      "read": {
+        "title": "Read the concept",
+        "body": "Short, focused sections explain one idea at a time, with C# examples you can inspect."
+      },
+      "practice": {
+        "title": "Write the code",
+        "body": "Practice in a code editor with syntax highlighting, starter templates and C# suggestions."
+      },
+      "check": {
+        "title": "Check and continue",
+        "body": "Submit your answer for immediate structural feedback, then save your progress and move on."
+      }
+    },
+    "stepsNote": "Exercises are checked statically for structure; they do not compile or run C# yet.",
+    "ctaEyebrow": "Pre-flight complete",
+    "ctaTitle": "Ready for takeoff?",
+    "ctaBody": "Create a free account, open the first lesson and write your first lines of C# today."
   },
   "dashboard": {
     "title": "Dashboard",
+    "deckEyebrow": "Flight deck",
     "greeting": "Welcome back, {{name}}",
     "subtitle": "Pick up where you left off and keep building your C# skills.",
     "continueTitle": "Continue learning",

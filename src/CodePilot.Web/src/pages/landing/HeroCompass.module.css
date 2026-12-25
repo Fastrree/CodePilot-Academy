@@ -1,0 +1,69 @@
+.stage {
+  position: absolute;
+  top: 50%;
+  right: max(-7rem, -4vw);
+  z-index: 0;
+  width: min(48rem, 58vw);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--cp-duration-slow) var(--cp-ease-out);
+}
+
+.canvas[data-ready="true"] {
+  opacity: 1;
+}
+
+.ringOuter,
+.ringInner {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ringOuter {
+  inset: 7%;
+  border: 1px solid var(--cp-color-flight-border);
+  background: radial-gradient(circle, var(--cp-color-flight-glow), transparent 64%);
+}
+
+.ringInner {
+  inset: 23%;
+  border: 1px dashed var(--cp-color-flight-border-strong);
+  animation: hero-compass-spin 70s linear infinite;
+}
+
+@keyframes hero-compass-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringInner {
+    animation: none;
+  }
+
+  .canvas {
+    transition: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .stage {
+    top: 20%;
+    right: 50%;
+    width: min(30rem, 115vw);
+    transform: translate(50%, -50%);
+    opacity: 0.55;
+  }
+}

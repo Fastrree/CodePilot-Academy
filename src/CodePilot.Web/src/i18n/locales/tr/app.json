@@ -14,7 +14,28 @@
     "primaryCta": "Öğrenmeye başla",
     "continueCta": "Öğrenmeye devam et",
     "secondaryCta": "Giriş yap",
+    "factsLabel": "Bir bakışta akademi",
+    "facts": {
+      "pathValue": "2 modül · 4 ders",
+      "pathLabel": "Öğrenme yolunda",
+      "languageValue": "EN + TR",
+      "languageLabel": "Arayüz ve dersler",
+      "feedbackValue": "Anında",
+      "feedbackLabel": "Yapısal alıştırma geri bildirimi"
+    },
+    "pathPreviewLabel": "Uçuş planı",
+    "pathPreviewFile": "flight-plan.cs",
+    "pathPreviewTitle": "C# Temelleri ile başlayın",
+    "pathPreviewBody": "İki yayınlanmış ders ve yenileri yolda. İlerlemenizi kaydetmek için ücretsiz hesap oluşturun.",
+    "pathPreviewReady": "Hazır",
+    "pathPreviewSoon": "Yakında",
+    "pathPreviewCodeLabel": "Önizleme",
+    "pathPreviewPoint1": "Değişkenler ve Veri Türleri",
+    "pathPreviewPoint2": "Operatörler ve İfadeler",
+    "pathPreviewPoint3": "Koşullar ve döngüler yakında",
+    "featuresEyebrow": "Neden CodePilot",
     "featuresTitle": "Başlamak için ihtiyacınız olan her şey",
+    "featuresSubtitle": "Net bir rota, uygulamalı pratik ve anında geri bildirim — her dersin içinde.",
     "features": {
       "path": {
         "title": "Net bir öğrenme yolu",
@@ -29,14 +50,31 @@
         "body": "Dili istediğiniz zaman değiştirin. Dersler ve arayüz her iki dilde de mevcut."
       }
     },
-    "pathPreviewTitle": "C# Temelleri ile başlayın",
-    "pathPreviewBody": "İki yayınlanmış ders ve yenileri yolda. İlerlemenizi kaydetmek için ücretsiz hesap oluşturun.",
-    "pathPreviewPoint1": "Değişkenler ve Veri Türleri",
-    "pathPreviewPoint2": "Operatörler ve İfadeler",
-    "pathPreviewPoint3": "Koşullar ve döngüler yakında"
+    "stepsEyebrow": "Bir ders nasıl işler",
+    "stepsTitle": "Okuyun, yazın, kontrol edin — sonra havalanın.",
+    "stepsBody": "Her ders kısa bir uçuştur: tek kavram, tek alıştırma, net bir sonraki adım.",
+    "steps": {
+      "read": {
+        "title": "Kavramı okuyun",
+        "body": "Kısa ve odaklı bölümler, inceleyebileceğiniz C# örnekleriyle her seferinde tek bir fikri anlatır."
+      },
+      "practice": {
+        "title": "Kodu yazın",
+        "body": "Sözdizimi renklendirme, başlangıç şablonları ve C# önerileri sunan bir kod düzenleyicide pratik yapın."
+      },
+      "check": {
+        "title": "Kontrol edin ve devam edin",
+        "body": "Yapısal geri bildirimi hemen almak için yanıtınızı gönderin; ilerlemeniz kaydedilsin, sonra kaldığınız yerden devam edin."
+      }
+    },
+    "stepsNote": "Alıştırmalar yapı bakımından statik olarak denetlenir; henüz C# derlenmez veya çalıştırılmaz.",
+    "ctaEyebrow": "Kalkış öncesi kontrol tamam",
+    "ctaTitle": "Kalkışa hazır mısınız?",
+    "ctaBody": "Ücretsiz bir hesap oluşturun, ilk dersi açın ve bugün ilk C# satırlarınızı yazın."
   },
   "dashboard": {
     "title": "Panel",
+    "deckEyebrow": "Kokpit",
     "greeting": "Tekrar hoş geldiniz, {{name}}",
     "subtitle": "Kaldığınız yerden devam edin ve C# becerilerinizi geliştirmeye devam edin.",
     "continueTitle": "Öğrenmeye devam et",

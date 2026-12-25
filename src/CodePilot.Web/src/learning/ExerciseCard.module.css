@@ -1,8 +1,18 @@
 .card {
+  position: relative;
   padding: var(--cp-space-5);
   border: var(--cp-border-width) solid var(--cp-color-border);
-  border-radius: var(--cp-radius-lg);
+  border-radius: var(--cp-radius-xl);
   background: var(--cp-color-surface);
+  box-shadow: var(--cp-shadow-xs);
+  transition:
+    border-color var(--cp-transition-normal),
+    box-shadow var(--cp-transition-normal);
+}
+
+.card:focus-within {
+  border-color: var(--cp-color-border-strong);
+  box-shadow: var(--cp-shadow-md);
 }
 
 .form {

@@ -1,8 +1,9 @@
 # Frontend Design System
 
-**Last updated:** 2026-12-24
-**Related:** ADR-0005 (i18n/brand/theming), ADR-0011 (design system), ADR-0006
-(solution layout), `docs/architecture/overview.md`, `docs/product/non-functional-requirements.md`
+**Last updated:** 2026-12-25
+**Related:** ADR-0005 (i18n/brand/theming), ADR-0011 (design system), ADR-0013
+(Flight Deck identity, motion, graphics), ADR-0006 (solution layout),
+`docs/architecture/overview.md`, `docs/product/non-functional-requirements.md`
 
 The design system is the visual and technical foundation every future CodePilot
 Academy screen builds on: one token source, two themes plus a system preference,
@@ -48,13 +49,14 @@ defaults, focus-visible styling and the reduced-motion rule.
 
 Source: `src/design-tokens/tokens.ts`. Generator:
 `scripts/generate-css-tokens.mjs` → `src/design-tokens/tokens.generated.css`
-(176 tokens). The generated file is deterministic; `npm run tokens:check` fails on
+(202 tokens). The generated file is deterministic; `npm run tokens:check` fails on
 any drift and runs in CI. **Never edit the generated CSS by hand.**
 
 | Category | Tokens |
 |---|---|
 | Color (semantic, per theme) | `color-bg`, `color-surface`, `color-surface-elevated`, `color-surface-sunken`, `color-text`, `color-text-secondary`, `color-text-muted`, `color-text-inverse`, `color-border`, `color-border-strong`, `color-control-border`, `color-primary(-hover/-active/-contrast/-subtle)`, `color-accent`, `color-accent-soft`, `color-success/-warning/-danger/-info` (+ `-bg`, `-border`), `color-danger-strong`, `color-focus`, `color-overlay`, `color-selection-bg`, `color-skeleton(-highlight)` |
-| Typography | `font-sans`, `font-mono`, `font-size-xs…5xl`, `font-weight-regular…bold`, `line-height-tight…relaxed`, `letter-spacing-*`, `heading-1…6-{size,line-height,weight,letter-spacing}`, `code-size` |
+| Brand + Flight Deck (theme-independent) | `color-brand-navy`, `color-brand-blue`, `color-brand-sky`, `color-flight-bg`, `color-flight-bg-deep`, `color-flight-surface`, `color-flight-surface-raised`, `color-flight-border(-strong)`, `color-flight-text(-secondary/-muted)`, `color-flight-accent(-strong)`, `color-flight-on-accent`, `color-flight-chip`, `color-flight-grid`, `color-flight-glow`, `color-flight-shadow`, `color-flight-code-{keyword,string,number,fn}` |
+| Typography | `font-display`, `font-sans`, `font-mono`, `font-size-xs…5xl`, `font-size-hero` (`clamp(2.35rem, 4.6vw, 4rem)`), `font-weight-regular…bold`, `line-height-tight…relaxed`, `letter-spacing-tight/display/normal/wide/caps`, `heading-1…6-{size,line-height,weight,letter-spacing}`, `code-size` |
 | Spacing | `space-0,1,2,3,4,5,6,8,10,12,16,20,24` (4px base) |
 | Radius | `radius-none,sm,md,lg,xl,2xl,full` |
 | Shadow | `shadow-xs,sm,md,lg` |
@@ -66,6 +68,32 @@ any drift and runs in CI. **Never edit the generated CSS by hand.**
 raw brand blue stays as `color-accent` (focus/decorative); text-bearing surfaces
 use an accessible shade of the same hue (`color-primary`) because white on
 `#3987F6` is only 3.5:1.
+
+**Typography (self-hosted, ADR-0013).** Three variable font families are bundled
+from `@fontsource-variable/*` packages imported once in `src/main.tsx` — no
+external font CDN: **Space Grotesk Variable** for display headings
+(`font-display`, applied to `Heading`), **Manrope Variable** for body text
+(`font-sans`), and **JetBrains Mono Variable** for code and instrument labels
+(`font-mono`). Only latin / latin-ext subsets are fetched for EN/TR via
+`unicode-range`.
+
+**Flight Deck identity and dark panels (ADR-0013).** The visual language uses
+deep-navy instrument panels, blueprint grid/glow accents, mono uppercase labels,
+numbered steps and a compass-arrow brand mark. `color-flight-*` tokens are
+theme-independent by design: panels stay dark in both themes, so anything placed
+on them must use flight tokens rather than theme-dependent semantic colors.
+`tokens.contrast.test.ts` asserts every flight text/code token on every flight
+surface and button text on both accent colors ≥ 4.5:1.
+
+**Motion and Three.js (ADR-0013).** Landing choreography uses dynamically
+imported `gsap` + `ScrollTrigger` only when reduced motion is not requested;
+below-the-fold content is visible by default and revealed on entry, and all
+tweens live in `gsap.context` cleanup. The landing hero includes one decorative
+Three.js compass scene (`src/pages/landing/HeroCompass.tsx`): lazy-loaded,
+skipped for reduced motion, paused off-screen/hidden-tab, fully disposed on
+unmount, and silently replaced by CSS rings when WebGL is unavailable. The
+scene never carries content and is hidden from assistive technology. Headers
+remain static (no sticky/fixed product header).
 
 Breakpoints (`design-tokens/index.ts`): mobile 320, sm 480, tablet 768, desktop
 1024, wide 1440. CSS media queries cannot use `var()`, so component styles use the
@@ -180,6 +208,12 @@ horizontal tab scrolling — M39-4F-007). Earlier screenshots were captured per 
 in Chromium; the M39-4F audit added multi-engine measurements (see
 [`../audit/2026-12-24-m39-4f-a11y-audit.md`](../audit/2026-12-24-m39-4f-a11y-audit.md)).
 
+The Flight Deck redesign was re-checked in real Chromium at the same widths:
+40 overflow checks across landing (EN/TR), login, dashboard, curriculum (EN/TR),
+lesson and profile with 0 failures, plus 11 axe runs with 0 violations and a
+reduced-motion pass. Evidence:
+[`../audit/2026-12-25-ui-redesign-verification.md`](../audit/2026-12-25-ui-redesign-verification.md).
+
 ## 8. Showcase (development only)
 
 `ShowcaseApp` (`src/showcase/`) renders the token palette, typography scale,
@@ -193,9 +227,9 @@ bundle contains **no** showcase code (verified by inspecting `dist/`).
 
 ## 9. Testing
 
-- `npm test` — Vitest + Testing Library; **186 frontend tests across 26 files**
-  (behavior, keyboard, dialog focus, theme, contrast, axe, i18n) — verified
-  2026-12-24.
+- `npm test` — Vitest + Testing Library; **245 frontend tests across 34 files**
+  (behavior, keyboard, dialog focus, theme, contrast, axe, i18n, landing
+  motion/scene fallback) — verified 2026-12-25.
 - Backend tests are a separate xUnit suite (see `PROJECT_STATUS.md`); frontend and
   backend counts are never combined into one total.
 - Dev-only test tooling: `axe-core` and `@testing-library/user-event` are

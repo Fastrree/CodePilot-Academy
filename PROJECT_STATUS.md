@@ -8,8 +8,9 @@
 - **Repository:** `codepilot-academy`
 - **Current phase:** Phase 1 foundation + first learner slice (early Phase 2/3
   capabilities)
-- **Current milestone:** **M3.10 — First learner experience (vertical slice)** —
-  implemented, tested and committed on `main` (see `git log -1`)
+- **Current milestone:** **M3.10 — First learner experience (vertical slice)** +
+  **M3.11 — Flight Deck UI redesign** — implemented, tested and committed on
+  `main` (see `git log -1`)
 - **Last updated:** 2026-12-25
 - **HEAD / origin/main:** M3.10 commit on `main` (verify with `git log -1`)
 
@@ -23,6 +24,41 @@
 | M3.8 | Design system & frontend UI foundation | Done |
 | M3.9 | i18n (EN + TR) architecture + M39-4F visual/a11y audit + 4G docs | Done (`f4a0b84`) |
 | M3.10 | First learner experience: public/auth screens, learner shell, dashboard, learning path, lessons, static exercises, persistent progress | Done (see `git log`) |
+| M3.11 | Flight Deck UI redesign: self-hosted type roles, landing/hero redesign, GSAP motion, Three.js hero compass, refreshed shell/auth/learner screens | Done (see `git log`) |
+
+### M3.11 — Flight Deck UI redesign
+
+Canonical decision: [`ADR-0013`](docs/engineering/adr/ADR-0013-visual-identity-motion-graphics.md),
+[`docs/architecture/frontend-design-system.md`](docs/architecture/frontend-design-system.md).
+Verification record:
+[`docs/audit/2026-12-25-ui-redesign-verification.md`](docs/audit/2026-12-25-ui-redesign-verification.md).
+
+- **Visual identity:** deep-navy flight-deck panels, blueprint grid/glow,
+  mono instrument labels, numbered steps, solid-fill CTA buttons, compass-arrow
+  brand mark; applied to landing (hero, flight-plan preview, features, steps,
+  closing CTA), public/app headers, footer, auth card, dashboard continue card,
+  curriculum path, lesson/editor surfaces and profile.
+- **Typography:** self-hosted variable fonts via `@fontsource-variable` —
+  Space Grotesk (display headings), Manrope (body), JetBrains Mono (code/labels);
+  no external font CDN.
+- **Tokens:** +26 tokens (202 total) including `font-display`, display
+  letter-spacing, `font-size-hero` and theme-independent `color-flight-*`
+  tokens; flight-panel contrast pairs asserted in `tokens.contrast.test.ts`.
+- **Motion (GSAP):** dynamically imported on the landing page only when motion
+  is allowed; hero entrance + enter-only scroll reveals; below-the-fold content
+  is visible by default; `gsap.context` cleanup; fully skipped under
+  `prefers-reduced-motion`.
+- **Graphics (Three.js):** lazy, decorative `HeroCompass` wireframe scene with
+  WebGL-failure fallback to CSS rings, visible-only rendering, reduced-motion
+  skip, and complete GPU resource disposal.
+- **Copy/i18n:** new landing facts, path preview labels, steps and CTA copy plus
+  dashboard/curriculum eyebrows added to EN and TR; `npm run i18n:check` passes
+  (2 locales × 6 namespaces).
+- **Tests/verification:** frontend **245 tests / 34 files** (incl. 5 new landing
+  scene/fallback tests and 2 flight contrast tests); real Chromium 15 steps,
+  40 overflow checks 0 failures, 11 axe runs 0 violations, 0 page errors,
+  reduced-motion pass with no canvas. Three.js and GSAP are separate lazy build
+  chunks; headers remain non-sticky (M39-4F-009 unchanged).
 
 ### M3.10 — First learner experience
 
@@ -104,15 +140,17 @@ Verification record:
 | `dotnet ef database update` | `AddLessonProgress` applied on PostgreSQL (2026-12-25) |
 | `npm run typecheck` (frontend, strict) | clean |
 | `npm run lint` | clean |
-| `npm run tokens:check` | in sync (**176 tokens**) |
+| `npm run tokens:check` | in sync (**202 tokens**; was 176 before M3.11) |
 | `npm run i18n:check` | OK — 2 locales × 6 namespaces = 12 files |
-| `npm test` (frontend) | **238 passed, 33 files** (230 first slice + 8 `CodeEditor`) — verified 2026-12-25 |
-| `npm run build` | success; no showcase code in production bundle |
-| Real-browser Chromium verification (local API + Vite) | first slice: 25 steps, 75 overflow checks 0 failures, 10 axe runs 0 violations; editor follow-up: 14 steps, 12 overflow checks 0 failures, 4 axe runs 0 violations; 0 page errors |
+| `npm test` (frontend) | **245 passed, 34 files** (238 before M3.11 + 2 flight contrast + 5 landing experience) — verified 2026-12-25 |
+| `npm run build` | success; Three.js/GSAP emitted as lazy chunks; no showcase code in production bundle |
+| Real-browser Chromium verification (local API + Vite) | first slice: 25 steps, 75 overflow checks 0 failures, 10 axe runs 0 violations; editor follow-up: 14 steps, 12 overflow checks 0 failures, 4 axe runs 0 violations; redesign: 15 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations, 0 page errors, reduced-motion no-canvas — all 0 page errors |
 | repo checks (links / checklist / config / architecture) | all OK |
 
-> Scope rule: frontend counts (238 tests / 33 files) and backend counts (101
-> tests) are separate suites and are never combined.
+> Scope rule: frontend counts (245 tests / 34 files) and backend counts (101
+> tests) are separate suites and are never combined. Backend code was not
+> changed for M3.11; the backend figures above remain from the M3.10
+> verification on 2026-12-25.
 >
 > Environment note (2026-12-25): this machine's installed .NET SDKs did not
 > include the `global.json` requirement (10.0.401), so local backend
@@ -124,6 +162,7 @@ Verification record:
 1. Read `AGENTS.md`, then `docs/README.md`.
 2. Read `docs/architecture/learning.md`, `ADR-0012`,
    `docs/audit/2026-12-25-learner-experience-verification.md`,
+   `ADR-0013`, `docs/audit/2026-12-25-ui-redesign-verification.md`,
    `docs/architecture/frontend-design-system.md`, `ADR-0011`, and the
    auth/authorization docs.
 3. Run the gates: frontend `npm run tokens:check && npm run typecheck && npm run

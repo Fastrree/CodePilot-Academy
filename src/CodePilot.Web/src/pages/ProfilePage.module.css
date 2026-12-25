@@ -6,12 +6,23 @@
 }
 
 .card {
+  position: relative;
   padding: var(--cp-space-6);
   border: var(--cp-border-width) solid var(--cp-color-border);
   border-radius: var(--cp-radius-xl);
   background: var(--cp-color-surface);
   box-shadow: var(--cp-shadow-xs);
   min-width: 0;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  border-radius: var(--cp-radius-xl) var(--cp-radius-xl) 0 0;
+  background: linear-gradient(90deg, var(--cp-color-brand-blue), var(--cp-color-brand-sky));
+  opacity: 0.65;
 }
 
 .details {

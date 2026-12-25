@@ -19,6 +19,12 @@
 
 .section {
   min-width: 0;
+  scroll-margin-top: 6rem;
+}
+
+.section + .section {
+  padding-top: var(--cp-space-8);
+  border-top: var(--cp-border-width) solid var(--cp-color-border);
 }
 
 .blockList,
@@ -43,8 +49,12 @@
 }
 
 .codeCaption {
-  color: var(--cp-color-text-secondary);
-  font-size: var(--cp-font-size-sm);
+  color: var(--cp-color-primary);
+  font-family: var(--cp-font-mono);
+  font-size: var(--cp-font-size-xs);
+  font-weight: var(--cp-font-weight-semibold);
+  letter-spacing: var(--cp-letter-spacing-caps);
+  text-transform: uppercase;
 }
 
 .callout {

@@ -5,6 +5,9 @@ import { I18nextProvider } from "react-i18next";
 import { App } from "./App";
 import { LocaleProvider, NAMESPACES, prepareI18n, removeSplash, type LocaleCode } from "./i18n";
 import { ThemeProvider } from "./theme";
+import "@fontsource-variable/space-grotesk/wght.css";
+import "@fontsource-variable/manrope/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./styles/global.css";
 
 const container = document.getElementById("root");

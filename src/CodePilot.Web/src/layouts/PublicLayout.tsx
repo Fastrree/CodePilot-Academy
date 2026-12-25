@@ -4,14 +4,17 @@ import { AppThemeToggle } from "../app/AppThemeToggle";
 import { LanguageSwitcher } from "../app/LanguageSwitcher";
 import { useAuth } from "../auth/AuthProvider";
 import { brand } from "../brand";
-import { Container, Inline, Text } from "../components";
+import { Container, Text } from "../components";
 import { Link } from "../router";
 import styles from "./PublicLayout.module.css";
 
 export function BrandMark() {
   return (
     <span className={styles.logo} aria-hidden="true">
-      CP
+      <svg viewBox="0 0 32 32" width="22" height="22" focusable="false">
+        <path d="M16 4.5 26 26.6 16 21.2Z" fill="currentColor" />
+        <path d="M16 4.5 6 26.6 16 21.2Z" fill="currentColor" opacity="0.58" />
+      </svg>
     </span>
   );
 }
@@ -58,15 +61,26 @@ export function PublicLayout({ children }: { children: ReactNode }) {
       </main>
 
       <footer className={styles.footer}>
-        <Container size="xl">
-          <Inline justify="between" wrap gap="3">
+        <Container size="xl" className={styles.footerInner}>
+          <div className={styles.footerBrand}>
+            <BrandMark />
+            <div className={styles.footerText}>
+              <Text weight="semibold" className={styles.footerName}>
+                {brand.name}
+              </Text>
+              <Text size="sm" tone="secondary">
+                {t("tagline", { ns: "app" })}
+              </Text>
+            </div>
+          </div>
+          <div className={styles.footerMeta}>
+            <Text size="sm" tone="secondary" className={styles.footerSlogan}>
+              {t("slogan", { ns: "app" })}
+            </Text>
             <Text size="sm" tone="secondary">
               © {new Date().getFullYear()} {brand.name}
             </Text>
-            <Text size="sm" tone="secondary">
-              {t("slogan", { ns: "app" })}
-            </Text>
-          </Inline>
+          </div>
         </Container>
       </footer>
     </div>

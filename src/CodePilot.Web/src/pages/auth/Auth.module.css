@@ -1,16 +1,26 @@
 .wrap {
-  padding-block: var(--cp-space-12);
+  padding-block: clamp(2rem, 5vw, 4rem);
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   max-width: 30rem;
   margin-inline: auto;
-  padding: var(--cp-space-8);
+  padding: clamp(1.5rem, 4vw, var(--cp-space-8));
   border: var(--cp-border-width) solid var(--cp-color-border);
-  border-radius: var(--cp-radius-xl);
+  border-radius: var(--cp-radius-2xl);
   background: var(--cp-color-surface);
   box-shadow: var(--cp-shadow-md);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cp-color-brand-blue), var(--cp-color-brand-sky), var(--cp-color-brand-blue));
 }
 
 .form {

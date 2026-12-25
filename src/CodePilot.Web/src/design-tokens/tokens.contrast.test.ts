@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { darkTokens, lightTokens } from "./tokens";
+import { darkTokens, globalTokens, lightTokens } from "./tokens";
 
 /** WCAG 2.x relative luminance. */
 function luminance(hex: string): number {
@@ -79,6 +79,46 @@ function assertControlBorderContrast(tokens: Record<string, string>, label: stri
     expect(ratio, `${label}: color-control-border on ${background} = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(3);
   }
 }
+
+/**
+ * Flight-deck panels stay dark in both themes. Their colors are fixed tokens, so
+ * they are verified once here against every flight surface they can appear on.
+ */
+describe("flight-deck panel contrast (constant tokens, WCAG 2.2 AA)", () => {
+  const flightSurfaces = ["color-flight-bg", "color-flight-bg-deep", "color-flight-surface", "color-flight-surface-raised"];
+  const flightText = [
+    "color-flight-text",
+    "color-flight-text-secondary",
+    "color-flight-text-muted",
+    "color-flight-accent",
+    "color-flight-code-keyword",
+    "color-flight-code-string",
+    "color-flight-code-number",
+    "color-flight-code-fn",
+  ];
+
+  it("text and code tokens reach 4.5:1 on every flight surface", () => {
+    for (const surface of flightSurfaces) {
+      for (const foreground of flightText) {
+        const ratio = contrast(globalTokens[foreground], globalTokens[surface]);
+        expect(
+          ratio,
+          `${foreground} on ${surface} = ${ratio.toFixed(2)}:1`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("button text on the flight accent colors reaches 4.5:1", () => {
+    for (const accent of ["color-flight-accent", "color-flight-accent-strong"]) {
+      const ratio = contrast(globalTokens["color-flight-on-accent"], globalTokens[accent]);
+      expect(
+        ratio,
+        `color-flight-on-accent on ${accent} = ${ratio.toFixed(2)}:1`,
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
 
 describe("form control border contrast (WCAG 2.2 AA 1.4.11 — non-text)", () => {
   it("light theme control border reaches 3:1 against adjacent surfaces", () => {

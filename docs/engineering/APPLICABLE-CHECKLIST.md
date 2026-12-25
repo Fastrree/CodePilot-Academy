@@ -28,14 +28,14 @@ Statuses follow [`checklist.manifest.json`](checklist.manifest.json);
 |---|---|---|---|
 | CP-FE-001 | React + TypeScript (strict) | Implemented | `src/CodePilot.Web/package.json`; `tsconfig.json` |
 | CP-FE-002 | No `any` without justification | Implemented | strict `tsconfig.json`; ESLint; no `any` in `src` |
-| CP-FE-003 | Component architecture and design-system usage | Implemented | `src/components`, `design-tokens`, `theme`; `docs/architecture/frontend-design-system.md`; ADR-0011 |
+| CP-FE-003 | Component architecture and design-system usage | Implemented | `src/components`, `design-tokens`, `theme`; Flight Deck tokens/typography/motion (`src/pages/landing`, `tokens.ts`); `docs/architecture/frontend-design-system.md`; ADR-0011, ADR-0013 |
 | CP-FE-004 | Client-side routing | Implemented | `src/router.tsx`; `src/router.test.tsx`; routes in `docs/architecture/learning.md` |
 | CP-FE-005 | Data-fetching and caching strategy | Partial | typed fetch client (credentials, `Accept-Language`, CSRF cache/retry, RFC 9457 errors) + loading/error states; no query cache library yet |
 | CP-FE-006 | State-management approach | Partial | React context providers (theme/locale/auth/router) + local state; global store not needed yet |
 | CP-FE-007 | Form validation | Implemented | auth forms with FormField/FormError + localized server field errors; `src/pages/auth/auth-pages.test.tsx` |
 | CP-FE-009 | Light / dark / system theming | Implemented | `src/theme`; `tests/theme.test.tsx`; browser dark/light checks |
 | CP-FE-010 | i18n in the UI (no hardcoded strings) | Implemented | 6 namespaces × EN/TR = 12 files (`npm run i18n:check`); all UI strings localized; lesson content localized via `Accept-Language`; TR browser verification |
-| CP-FE-011 | Responsive layouts | Implemented | real-browser Chromium 320/375/768/1024/1440 on public + learner pages: 75 checks, 0 horizontal overflow; manual OS scaling still open under CP-A11Y-001 |
+| CP-FE-011 | Responsive layouts | Implemented | real-browser Chromium 320/375/768/1024/1440 on public + learner pages: 75 checks + 12 editor + 40 redesign checks, 0 horizontal overflow; manual OS scaling still open under CP-A11Y-001 |
 | CP-AUTH-001 | Registration / login / logout | Implemented | backend endpoints + tests; frontend `src/pages/auth`, browser register/verify/login/sign-out flow |
 | CP-AUTH-002 | Password reset and email verification | Implemented | backend endpoints + tests; `/verify-email`, `/forgot-password`, `/reset-password` pages + tests |
 | CP-AUTH-007 | Cross-user data isolation | Implemented | progress ownership only from `IUserContext.UserId`; two-learner isolation test in `LearningTests` |
@@ -55,13 +55,13 @@ Statuses follow [`checklist.manifest.json`](checklist.manifest.json);
 | CP-TEST-012 | Migration drift check in CI | Implemented | `.github/workflows/ci.yml`; verified locally 2026-12-25 |
 | CP-A11Y-001 | WCAG 2.2 AA target | Partial | automated/design-system + new-screen axe scope closed; **manual checks remain open** (see §4) |
 | CP-A11Y-002 | Keyboard navigation and visible focus | Implemented | global `:focus-visible`; skip link (first Tab → Enter focuses `#main-content`); route focus management; browser verification |
-| CP-A11Y-003 | Semantic HTML and ARIA | Implemented | native-first semantics; component + page axe tests; real Chromium axe 0 violations |
-| CP-A11Y-004 | Contrast and 44×44 touch targets | Partial | token contrast + 4F fixes; new screens pass real Chromium axe with color-contrast enabled; manual/OS checks and future target-size review remain |
-| CP-A11Y-005 | Reduced-motion support | Implemented | `prefers-reduced-motion` rule + animations disabled in indicators/button CSS |
+| CP-A11Y-003 | Semantic HTML and ARIA | Implemented | native-first semantics; component + page axe tests; real Chromium axe 0 violations (incl. 11 redesign runs; `docs/audit/2026-12-25-ui-redesign-verification.md`) |
+| CP-A11Y-004 | Contrast and 44×44 touch targets | Partial | token contrast (incl. flight-deck panels) + 4F fixes; new screens pass real Chromium axe with color-contrast enabled; manual/OS checks and future target-size review remain |
+| CP-A11Y-005 | Reduced-motion support | Implemented | `prefers-reduced-motion` rule + animations disabled in indicators/button CSS; GSAP landing motion and Three.js hero scene skipped under reduced motion (unit + real Chromium) |
 | CP-A11Y-006 | Accessible forms and dialogs | Implemented | FormField/FormError/RadioGroup/Checkbox wiring in auth + exercises; Dialog focus tests |
 | CP-A11Y-007 | Screen-reader pass | Open | **Not run** — real screen-reader pass outstanding (axe/AX tree are not a substitute) |
 | CP-A11Y-008 | Loading / empty / error states | Implemented | components + explicit loading/empty/error/success states across dashboard, curriculum, lesson, auth, profile |
-| CP-A11Y-010 | Automated a11y checks (axe) | Implemented | component/showcase/page axe tests; real Chromium 14 axe runs (10 first-slice + 4 editor follow-up; light/dark, EN/TR) 0 violations incl. color contrast |
+| CP-A11Y-010 | Automated a11y checks (axe) | Implemented | component/showcase/page axe tests; real Chromium 14 axe runs (10 first-slice + 4 editor follow-up) + 11 Flight Deck redesign runs (light/dark, EN/TR) 0 violations incl. color contrast |
 
 ## 2. M3.10 learner experience — implemented slice
 

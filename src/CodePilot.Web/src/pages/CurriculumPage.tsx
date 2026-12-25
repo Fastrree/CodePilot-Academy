@@ -60,9 +60,10 @@ export function CurriculumPage() {
 
   return (
     <Stack gap="8">
-      <div>
+      <div className={styles.pageHead}>
         {breadcrumb}
         <Stack gap="3">
+          <p className={styles.eyebrow}>{t("curriculum.deckEyebrow")}</p>
           <Heading level={1} size="2xl">
             {course.title}
           </Heading>
@@ -108,9 +109,9 @@ export function CurriculumPage() {
             >
               <Stack gap="4">
                 <Stack gap="2">
-                  <Text size="sm" tone="secondary" weight="semibold">
+                  <span className={styles.moduleTag}>
                     {t("curriculum.moduleLabel", { number: moduleIndex + 1 })}
-                  </Text>
+                  </span>
                   <Heading level={2} size="xl" id={`module-${module.slug}-title`}>
                     {module.title}
                   </Heading>
