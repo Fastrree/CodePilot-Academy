@@ -61,5 +61,36 @@
     "notFoundBody": "This lesson does not exist or is not published yet.",
     "loadErrorTitle": "We could not load this lesson",
     "loadErrorBody": "Check your connection and try again."
+  },
+  "editor": {
+    "nextValueLabel": "Next value",
+    "nextValueIdle": "Start typing to see C# suggestions here.",
+    "templatesLabel": "Templates",
+    "clearCode": "Clear",
+    "suggestionsLabel": "C# suggestions",
+    "shortcutHint": "Type for suggestions · Ctrl+Space to open · Enter/Tab to insert",
+    "kinds": {
+      "type": "Type",
+      "keyword": "Keyword",
+      "snippet": "Code snippet",
+      "method": "Method",
+      "boolean": "Boolean value",
+      "template": "Exercise template"
+    },
+    "suggestions": {
+      "string": "Text type",
+      "int": "Whole-number type",
+      "decimal": "Exact decimal type (money)",
+      "bool": "True/false type",
+      "char": "Single-character type",
+      "var": "Type inference keyword",
+      "console": "Writes a value to the console",
+      "true": "True value",
+      "false": "False value",
+      "stringVar": "String variable snippet",
+      "intVar": "Integer variable snippet",
+      "decimalVar": "Decimal variable snippet",
+      "boolVar": "Boolean variable snippet"
+    }
   }
 }

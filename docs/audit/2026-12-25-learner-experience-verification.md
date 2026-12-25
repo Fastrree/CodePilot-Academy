@@ -15,7 +15,7 @@ scaling / 200% zoom / reflow, real Windows forced-colors, real content density).
 | Backend build + tests | `dotnet test CodePilot.sln -c Release` with isolated PostgreSQL 18 (`codepilot_dev`) and .NET SDK **10.0.401** (temporary local install matching `global.json`) | **101 passed, 0 failed, 0 skipped** (92 baseline + 9 `LearningTests`) |
 | Migration drift | `dotnet ef migrations has-pending-model-changes --project src/CodePilot.Database` | clean — no pending model changes |
 | Migration apply | `dotnet ef database update --project src/CodePilot.Database` | applied (`AddLessonProgress`) on PostgreSQL |
-| Frontend tests | `npm test` (`src/CodePilot.Web`) | **230 passed, 32 files** (186 baseline + 44 new) |
+| Frontend tests | `npm test` (`src/CodePilot.Web`) | **238 passed, 33 files** (230 from the initial slice + 8 `CodeEditor` tests) |
 | Typecheck / lint | `npm run typecheck`, `npm run lint` | clean |
 | Tokens / i18n | `npm run tokens:check`, `npm run i18n:check` | 176 tokens in sync; 2 locales × 6 namespaces = 12 files OK |
 | Production build | `npm run build` | success; showcase remains dev-only |
@@ -61,6 +61,39 @@ only console messages were expected `401` responses from the initial
 `/api/v1/auth/me` probe while anonymous. Screenshots were captured locally
 (temp directory) and are not committed.
 
+## Follow-up: exercise code editor and Turkish copy (2026-12-25)
+
+After owner testing, the exercise code editor was upgraded with a
+dependency-free highlighted editor (line numbers, template toolbar, filtered
+autocomplete list, `Ctrl+Space`, Enter/Tab insert, Escape close and a live
+**Next value** box), server-owned exercise templates, and Turkish copy/
+terminology fixes across curriculum and UI.
+
+Real-browser re-verification (Chromium headless, `en-US` locale, local API +
+Vite dev server, same temporary PostgreSQL database):
+
+1. Signed in as the demo learner; opened **Variables and Data Types**.
+2. Template toolbar rendered (`String variable template`, `Number and decimal
+   template`, `Boolean template`, `Clear`); each template inserted its code.
+3. Syntax highlighting rendered 21 highlighted tokens for the inserted code.
+4. Typing `dec` opened the **C# suggestions** listbox and updated the
+   **Next value** box to `decimal` / `Exact decimal type (money)`.
+5. Enter inserted `decimal `; Tab inserted `string `; Escape closed the list;
+   `Ctrl+Space` reopened it; ArrowDown moved the active option.
+6. Inserted all three templates, clicked **Check answer**, and the static check
+   returned **Correct**.
+7. Dark theme and Turkish locale re-checked on the lesson; Turkish editor
+   labels (`Şablonlar`, `Sıradaki değer`, `C# önerileri`, `Temizle`,
+   `Yanıtı kontrol et`) and localized template labels rendered; typing `dec`
+   showed the localized `Kesin ondalık türü` description.
+8. Turkish learning path module title rendered as `İlk C# Programlarınız`.
+
+**Editor follow-up results:** 14 verification steps; **12 overflow checks (320,
+375, 768, 1440), 0 horizontal overflows**; **4 axe runs (lesson light, lesson
+dark, lesson TR, curriculum TR), 0 violations** with color contrast enabled;
+**0 page errors**; only the two expected anonymous `/api/v1/auth/me` `401`
+console messages.
+
 ## Accessibility trigger status after this slice
 
 - **M39-4F-008 (skip link):** re-open trigger fired because repeated header/nav
@@ -84,5 +117,7 @@ only console messages were expected `401` responses from the initial
   covered the design system/shell; new screens were not re-run in Firefox/WebKit
   for this slice).
 - Static code exercises check required structure; they do not compile or run C#.
+  The editor's highlighting/autocomplete is a UI aid only and does not validate
+  or execute code; validation stays on the server.
 - The verification script lives outside the repository (temporary tooling); an
   automated E2E suite in CI remains future work (`CP-TEST-006`).

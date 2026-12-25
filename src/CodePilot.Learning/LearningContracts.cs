@@ -79,9 +79,12 @@ public sealed record ExerciseResponse(
     string? Hint,
     string? StarterCode,
     IReadOnlyList<ExerciseOptionResponse>? Options,
-    IReadOnlyList<string>? RequirementLabels);
+    IReadOnlyList<string>? RequirementLabels,
+    IReadOnlyList<ExerciseTemplateResponse>? Templates);
 
 public sealed record ExerciseOptionResponse(string Id, string Text);
+
+public sealed record ExerciseTemplateResponse(string Id, string Label, string Code);
 
 public sealed record LessonProgressResponse(
     bool Completed,

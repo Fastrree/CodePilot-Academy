@@ -9,7 +9,7 @@
   "modules": [
     {
       "slug": "csharp-basics",
-      "title": "İlk C# Programların",
+      "title": "İlk C# Programlarınız",
       "description": "C#'ın değerleri nasıl sakladığını ve ifadelerin bu değerleri nasıl birleştirdiğini öğrenin. Bu dersler her programda kullanacağınız temel kelime dağarcığını kazandırır.",
       "lessons": [
         {
@@ -32,7 +32,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Değişken, bellekte bir değer saklayan adlandırılmış bir yerdir. C#'ta her değişkenin bir türü vardır. Tür, derleyiciye değişkenin ne tür bir değer tutabileceğini ve hangi işlemlerin yapılabileceğini söyler. C# statik olarak türlendirilmiş bir dil olduğu için derleyici bu kuralları programınız çalışmadan önce denetler."
+                  "text": "Değişken, bellekte bir değer saklayan adlandırılmış bir yerdir. C#'ta her değişkenin bir türü vardır. Tür, derleyiciye değişkenin ne tür bir değer tutabileceğini ve hangi işlemlerin yapılabileceğini söyler. C# statik tür sistemine sahip bir dil olduğu için derleyici bu kuralları programınız çalışmadan önce denetler."
                 },
                 {
                   "kind": "code",
@@ -52,7 +52,7 @@
                 {
                   "kind": "callout",
                   "tone": "note",
-                  "title": "C# statik olarak türlendirilmiştir",
+                  "title": "C# statik tür sistemine sahiptir",
                   "text": "Bir değişken int olarak tanımlandıysa yalnızca tam sayı tutabilir. Ona bir metin değeri atamak çalışma zamanında sürpriz değil, derleme zamanı hatasıdır."
                 }
               ]
@@ -122,7 +122,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "var anahtar sözcüğü, derleyicinin bir değişkenin türünü sağ taraftaki değerden çıkarmasını sağlar. Bu C#'ı dinamik türlü yapmaz: değişken tanımlandıktan sonra hâlâ tek ve sabit bir türe sahiptir."
+                  "text": "var anahtar sözcüğü, derleyicinin bir değişkenin türünü sağ taraftaki değerden çıkarmasını sağlar. Bu, C#'ı dinamik türlü yapmaz: değişken tanımlandıktan sonra hâlâ tek ve sabit bir türe sahiptir."
                 },
                 {
                   "kind": "code",
@@ -227,6 +227,23 @@
                   "pattern": "\\bbool\\s+isEnrolled\\s*=\\s*(true|false)\\s*;"
                 }
               ],
+              "templates": [
+                {
+                  "id": "string-template",
+                  "label": "Metin değişkeni şablonu",
+                  "code": "string studentName = \"Ada\";"
+                },
+                {
+                  "id": "number-template",
+                  "label": "Sayı ve ondalık şablonu",
+                  "code": "int age = 25;\ndecimal tuition = 149.90m;"
+                },
+                {
+                  "id": "bool-template",
+                  "label": "Mantıksal değer şablonu",
+                  "code": "bool isEnrolled = true;"
+                }
+              ],
               "correctFeedback": "Dört tanımlamanın tümü doğru. Açık türler kullandınız ve decimal için m son ekini eklediniz.",
               "incorrectFeedback": "Bazı tanımlamalar hâlâ eksik veya yanlış biçimde. Aşağıdaki gereksinimleri kontrol edin.",
               "explanation": "Her değişken bir tür, ad, atama ve noktalı virgülle biten bir değeri birleştirir. decimal sabitleri için m son eki zorunludur."
@@ -302,7 +319,7 @@
                 {
                   "kind": "code",
                   "language": "csharp",
-                  "caption": "Bool ifadeleri birleştirmek",
+                  "caption": "Bool ifadelerini birleştirmek",
                   "code": "bool isEnrolled = true;\nint completedLessons = 3;\nbool canContinue = isEnrolled && completedLessons > 0;"
                 }
               ]
@@ -440,6 +457,23 @@
                   "pattern": "\\*\\s*100(\\.0+)?m"
                 }
               ],
+              "templates": [
+                {
+                  "id": "decimal-template",
+                  "label": "Ondalık değişken iskeleti",
+                  "code": "decimal progress = 0m;"
+                },
+                {
+                  "id": "percent-template",
+                  "label": "Yüzde hesaplama rehberi",
+                  "code": "// progress = (decimal)completedLessons / totalLessons * 100m;"
+                },
+                {
+                  "id": "console-template",
+                  "label": "Sonucu yazdır",
+                  "code": "Console.WriteLine(progress);"
+                }
+              ],
               "correctFeedback": "Doğru. Bölmeden önce decimal'e dönüştürmek kesirli sonucu korur ve 100m hesaplamayı decimal içinde tutar.",
               "incorrectFeedback": "İfade yakın, ancak bazı gerekli parçalar eksik. Aşağıdaki gereksinimleri kontrol edin.",
               "explanation": "decimal progress = (decimal)completedLessons / totalLessons * 100m; 8 dersten 3'ü için 37.5 üretir. Bölmeden önce dönüştürmek tam sayı kesilmesini önler."
@@ -470,14 +504,14 @@
         },
         {
           "slug": "loops",
-          "title": "Döngüler: for ve while ile Tekrar",
+          "title": "Döngüler: for ve while ile Tekrarlama",
           "summary": "Bir kod bloğunu bilinen sayıda veya bir koşul değişene kadar tekrarlayın ve sonsuz döngülerden kaçının.",
           "estimatedMinutes": 30,
           "status": "coming-soon",
           "objectives": [
             "Yineleme sayısı biliniyorsa for döngülerini kullanın.",
             "Tekrar bir koşula bağlıysa while ve do/while döngülerini kullanın.",
-            "Döngüden güvenle çıkın ve bir eksik/fazla hatalarından kaçının."
+            "Döngüden güvenle çıkın ve bir eksik/fazla hatasından kaçının."
           ],
           "sections": [],
           "commonMistakes": [],

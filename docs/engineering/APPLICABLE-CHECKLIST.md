@@ -48,8 +48,8 @@ Statuses follow [`checklist.manifest.json`](checklist.manifest.json);
 | CP-ASMT-004 | Explanations and plausible distractors | Partial | first two lessons include explanations/distractors; full question bank later |
 | CP-TEST-003 | Backend integration tests (real PostgreSQL) | Implemented | `DatabaseIntegrationTests.cs`, `LearningTests.cs`; 101 backend tests passed locally |
 | CP-TEST-004 | API and authorization tests | Implemented | `AuthorizationTests`, `AuthorizationPolicyTests`, `UserContextTests`, `LearningTests` (401/403/CSRF/isolation) |
-| CP-TEST-005 | Frontend component tests | Implemented | **230 tests across 32 files** (Vitest + Testing Library; verified 2026-12-25) |
-| CP-TEST-006 | Frontend E2E tests (critical flows) | Partial | real-browser Chromium verification 2026-12-25 (25 steps, 75 overflow checks, 10 axe runs); automated E2E suite not yet in CI |
+| CP-TEST-005 | Frontend component tests | Implemented | **238 tests across 33 files** (Vitest + Testing Library; verified 2026-12-25) |
+| CP-TEST-006 | Frontend E2E tests (critical flows) | Partial | real-browser Chromium verification 2026-12-25 (25 steps + 14 editor follow-up steps; 75 + 12 overflow checks; 10 + 4 axe runs); automated E2E suite not yet in CI |
 | CP-TEST-009 | Content-validation tests | Implemented | catalog structure/parity/published-invariants test in `LearningTests` |
 | CP-TEST-011 | CI build/test gates | Implemented | `.github/workflows/ci.yml` |
 | CP-TEST-012 | Migration drift check in CI | Implemented | `.github/workflows/ci.yml`; verified locally 2026-12-25 |
@@ -61,7 +61,7 @@ Statuses follow [`checklist.manifest.json`](checklist.manifest.json);
 | CP-A11Y-006 | Accessible forms and dialogs | Implemented | FormField/FormError/RadioGroup/Checkbox wiring in auth + exercises; Dialog focus tests |
 | CP-A11Y-007 | Screen-reader pass | Open | **Not run** — real screen-reader pass outstanding (axe/AX tree are not a substitute) |
 | CP-A11Y-008 | Loading / empty / error states | Implemented | components + explicit loading/empty/error/success states across dashboard, curriculum, lesson, auth, profile |
-| CP-A11Y-010 | Automated a11y checks (axe) | Implemented | component/showcase/page axe tests; real Chromium 10 axe runs (light/dark, EN/TR) 0 violations incl. color contrast |
+| CP-A11Y-010 | Automated a11y checks (axe) | Implemented | component/showcase/page axe tests; real Chromium 14 axe runs (10 first-slice + 4 editor follow-up; light/dark, EN/TR) 0 violations incl. color contrast |
 
 ## 2. M3.10 learner experience — implemented slice
 
@@ -80,9 +80,14 @@ Verification record:
   `AuthProvider`; landing, login, register, verify-email (resend), forgot/reset
   password; learner shell with skip link + static responsive header + account
   menu; dashboard, learning path, lesson page with exercises, profile/not-found.
+  Exercise **code editor** (`CodeEditor`): highlighted overlay, line numbers,
+  template toolbar, filtered C# autocomplete (`Ctrl+Space`, arrows, Enter/Tab,
+  Escape) and live **Next value** box.
 - **Content:** two complete original C# lessons in EN + TR (objectives, 5
   sections each, code examples, tables, callouts, common mistakes, 2 exercises
-  each with explanations); coming-soon lessons ship metadata only.
+  each with explanations); localized `templates` on code exercises validated by
+  `LearningCatalog`; Turkish copy reviewed and corrected after owner testing;
+  coming-soon lessons ship metadata only.
 - **Security:** identity only from validated cookie claims; learner role exact
   policy; progress filtered by user id; answer keys/patterns never sent to the
   client; mutations require antiforgery token.

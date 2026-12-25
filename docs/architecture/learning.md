@@ -36,8 +36,13 @@ ADR-0010 (authorization), ADR-0011 (design system), `docs/architecture/api.md`,
 - Each published lesson contains: `objectives`, `sections` (`paragraph`, `code`,
   `list`, `callout`, `table` blocks), `commonMistakes` (`mistake`, `why`, `fix`),
   `exercises` (`single-choice` with options + server-only answer key, or `code`
-  with starter code + requirement patterns + labels) and localized feedback/
-  explanation.
+  with starter code + requirement patterns + labels + optional `templates`) and
+  localized feedback/explanation.
+- **Exercise templates:** each template has `id`, a localized `label` and a C#
+  `code` block. Labels follow the locale; the code block is identical across EN
+  and TR. `LearningCatalog` validates template ids/labels/code and EN/TR parity
+  at startup. Templates are editor insertion aids only — they are not answers
+  and do not bypass the static requirement checks.
 - **Server-only fields:** `answerKey`, `correctFeedback`, `incorrectFeedback`,
   `explanation` (until checked) and regex `pattern` are never sent by the lesson
   endpoint. Lesson detail returns only `requirementLabels` for code exercises.
@@ -111,14 +116,31 @@ inheritance from administrator/editor). Mutations require `X-CSRF-TOKEN`.
   complete states), learning path (modules/lessons, status badges, coming soon),
   lesson (objectives, blocks, common mistakes, exercises, completion, next
   lesson), profile (account + learning summary + sign out), not found.
+- **Exercise code editor (`CodeEditor`):** dependency-free component
+  (`src/learning/CodeEditor.tsx`) wrapping a native `<textarea>`:
+  - syntax-highlighted overlay (strings, comments, numbers, keywords, types,
+    methods/identifiers, punctuation) with scroll-synchronized highlight layer,
+    line-number gutter and monospace grid;
+  - template toolbar that inserts the exercise's server-provided templates at the
+    caret with proper newline handling, plus a Clear button;
+  - filtered autocomplete `listbox` for C# keywords/types/snippets and exercise
+    templates; opens while typing an identifier or with `Ctrl+Space`; Arrow
+    Up/Down move the active option, Enter/Tab insert, Escape closes;
+  - live `role="status"` **Next value** box above the editor previewing the
+    active suggestion (insertable code + localized description) or the exercise
+    hint when idle;
+  - focus stays in the textarea; the editor is an input aid only and server-side
+    static checks remain authoritative.
 - **i18n:** `auth` and `learning` namespaces added (EN + TR, 12 locale files);
   all UI strings go through i18next; lesson content is localized by the API.
   `npm run i18n:check` validates all 6 namespaces × 2 locales.
 - **Accessibility:** skip link (M39-4F-008 trigger fired and handled), page-level
-  axe tests (jsdom) and real Chromium axe (10 checks, 0 violations including
-  color contrast), keyboard-tested skip link focus, 320–1440 responsive checks
-  with 0 horizontal overflow. Manual screen-reader/OS-setting checks remain open
-  (see `docs/audit/2026-12-24-m39-4f-a11y-audit.md` §E).
+  axe tests (jsdom) and real Chromium axe (first-slice 10 checks + editor
+  follow-up 4 checks, 0 violations including color contrast), keyboard-tested
+  skip link focus, 320–1440 responsive checks with 0 horizontal overflow
+  (first-slice 75 checks + editor follow-up 12 checks). Manual
+  screen-reader/OS-setting checks remain open (see
+  `docs/audit/2026-12-24-m39-4f-a11y-audit.md` §E).
 
 ## Known limits
 

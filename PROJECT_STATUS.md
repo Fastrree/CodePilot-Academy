@@ -43,6 +43,9 @@ Verification record:
   - `LearningService`: localized curriculum/lesson DTOs (answer keys/patterns
     never exposed), per-user progress from `IUserContext.UserId`, idempotent
     view/completion, static single-choice + code requirement checks.
+  - Curriculum code exercises carry localized `templates` (id, label, code);
+    `LearningCatalog` validates template ids/labels/code and EN/TR code parity;
+    templates are editor insertion aids only and never replace static checks.
   - Endpoints under `/api/v1/learning` with `LearnerAccess` policy and
     antiforgery-protected mutations: `GET /curriculum`, `GET /lessons/{slug}`,
     `POST /lessons/{slug}/view`, `PUT /lessons/{slug}/completion`,
@@ -62,11 +65,18 @@ Verification record:
     learning path (modules/lessons, statuses, coming soon), lesson (objectives,
     blocks, code/tables/callouts, common mistakes, exercises, completion, next
     lesson), profile, not found.
+  - Exercise **code editor** (`CodeEditor`): dependency-free highlighted editor
+    with line numbers, template toolbar, filtered C# autocomplete listbox
+    (`Ctrl+Space`, arrows, Enter/Tab, Escape) and a live **Next value** status
+    box; static server checks remain authoritative.
   - i18n: `auth` + `learning` namespaces added (6 namespaces × EN/TR = 12 files);
-    all UI strings localized; lesson content localized by the backend.
+    all UI strings localized; lesson content localized by the backend. Turkish
+    curriculum/UI copy reviewed and corrected after owner testing (natural
+    terminology, `Alıştırmalar`, `Yanıtı kontrol et`, grammar fixes).
   - Accessibility: M39-4F-008 trigger fired → skip link implemented and keyboard
     tested; M39-4F-009 still N/A (static header); page axe tests + real Chromium
-    axe 10 runs 0 violations; 75 overflow checks 0 failures.
+    axe (10 first-slice runs + 4 editor follow-up runs, 0 violations); 75 + 12
+    overflow checks, 0 failures.
 - **Static-check honesty:** code exercises are checked structurally; **no C# is
   compiled or executed**; the UI states this explicitly. Real execution remains
   the isolated execution milestone (ADR-0004).
@@ -96,12 +106,12 @@ Verification record:
 | `npm run lint` | clean |
 | `npm run tokens:check` | in sync (**176 tokens**) |
 | `npm run i18n:check` | OK — 2 locales × 6 namespaces = 12 files |
-| `npm test` (frontend) | **230 passed, 32 files** — verified 2026-12-25 |
+| `npm test` (frontend) | **238 passed, 33 files** (230 first slice + 8 `CodeEditor`) — verified 2026-12-25 |
 | `npm run build` | success; no showcase code in production bundle |
-| Real-browser Chromium verification (local API + Vite) | 25 steps; **75 overflow checks, 0 failures**; **10 axe runs, 0 violations** (color contrast enabled); 0 page errors |
+| Real-browser Chromium verification (local API + Vite) | first slice: 25 steps, 75 overflow checks 0 failures, 10 axe runs 0 violations; editor follow-up: 14 steps, 12 overflow checks 0 failures, 4 axe runs 0 violations; 0 page errors |
 | repo checks (links / checklist / config / architecture) | all OK |
 
-> Scope rule: frontend counts (230 tests / 32 files) and backend counts (101
+> Scope rule: frontend counts (238 tests / 33 files) and backend counts (101
 > tests) are separate suites and are never combined.
 >
 > Environment note (2026-12-25): this machine's installed .NET SDKs did not

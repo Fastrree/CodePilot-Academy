@@ -149,6 +149,9 @@ public sealed class LearningService(
                     .ToList(),
                 exercise.Requirements?
                     .Select(requirement => requirement.Label)
+                    .ToList(),
+                exercise.Templates?
+                    .Select(template => new ExerciseTemplateResponse(template.Id, template.Label, template.Code))
                     .ToList()))
             .ToList();
 

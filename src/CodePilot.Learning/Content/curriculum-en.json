@@ -227,6 +227,23 @@
                   "pattern": "\\bbool\\s+isEnrolled\\s*=\\s*(true|false)\\s*;"
                 }
               ],
+              "templates": [
+                {
+                  "id": "string-template",
+                  "label": "String variable template",
+                  "code": "string studentName = \"Ada\";"
+                },
+                {
+                  "id": "number-template",
+                  "label": "Number and decimal template",
+                  "code": "int age = 25;\ndecimal tuition = 149.90m;"
+                },
+                {
+                  "id": "bool-template",
+                  "label": "Boolean template",
+                  "code": "bool isEnrolled = true;"
+                }
+              ],
               "correctFeedback": "All four declarations are correct. You chose explicit types and used the m suffix for decimal.",
               "incorrectFeedback": "Some declarations are still missing or use the wrong shape. Check the requirements below.",
               "explanation": "Each variable combines a type, a name, an assignment and a value ending with a semicolon. The m suffix is required for decimal literals."
@@ -438,6 +455,23 @@
                   "id": "percent",
                   "label": "Multiplication by 100m",
                   "pattern": "\\*\\s*100(\\.0+)?m"
+                }
+              ],
+              "templates": [
+                {
+                  "id": "decimal-template",
+                  "label": "Decimal variable skeleton",
+                  "code": "decimal progress = 0m;"
+                },
+                {
+                  "id": "percent-template",
+                  "label": "Percent calculation guide",
+                  "code": "// progress = (decimal)completedLessons / totalLessons * 100m;"
+                },
+                {
+                  "id": "console-template",
+                  "label": "Print the result",
+                  "code": "Console.WriteLine(progress);"
                 }
               ],
               "correctFeedback": "Correct. Casting to decimal before dividing preserves the fractional result, and 100m keeps the calculation in decimal.",

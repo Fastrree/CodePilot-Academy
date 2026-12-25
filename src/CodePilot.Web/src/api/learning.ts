@@ -70,6 +70,12 @@ export interface ExerciseOption {
   text: string;
 }
 
+export interface ExerciseTemplate {
+  id: string;
+  label: string;
+  code: string;
+}
+
 export interface Exercise {
   id: string;
   kind: string;
@@ -79,6 +85,7 @@ export interface Exercise {
   starterCode: string | null;
   options: ExerciseOption[] | null;
   requirementLabels: string[] | null;
+  templates: ExerciseTemplate[] | null;
 }
 
 export interface LessonProgress {

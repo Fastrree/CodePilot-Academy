@@ -113,11 +113,16 @@ public sealed class LearningTests : IClassFixture<AuthDatabaseFixture>
         var secondExercise = root.GetProperty("exercises")[1];
         Assert.Equal("code", secondExercise.GetProperty("kind").GetString());
         Assert.Equal(4, secondExercise.GetProperty("requirementLabels").GetArrayLength());
+        var templates = secondExercise.GetProperty("templates");
+        Assert.Equal(3, templates.GetArrayLength());
+        Assert.Equal("string-template", templates[0].GetProperty("id").GetString());
+        Assert.Equal("String variable template", templates[0].GetProperty("label").GetString());
+        Assert.Contains("studentName", templates[0].GetProperty("code").GetString());
         Assert.Equal("operators-and-expressions", root.GetProperty("nextLesson").GetProperty("slug").GetString());
 
         using var turkish = await GetJsonAsync(client, VariablesLessonUrl, "tr");
         Assert.Equal("Değişkenler ve Veri Türleri", turkish.RootElement.GetProperty("title").GetString());
-        Assert.Equal("İlk C# Programların", turkish.RootElement.GetProperty("moduleTitle").GetString());
+        Assert.Equal("İlk C# Programlarınız", turkish.RootElement.GetProperty("moduleTitle").GetString());
 
         var comingSoon = await client.GetAsync("/api/v1/learning/lessons/conditionals");
         Assert.Equal(HttpStatusCode.NotFound, comingSoon.StatusCode);

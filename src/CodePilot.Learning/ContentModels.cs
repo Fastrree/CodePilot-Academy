@@ -87,6 +87,14 @@ public sealed class ExerciseDocument
     public string IncorrectFeedback { get; init; } = string.Empty;
     public string? Explanation { get; init; }
     public List<ExerciseRequirement>? Requirements { get; init; }
+    public List<ExerciseTemplate>? Templates { get; init; }
+}
+
+public sealed class ExerciseTemplate
+{
+    public string Id { get; init; } = string.Empty;
+    public string Label { get; init; } = string.Empty;
+    public string Code { get; init; } = string.Empty;
 }
 
 public sealed class ExerciseOption

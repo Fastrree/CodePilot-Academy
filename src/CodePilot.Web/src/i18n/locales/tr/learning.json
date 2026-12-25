@@ -29,12 +29,12 @@
     "mistakeLabel": "Hata",
     "whyLabel": "Neden hatalı",
     "fixLabel": "Nasıl düzeltilir",
-    "exercisesTitle": "Pratik",
+    "exercisesTitle": "Alıştırmalar",
     "exercisesIntro": "Anladığınızı kontrol edin. Bu alıştırmalar statik cevap denetimi kullanır — kodunuz henüz çalıştırılmaz.",
     "exerciseChoiceHint": "Bir cevap seçin.",
     "exerciseCodeLabel": "Kodunuz",
     "exerciseCodeHint": "C# kodu yazın. Çalıştırılmadan önce gerekli parçalar açısından denetlenir.",
-    "checkAnswer": "Cevabı kontrol et",
+    "checkAnswer": "Yanıtı kontrol et",
     "checking": "Kontrol ediliyor…",
     "tryAgain": "Tekrar dene",
     "exerciseChooseAnswer": "Kontrol etmeden önce bir cevap seçin.",
@@ -61,5 +61,36 @@
     "notFoundBody": "Bu ders mevcut değil veya henüz yayınlanmadı.",
     "loadErrorTitle": "Bu ders yüklenemedi",
     "loadErrorBody": "Bağlantınızı kontrol edip tekrar deneyin."
+  },
+  "editor": {
+    "nextValueLabel": "Sıradaki değer",
+    "nextValueIdle": "C# önerilerini burada görmek için yazmaya başlayın.",
+    "templatesLabel": "Şablonlar",
+    "clearCode": "Temizle",
+    "suggestionsLabel": "C# önerileri",
+    "shortcutHint": "Öneriler için yazın · Açmak için Ctrl+Space · Eklemek için Enter/Tab",
+    "kinds": {
+      "type": "Tür",
+      "keyword": "Anahtar sözcük",
+      "snippet": "Kod parçası",
+      "method": "Yöntem",
+      "boolean": "Mantıksal değer",
+      "template": "Alıştırma şablonu"
+    },
+    "suggestions": {
+      "string": "Metin türü",
+      "int": "Tam sayı türü",
+      "decimal": "Kesin ondalık türü (para)",
+      "bool": "Doğru/yanlış türü",
+      "char": "Tek karakter türü",
+      "var": "Tür çıkarımı anahtar sözcüğü",
+      "console": "Bir değeri konsola yazdırır",
+      "true": "Doğru değeri",
+      "false": "Yanlış değeri",
+      "stringVar": "Metin değişkeni kod parçası",
+      "intVar": "Tam sayı değişkeni kod parçası",
+      "decimalVar": "Ondalık değişken kod parçası",
+      "boolVar": "Mantıksal değişken kod parçası"
+    }
   }
 }

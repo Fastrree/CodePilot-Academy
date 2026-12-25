@@ -262,12 +262,25 @@ public sealed class LearningCatalog : ILearningCatalog
                 Require(!string.IsNullOrWhiteSpace(exercise.AnswerKey) && optionIds.Contains(exercise.AnswerKey, StringComparer.Ordinal),
                     $"{prefix} answerKey must match an option id", locale);
                 Require(exercise.Requirements is null or { Count: 0 }, $"{prefix} single-choice cannot have requirements", locale);
+                Require(exercise.Templates is null or { Count: 0 }, $"{prefix} single-choice cannot have templates", locale);
                 break;
 
             case "code":
                 Require(exercise.Options is null or { Count: 0 }, $"{prefix} code exercise cannot have options", locale);
                 Require(string.IsNullOrWhiteSpace(exercise.AnswerKey), $"{prefix} code exercise uses requirements, not answerKey", locale);
                 Require(exercise.Requirements is { Count: > 0 }, $"{prefix} needs requirements", locale);
+                if (exercise.Templates is { Count: > 0 })
+                {
+                    var templateIds = exercise.Templates.Select(template => template.Id).ToList();
+                    Require(templateIds.All(id => !string.IsNullOrWhiteSpace(id)) &&
+                            templateIds.Distinct(StringComparer.Ordinal).Count() == templateIds.Count,
+                        $"{prefix} template ids must be unique and non-empty", locale);
+                    foreach (var template in exercise.Templates)
+                    {
+                        Require(!string.IsNullOrWhiteSpace(template.Label), $"{prefix} template '{template.Id}' label is required", locale);
+                        Require(!string.IsNullOrWhiteSpace(template.Code), $"{prefix} template '{template.Id}' code is required", locale);
+                    }
+                }
                 var requirementIds = exercise.Requirements!.Select(requirement => requirement.Id).ToList();
                 Require(requirementIds.All(id => !string.IsNullOrWhiteSpace(id)) &&
                         requirementIds.Distinct(StringComparer.Ordinal).Count() == requirementIds.Count,
@@ -369,6 +382,16 @@ public sealed class LearningCatalog : ILearningCatalog
                         var trRequirement = trExercise.Requirements![requirementIndex];
                         Require(enRequirement.Id == trRequirement.Id, $"requirement id differs for '{enExercise.Id}' index {requirementIndex}");
                         Require(enRequirement.Pattern == trRequirement.Pattern, $"requirement pattern differs for '{enExercise.Id}' requirement '{enRequirement.Id}'");
+                    }
+
+                    Require((enExercise.Templates?.Count ?? 0) == (trExercise.Templates?.Count ?? 0),
+                        $"exercise templates differ for '{enExercise.Id}'");
+                    for (var templateIndex = 0; templateIndex < (enExercise.Templates?.Count ?? 0); templateIndex++)
+                    {
+                        var enTemplate = enExercise.Templates![templateIndex];
+                        var trTemplate = trExercise.Templates![templateIndex];
+                        Require(enTemplate.Id == trTemplate.Id, $"template id differs for '{enExercise.Id}' index {templateIndex}");
+                        Require(enTemplate.Code == trTemplate.Code, $"template code differs for '{enExercise.Id}' template '{enTemplate.Id}'");
                     }
                 }
             }

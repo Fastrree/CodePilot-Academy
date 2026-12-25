@@ -130,6 +130,7 @@ export const lessonFixture: LessonDetail = {
         { id: "decimal", text: "decimal" },
       ],
       requirementLabels: null,
+      templates: null,
     },
     {
       id: "declare-profile-variables",
@@ -140,6 +141,10 @@ export const lessonFixture: LessonDetail = {
       starterCode: "// Declare the four variables.\n",
       options: null,
       requirementLabels: ["A string named studentName", "A decimal named tuition"],
+      templates: [
+        { id: "string-template", label: "String variable template", code: 'string studentName = "Ada";' },
+        { id: "number-template", label: "Number and decimal template", code: "int age = 25;\ndecimal tuition = 149.90m;" },
+      ],
     },
   ],
   progress: { completed: false, completedAtUtc: null, lastViewedAtUtc: null },

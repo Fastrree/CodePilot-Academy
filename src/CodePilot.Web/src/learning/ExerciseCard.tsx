@@ -2,7 +2,8 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "../api/client";
 import { checkExercise, type Exercise, type ExerciseCheckResult } from "../api/learning";
-import { Alert, Badge, Button, FormField, Heading, RadioGroup, Stack, Text, Textarea } from "../components";
+import { Alert, Badge, Button, FormField, Heading, RadioGroup, Stack, Text } from "../components";
+import { CodeEditor } from "./CodeEditor";
 import styles from "./ExerciseCard.module.css";
 
 export interface ExerciseCardProps {
@@ -87,21 +88,13 @@ export function ExerciseCard({ lessonSlug, exercise, locale }: ExerciseCardProps
                 </div>
               ) : null}
               <FormField label={t("lesson.exerciseCodeLabel")} hint={t("lesson.exerciseCodeHint")}>
-                <Textarea
+                <CodeEditor
                   value={code}
-                  onChange={(event) => setCode(event.target.value)}
-                  rows={8}
-                  spellCheck={false}
-                  autoCapitalize="off"
-                  autoCorrect="off"
-                  className={styles.codeInput}
+                  onChange={setCode}
+                  templates={exercise.templates ?? []}
+                  hint={exercise.hint ?? undefined}
                 />
               </FormField>
-              {exercise.hint ? (
-                <Text size="sm" tone="secondary">
-                  {exercise.hint}
-                </Text>
-              ) : null}
             </Stack>
           )}
 
