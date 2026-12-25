@@ -2,7 +2,8 @@
 
 **Last updated:** 2026-12-25
 **Related:** ADR-0005 (i18n/brand/theming), ADR-0011 (design system), ADR-0013
-(Flight Deck identity, motion, graphics), ADR-0006 (solution layout),
+(Flight Deck identity, motion, graphics), ADR-0014 (Flight Deck v2 interactive
+upgrade), ADR-0006 (solution layout),
 `docs/architecture/overview.md`, `docs/product/non-functional-requirements.md`
 
 The design system is the visual and technical foundation every future CodePilot
@@ -49,14 +50,14 @@ defaults, focus-visible styling and the reduced-motion rule.
 
 Source: `src/design-tokens/tokens.ts`. Generator:
 `scripts/generate-css-tokens.mjs` → `src/design-tokens/tokens.generated.css`
-(202 tokens). The generated file is deterministic; `npm run tokens:check` fails on
+(207 tokens, ADR-0014). The generated file is deterministic; `npm run tokens:check` fails on
 any drift and runs in CI. **Never edit the generated CSS by hand.**
 
 | Category | Tokens |
 |---|---|
 | Color (semantic, per theme) | `color-bg`, `color-surface`, `color-surface-elevated`, `color-surface-sunken`, `color-text`, `color-text-secondary`, `color-text-muted`, `color-text-inverse`, `color-border`, `color-border-strong`, `color-control-border`, `color-primary(-hover/-active/-contrast/-subtle)`, `color-accent`, `color-accent-soft`, `color-success/-warning/-danger/-info` (+ `-bg`, `-border`), `color-danger-strong`, `color-focus`, `color-overlay`, `color-selection-bg`, `color-skeleton(-highlight)` |
-| Brand + Flight Deck (theme-independent) | `color-brand-navy`, `color-brand-blue`, `color-brand-sky`, `color-flight-bg`, `color-flight-bg-deep`, `color-flight-surface`, `color-flight-surface-raised`, `color-flight-border(-strong)`, `color-flight-text(-secondary/-muted)`, `color-flight-accent(-strong)`, `color-flight-on-accent`, `color-flight-chip`, `color-flight-grid`, `color-flight-glow`, `color-flight-shadow`, `color-flight-code-{keyword,string,number,fn}` |
-| Typography | `font-display`, `font-sans`, `font-mono`, `font-size-xs…5xl`, `font-size-hero` (`clamp(2.35rem, 4.6vw, 4rem)`), `font-weight-regular…bold`, `line-height-tight…relaxed`, `letter-spacing-tight/display/normal/wide/caps`, `heading-1…6-{size,line-height,weight,letter-spacing}`, `code-size` |
+| Brand + Flight Deck (theme-independent) | `color-brand-navy`, `color-brand-blue`, `color-brand-sky`, `color-flight-bg`, `color-flight-bg-deep`, `color-flight-surface`, `color-flight-surface-raised`, `color-flight-border(-strong)`, `color-flight-text(-secondary/-muted)`, `color-flight-accent(-strong)`, `color-flight-on-accent`, `color-flight-chip`, `color-flight-grid(-strong)`, `color-flight-glow(-soft)`, `color-flight-glass(-strong)`, `color-flight-shadow`, `color-flight-code-{keyword,string,number,fn}` |
+| Typography | `font-display`, `font-sans`, `font-mono`, `font-size-xs…5xl`, `font-size-hero` (`clamp(2.6rem, 5.6vw, 5rem)`), `font-size-mega` (`clamp(2.75rem, 9vw, 7rem)`), `font-weight-regular…bold`, `line-height-tight…relaxed`, `letter-spacing-tight/display/normal/wide/caps`, `heading-1…6-{size,line-height,weight,letter-spacing}`, `code-size` |
 | Spacing | `space-0,1,2,3,4,5,6,8,10,12,16,20,24` (4px base) |
 | Radius | `radius-none,sm,md,lg,xl,2xl,full` |
 | Shadow | `shadow-xs,sm,md,lg` |
@@ -85,15 +86,40 @@ on them must use flight tokens rather than theme-dependent semantic colors.
 `tokens.contrast.test.ts` asserts every flight text/code token on every flight
 surface and button text on both accent colors ≥ 4.5:1.
 
-**Motion and Three.js (ADR-0013).** Landing choreography uses dynamically
-imported `gsap` + `ScrollTrigger` only when reduced motion is not requested;
-below-the-fold content is visible by default and revealed on entry, and all
-tweens live in `gsap.context` cleanup. The landing hero includes one decorative
-Three.js compass scene (`src/pages/landing/HeroCompass.tsx`): lazy-loaded,
-skipped for reduced motion, paused off-screen/hidden-tab, fully disposed on
-unmount, and silently replaced by CSS rings when WebGL is unavailable. The
-scene never carries content and is hidden from assistive technology. Headers
-remain static (no sticky/fixed product header).
+**Motion and Three.js (ADR-0013, extended by ADR-0014).** Landing choreography
+uses dynamically imported `gsap` + `ScrollTrigger` only when reduced motion is
+not requested; below-the-fold content is visible by default and revealed on
+entry, and all tweens (including the optional scrub drift/rotation on the dark
+manifesto band) live in `gsap.context` cleanup. The landing hero includes one
+decorative Three.js scene (`src/pages/landing/HeroCompass.tsx`): a wireframe
+globe with vertex dots, inner icosahedron/octahedron core, glow sprite, three
+orbit rings with satellites, pulsing data arcs, starfield and pointer parallax.
+It stays lazy-loaded, skipped for reduced motion, paused off-screen/hidden-tab,
+fully disposed on unmount, and silently replaced by CSS rings when WebGL is
+unavailable. The scene never carries content and is hidden from assistive
+technology. Headers remain static (no sticky/fixed product header).
+
+**Flight Deck v2 interactive patterns (ADR-0014).**
+
+- `src/pages/landing/HeroDeck.tsx` — WAI-ARIA tab set (Flight plan / Editor /
+  Check; arrow keys, Home/End; panels stay mounted with `hidden`). Auto-rotation
+  starts only when motion is allowed, pauses on hover/focus, has an explicit
+  44×44 px pause/play toggle (WCAG 2.2.2) and stops once a tab is chosen.
+  Pointer tilt/spotlight is CSS-variable driven and skipped for reduced motion
+  and coarse pointers.
+- `src/pages/landing/BentoVisuals.tsx` — decorative `aria-hidden` vignettes for
+  the asymmetric bento feature cards; the former moving token strip is now a
+  static list (no auto-moving marquee).
+- `src/pages/landing/StepsShowcase.tsx` — sticky dark lesson console driven by
+  an `IntersectionObserver` on a 1px pixel scan line; all step copy stays
+  visible in the DOM without the observer.
+- `src/pages/auth/AuthCard.tsx` — shared split-screen shell: form on the left
+  (single `h1`, unchanged labels/links) and an "Inside the cockpit" dark panel
+  on the right, stacking below the form at ≤900 px.
+- Dashboards reuse the same flight panels, orbit decoration and mono instrument
+  labels; test-asserted headings/text are unchanged.
+- Copy avoids glyphs missing from the latin font subsets (for example `→`);
+  inline SVG icons and `·` are used instead.
 
 Breakpoints (`design-tokens/index.ts`): mobile 320, sm 480, tablet 768, desktop
 1024, wide 1440. CSS media queries cannot use `var()`, so component styles use the
@@ -158,8 +184,11 @@ Target: **WCAG 2.2 AA**. Verified in this milestone:
   DropdownMenu and Dialog; `:focus-visible` ring defined globally.
 - **Dialog:** focus moves in, Tab/Shift+Tab trap, Escape closes, focus returns to
   the trigger, body scroll locks.
-- **Reduced motion:** global `prefers-reduced-motion` rule disables animation and
-  transitions.
+- **Reduced motion and pause controls:** global `prefers-reduced-motion` rule
+  disables animation and transitions; GSAP, the Three.js hero scene and hero
+  deck auto-rotation are skipped/off under reduced motion, and the auto-rotating
+  hero preview has an explicit pause/play control (WCAG 2.2.2). No new infinite
+  decorative animation was added in v2.
 - **Semantic HTML first:** `button`, `label`, `fieldset/legend`, `nav`, `ol`, `hr`,
   `role=switch` on a native checkbox — ARIA is used only where needed.
 
@@ -211,8 +240,11 @@ in Chromium; the M39-4F audit added multi-engine measurements (see
 The Flight Deck redesign was re-checked in real Chromium at the same widths:
 40 overflow checks across landing (EN/TR), login, dashboard, curriculum (EN/TR),
 lesson and profile with 0 failures, plus 11 axe runs with 0 violations and a
-reduced-motion pass. Evidence:
-[`../audit/2026-12-25-ui-redesign-verification.md`](../audit/2026-12-25-ui-redesign-verification.md).
+reduced-motion pass. The v2 interactive upgrade repeated the same browser matrix
+plus hero-deck tab/keyboard rotation and steps-scroll checks (18 steps, 0
+failures, 0 axe violations). Evidence:
+[`../audit/2026-12-25-ui-redesign-verification.md`](../audit/2026-12-25-ui-redesign-verification.md),
+[`../audit/2026-12-25-ui-redesign-v2-verification.md`](../audit/2026-12-25-ui-redesign-v2-verification.md).
 
 ## 8. Showcase (development only)
 
@@ -227,9 +259,10 @@ bundle contains **no** showcase code (verified by inspecting `dist/`).
 
 ## 9. Testing
 
-- `npm test` — Vitest + Testing Library; **245 frontend tests across 34 files**
+- `npm test` — Vitest + Testing Library; **248 frontend tests across 34 files**
   (behavior, keyboard, dialog focus, theme, contrast, axe, i18n, landing
-  motion/scene fallback) — verified 2026-12-25.
+  motion/scene fallback, hero deck tabs/rotation controls, auth showcase) —
+  verified 2026-12-25.
 - Backend tests are a separate xUnit suite (see `PROJECT_STATUS.md`); frontend and
   backend counts are never combined into one total.
 - Dev-only test tooling: `axe-core` and `@testing-library/user-event` are

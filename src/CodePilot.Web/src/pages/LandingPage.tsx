@@ -1,29 +1,62 @@
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useDocumentTitle } from "../app/useDocumentTitle";
 import { useAuth } from "../auth/AuthProvider";
 import { Container, Heading, Text } from "../components";
 import { Link } from "../router";
-import { HeroCompass } from "./landing/HeroCompass";
 import {
+  LanguageVisual,
+  PathVisual,
+  PracticeVisual,
+  ProgressVisual,
+} from "./landing/BentoVisuals";
+import { HeroCompass } from "./landing/HeroCompass";
+import { HeroDeck } from "./landing/HeroDeck";
+import { StepsShowcase } from "./landing/StepsShowcase";
+import {
+  ArrowDownIcon,
   ArrowRightIcon,
   BilingualIcon,
-  CheckIcon,
   PracticeIcon,
+  ProgressIcon,
   RouteIcon,
 } from "./landing/icons";
 import styles from "./LandingPage.module.css";
 
-const featureKeys = ["path", "practice", "bilingual"] as const;
-const featureIcons = {
-  path: RouteIcon,
-  practice: PracticeIcon,
-  bilingual: BilingualIcon,
+const featureKeys = ["path", "progress", "practice", "bilingual"] as const;
+type FeatureKey = (typeof featureKeys)[number];
+
+const featureVisuals = {
+  path: {
+    icon: RouteIcon,
+    Visual: PathVisual,
+  },
+  progress: {
+    icon: ProgressIcon,
+    Visual: ProgressVisual,
+  },
+  practice: {
+    icon: PracticeIcon,
+    Visual: PracticeVisual,
+  },
+  bilingual: {
+    icon: BilingualIcon,
+    Visual: LanguageVisual,
+  },
 } as const;
 
 const factKeys = ["path", "language", "feedback"] as const;
-const stepKeys = ["read", "practice", "check"] as const;
-const previewKeys = ["pathPreviewPoint1", "pathPreviewPoint2", "pathPreviewPoint3"] as const;
+const tokenKeys = [
+  "variables",
+  "dataTypes",
+  "operators",
+  "expressions",
+  "conditionals",
+  "loops",
+  "console",
+  "foundations",
+  "languages",
+] as const;
 
 export function LandingPage() {
   const { t } = useTranslation();
@@ -31,8 +64,8 @@ export function LandingPage() {
   const motionRoot = useRef<HTMLDivElement>(null);
   useDocumentTitle();
 
-  // GSAP reveal choreography is progressive enhancement: skipped for reduced
-  // motion/unavailable matchMedia, and every element stays visible without it.
+  // GSAP choreography is progressive enhancement: skipped for reduced motion
+  // or unavailable matchMedia, and every element stays visible without it.
   useEffect(() => {
     const root = motionRoot.current;
     if (!root) return;
@@ -55,11 +88,11 @@ export function LandingPage() {
           const heroItems = gsap.utils.toArray<HTMLElement>("[data-hero-reveal]");
           if (heroItems.length > 0) {
             gsap.from(heroItems, {
-              y: 22,
+              y: 24,
               opacity: 0,
-              duration: 0.7,
+              duration: 0.75,
               ease: "power3.out",
-              stagger: 0.08,
+              stagger: 0.085,
               clearProps: "transform,opacity",
             });
           }
@@ -76,19 +109,60 @@ export function LandingPage() {
               onEnter: (batch) => {
                 gsap.fromTo(
                   batch,
-                  { y: 22, opacity: 0 },
+                  { y: 24, opacity: 0 },
                   {
                     y: 0,
                     opacity: 1,
-                    duration: 0.6,
+                    duration: 0.65,
                     ease: "power2.out",
-                    stagger: 0.06,
+                    stagger: 0.07,
                     overwrite: true,
                     clearProps: "transform,opacity",
                   },
                 );
               },
             });
+          }
+
+          // Scroll-linked depth on the dark manifesto band: decorative orbit
+          // drifts while the headline eases upward. Decorative only — the text
+          // is fully readable without the effect.
+          const band = root.querySelector<HTMLElement>("[data-band]");
+          if (band) {
+            const title = band.querySelector<HTMLElement>("[data-band-title]");
+            const orbit = band.querySelector<HTMLElement>("[data-band-orbit]");
+            if (title) {
+              gsap.fromTo(
+                title,
+                { yPercent: 10 },
+                {
+                  yPercent: -8,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: band,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 0.6,
+                  },
+                },
+              );
+            }
+            if (orbit) {
+              gsap.fromTo(
+                orbit,
+                { rotate: -18 },
+                {
+                  rotate: 26,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: band,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 0.6,
+                  },
+                },
+              );
+            }
           }
         }, root);
       } catch {
@@ -116,7 +190,13 @@ export function LandingPage() {
                 {t("landing.eyebrow", { ns: "app" })}
               </p>
 
-              <Heading level={1} size="4xl" id="landing-title" className={styles.heroTitle} data-hero-reveal>
+              <Heading
+                level={1}
+                size="4xl"
+                id="landing-title"
+                className={styles.heroTitle}
+                data-hero-reveal
+              >
                 {t("landing.title", { ns: "app" })}
               </Heading>
 
@@ -143,79 +223,48 @@ export function LandingPage() {
                 )}
               </div>
 
-              <dl className={styles.facts} aria-label={t("landing.factsLabel", { ns: "app" })} data-hero-reveal>
+              <dl
+                className={styles.facts}
+                aria-label={t("landing.factsLabel", { ns: "app" })}
+                data-hero-reveal
+              >
                 {factKeys.map((key) => (
                   <div key={key} className={styles.fact}>
-                    <dt className={styles.factLabel}>{t(`landing.facts.${key}Label`, { ns: "app" })}</dt>
-                    <dd className={styles.factValue}>{t(`landing.facts.${key}Value`, { ns: "app" })}</dd>
+                    <dt className={styles.factLabel}>
+                      {t(`landing.facts.${key}Label`, { ns: "app" })}
+                    </dt>
+                    <dd className={styles.factValue}>
+                      {t(`landing.facts.${key}Value`, { ns: "app" })}
+                    </dd>
                   </div>
                 ))}
               </dl>
             </div>
 
-            <aside
-              className={styles.flightPlan}
-              aria-labelledby="landing-preview-title"
-              data-hero-reveal
-            >
-              <div className={styles.planBar} aria-hidden="true">
-                <span className={styles.planDots}>
-                  <span />
-                  <span />
-                  <span />
-                </span>
-                <span className={styles.planFile}>{t("landing.pathPreviewFile", { ns: "app" })}</span>
-                <span className={styles.planTag}>{t("landing.pathPreviewLabel", { ns: "app" })}</span>
-              </div>
+            <div className={styles.heroDeck}>
+              <HeroDeck />
+            </div>
+          </div>
 
-              <div className={styles.planBody}>
-                <Heading level={2} size="lg" id="landing-preview-title" className={styles.planTitle}>
-                  {t("landing.pathPreviewTitle", { ns: "app" })}
-                </Heading>
-                <Text className={styles.planText}>{t("landing.pathPreviewBody", { ns: "app" })}</Text>
-
-                <ol className={styles.previewList}>
-                  {previewKeys.map((key, index) => (
-                    <li key={key} className={styles.previewItem}>
-                      <span className={styles.previewNumber} aria-hidden="true">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className={styles.previewTitle}>{t(`landing.${key}`, { ns: "app" })}</span>
-                      <span
-                        className={index < 2 ? styles.previewStatusReady : styles.previewStatusSoon}
-                      >
-                        {t(index < 2 ? "landing.pathPreviewReady" : "landing.pathPreviewSoon", {
-                          ns: "app",
-                        })}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-
-                <figure className={styles.snippetFigure}>
-                  <figcaption className={styles.snippetLabel}>
-                    {t("landing.pathPreviewCodeLabel", { ns: "app" })}
-                  </figcaption>
-                  <pre className={styles.snippet} aria-hidden="true">
-                    <code>
-                      <span className={styles.tokKeyword}>string</span> pilot ={" "}
-                      <span className={styles.tokString}>&quot;Ada&quot;</span>;
-                      {"\n"}
-                      <span className={styles.tokKeyword}>int</span> waypoints ={" "}
-                      <span className={styles.tokNumber}>2</span>;
-                      {"\n"}
-                      Console.<span className={styles.tokFunction}>WriteLine</span>(
-                      <span className={styles.tokString}>&quot;pilot: ready&quot;</span>);
-                    </code>
-                  </pre>
-                </figure>
-              </div>
-            </aside>
+          <div className={styles.heroFoot} data-hero-reveal>
+            <a href="#landing-features" className={styles.scrollCue}>
+              {t("landing.scrollCue", { ns: "app" })}
+              <ArrowDownIcon width="16" height="16" />
+            </a>
+            <ul className={styles.tokenStrip} aria-hidden="true">
+              {tokenKeys.map((key) => (
+                <li key={key}>{t(`landing.marquee.${key}`, { ns: "app" })}</li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
 
-      <section className={styles.features} aria-labelledby="landing-features-title">
+      <section
+        id="landing-features"
+        className={styles.features}
+        aria-labelledby="landing-features-title"
+      >
         <Container size="xl">
           <div className={styles.sectionHeading} data-reveal>
             <p className={styles.sectionEyebrow}>{t("landing.featuresEyebrow", { ns: "app" })}</p>
@@ -227,11 +276,16 @@ export function LandingPage() {
             </Text>
           </div>
 
-          <div className={styles.featureGrid}>
+          <div className={styles.bento}>
             {featureKeys.map((key, index) => {
-              const Icon = featureIcons[key];
+              const { icon: Icon, Visual } = featureVisuals[key as FeatureKey];
+              const wide = index % 2 === 0;
               return (
-                <article key={key} className={styles.featureCard} data-reveal>
+                <article
+                  key={key}
+                  className={`${styles.featureCard} ${wide ? styles.cardWide : styles.cardNarrow}`}
+                  data-reveal
+                >
                   <div className={styles.featureTop}>
                     <span className={styles.featureIcon} aria-hidden="true">
                       <Icon width="22" height="22" />
@@ -244,6 +298,7 @@ export function LandingPage() {
                     {t(`landing.features.${key}.title`, { ns: "app" })}
                   </Heading>
                   <Text tone="secondary">{t(`landing.features.${key}.body`, { ns: "app" })}</Text>
+                  <Visual />
                 </article>
               );
             })}
@@ -251,46 +306,47 @@ export function LandingPage() {
         </Container>
       </section>
 
-      <section className={styles.steps} aria-labelledby="landing-steps-title">
-        <Container size="xl">
-          <div className={styles.stepsGrid}>
-            <div className={styles.stepsIntro} data-reveal>
-              <p className={styles.sectionEyebrow}>{t("landing.stepsEyebrow", { ns: "app" })}</p>
-              <Heading level={2} size="2xl" id="landing-steps-title">
-                {t("landing.stepsTitle", { ns: "app" })}
-              </Heading>
-              <Text tone="secondary" className={styles.sectionSubtitle}>
-                {t("landing.stepsBody", { ns: "app" })}
-              </Text>
-              <p className={styles.stepsNote}>
-                <CheckIcon width="18" height="18" />
-                <span>{t("landing.stepsNote", { ns: "app" })}</span>
-              </p>
-            </div>
-
-            <ol className={styles.stepList}>
-              {stepKeys.map((key, index) => (
-                <li key={key} className={styles.stepItem} data-reveal>
-                  <span className={styles.stepNumber} aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className={styles.stepBody}>
-                    <Heading level={3} size="md">
-                      {t(`landing.steps.${key}.title`, { ns: "app" })}
-                    </Heading>
-                    <Text tone="secondary">{t(`landing.steps.${key}.body`, { ns: "app" })}</Text>
-                  </div>
-                </li>
+      <section className={styles.band} aria-labelledby="landing-band-title" data-band>
+        <div className={styles.bandBackdrop} aria-hidden="true">
+          <span className={styles.bandOrbit} data-band-orbit>
+            <span className={styles.bandOrbitNode} />
+          </span>
+          <span className={styles.bandOrbitInner} />
+          <span className={styles.bandGrid} />
+        </div>
+        <Container size="xl" className={styles.bandInner}>
+          <p className={styles.bandEyebrow} data-reveal>
+            {t("landing.bandEyebrow", { ns: "app" })}
+          </p>
+          <Heading
+            level={2}
+            size="4xl"
+            id="landing-band-title"
+            className={styles.bandTitle}
+            data-band-title
+          >
+            {t("slogan", { ns: "app" })
+              .split(" ")
+              .map((word, index) => (
+                <Fragment key={`${word}-${index}`}>
+                  {index > 0 ? " " : null}
+                  <span className={styles.bandWord}>{word}</span>
+                </Fragment>
               ))}
-            </ol>
-          </div>
+          </Heading>
+          <Text className={styles.bandText} data-reveal>
+            {t("tagline", { ns: "app" })}
+          </Text>
         </Container>
       </section>
+
+      <StepsShowcase />
 
       <section className={styles.ctaSection} aria-labelledby="landing-cta-title">
         <Container size="xl">
           <div className={styles.ctaPanel} data-reveal>
             <span className={styles.ctaRings} aria-hidden="true" />
+            <span className={styles.ctaHorizon} aria-hidden="true" />
             <p className={styles.ctaEyebrow}>{t("landing.ctaEyebrow", { ns: "app" })}</p>
             <Heading level={2} size="2xl" id="landing-cta-title" className={styles.ctaTitle}>
               {t("landing.ctaTitle", { ns: "app" })}

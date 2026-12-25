@@ -48,6 +48,10 @@
       "bilingual": {
         "title": "İngilizce ve Türkçe",
         "body": "Dili istediğiniz zaman değiştirin. Dersler ve arayüz her iki dilde de mevcut."
+      },
+      "progress": {
+        "title": "İlerlemeniz sizinle gelir",
+        "body": "Tamamlanan her ders hesabınıza kaydedilir; yol her zaman tam olarak nereden devam edeceğinizi bilir."
       }
     },
     "stepsEyebrow": "Bir ders nasıl işler",
@@ -70,7 +74,48 @@
     "stepsNote": "Alıştırmalar yapı bakımından statik olarak denetlenir; henüz C# derlenmez veya çalıştırılmaz.",
     "ctaEyebrow": "Kalkış öncesi kontrol tamam",
     "ctaTitle": "Kalkışa hazır mısınız?",
-    "ctaBody": "Ücretsiz bir hesap oluşturun, ilk dersi açın ve bugün ilk C# satırlarınızı yazın."
+    "ctaBody": "Ücretsiz bir hesap oluşturun, ilk dersi açın ve bugün ilk C# satırlarınızı yazın.",
+    "scrollCue": "Keşfetmek için kaydırın",
+    "marquee": {
+      "variables": "Değişkenler",
+      "dataTypes": "Veri türleri",
+      "operators": "Operatörler",
+      "expressions": "İfadeler",
+      "conditionals": "Koşullar",
+      "loops": "Döngüler",
+      "console": "Konsol",
+      "foundations": "C# Temelleri",
+      "languages": "EN + TR"
+    },
+    "deck": {
+      "tabsLabel": "Etkileşimli ürün önizlemesi",
+      "tabPlan": "Uçuş planı",
+      "tabEditor": "Editör",
+      "tabCheck": "Kontrol",
+      "editorLabel": "Editör önizlemesi",
+      "editorFile": "Program.cs",
+      "hintHighlighting": "Sözdizimi renklendirme",
+      "hintTemplate": "Başlangıç şablonu",
+      "hintSuggestions": "C# önerileri",
+      "checkLabel": "Statik kontrol önizlemesi",
+      "checkItem1": "İki değişkeni de doğru türlerle tanımlar",
+      "checkItem2": "Çıktı için Console.WriteLine kullanır",
+      "checkItem3": "Açık okunur ve görevi karşılar",
+      "checkPass": "Yapı doğru görünüyor",
+      "checkNote": "Yalnızca statik kontrol — henüz sunucuda hiçbir şey çalışmaz.",
+      "floatingBadge": "EN + TR",
+      "floatingProgress": "İlerleme kaydedildi",
+      "pauseRotation": "Önizleme dönüşünü duraklat",
+      "playRotation": "Önizleme dönüşünü oynat"
+    },
+    "bento": {
+      "checksPassed": "3 statik kontrol geçti",
+      "savedToAccount": "Hesabınıza kaydedilir",
+      "progressCaption": "Kurs tamamlanma oranı",
+      "languagePair": "Değişkenler · Variables",
+      "pathLabel": "Yayınlanan rota"
+    },
+    "bandEyebrow": "CodePilot yaklaşımı"
   },
   "dashboard": {
     "title": "Panel",

@@ -29,6 +29,15 @@ describe("authentication pages", () => {
     window.history.replaceState({}, "", "/");
   });
 
+  it("shows the cockpit showcase beside the sign-in form", () => {
+    vi.stubGlobal("fetch", createApiMock((request) => anonymousMe(request)));
+    renderAt("/login");
+
+    expect(screen.getByRole("heading", { level: 1, name: "Welcome back" })).toBeTruthy();
+    expect(screen.getByText("Your cockpit for learning C#.")).toBeTruthy();
+    expect(screen.getByText("Static exercise checks, clearly marked")).toBeTruthy();
+  });
+
   it("signs in and follows a safe returnTo path", async () => {
     let loginRequest: MockRequest | undefined;
     vi.stubGlobal(

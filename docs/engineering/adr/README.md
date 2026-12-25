@@ -37,6 +37,7 @@ we rejected, and what we put at risk"** — answerable six months later.
 | [ADR-0011](ADR-0011-frontend-design-system.md) | Frontend design system (tokens, theming, component library) | Accepted | 2026-12-11 |
 | [ADR-0012](ADR-0012-learning-experience-and-progress.md) | Learning content, learner progress and static exercise checks | Accepted | 2026-12-25 |
 | [ADR-0013](ADR-0013-visual-identity-motion-graphics.md) | Flight Deck visual identity, motion (GSAP) and graphics (Three.js) approach | Accepted | 2026-12-25 |
+| [ADR-0014](ADR-0014-interactive-flight-deck-v2.md) | Flight Deck v2: interactive hero deck, scroll-driven lesson console, split-screen auth | Accepted | 2026-12-25 |
 
 ## When an ADR is written
 

@@ -2,17 +2,31 @@
   padding-block: clamp(2rem, 5vw, 4rem);
 }
 
-.card {
-  position: relative;
-  overflow: hidden;
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   width: 100%;
-  max-width: 30rem;
+  max-width: 68rem;
   margin-inline: auto;
-  padding: clamp(1.5rem, 4vw, var(--cp-space-8));
+  overflow: hidden;
   border: var(--cp-border-width) solid var(--cp-color-border);
   border-radius: var(--cp-radius-2xl);
   background: var(--cp-color-surface);
-  box-shadow: var(--cp-shadow-md);
+  box-shadow: var(--cp-shadow-lg);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(1.5rem, 4vw, var(--cp-space-8));
+}
+
+.card > * {
+  width: 100%;
 }
 
 .card::before {
@@ -20,8 +34,184 @@
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(90deg, var(--cp-color-brand-blue), var(--cp-color-brand-sky), var(--cp-color-brand-blue));
+  background: linear-gradient(90deg, var(--cp-color-brand-blue), var(--cp-color-brand-sky));
 }
+
+/* Cockpit showcase panel ---------------------------------------------- */
+
+.showcase {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--cp-space-6);
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-inline-start: 1px solid var(--cp-color-flight-border);
+  background:
+    radial-gradient(28rem 20rem at 100% 0%, var(--cp-color-flight-glow), transparent 66%),
+    radial-gradient(24rem 18rem at 0% 100%, var(--cp-color-flight-glow-soft), transparent 70%),
+    linear-gradient(165deg, var(--cp-color-flight-surface) 0%, var(--cp-color-flight-bg-deep) 100%);
+  color: var(--cp-color-flight-text);
+}
+
+.showcaseGrid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--cp-color-flight-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-color-flight-grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at 75% 30%, black 10%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse at 75% 30%, black 10%, transparent 76%);
+  pointer-events: none;
+}
+
+.showcaseOrbit {
+  position: absolute;
+  right: -9rem;
+  bottom: -11rem;
+  z-index: -1;
+  width: 26rem;
+  height: 26rem;
+  border: 1px solid var(--cp-color-flight-border);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3.5rem var(--cp-color-flight-grid),
+    0 0 0 3.6rem var(--cp-color-flight-border),
+    inset 0 0 7rem var(--cp-color-flight-glow);
+  pointer-events: none;
+}
+
+.showcaseTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cp-space-3);
+}
+
+.showcaseBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  color: var(--cp-color-flight-text);
+  font-family: var(--cp-font-display);
+  font-size: var(--cp-font-size-sm);
+  font-weight: var(--cp-font-weight-semibold);
+  letter-spacing: var(--cp-letter-spacing-tight);
+}
+
+.showcaseEyebrow {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--cp-color-flight-border-strong);
+  border-radius: var(--cp-radius-full);
+  background: var(--cp-color-flight-chip);
+  color: var(--cp-color-flight-accent);
+  font-family: var(--cp-font-mono);
+  font-size: 0.66rem;
+  font-weight: var(--cp-font-weight-semibold);
+  letter-spacing: var(--cp-letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.showcaseBody {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--cp-space-4);
+}
+
+.showcaseTitle {
+  margin: 0;
+  max-width: 14ch;
+  color: var(--cp-color-flight-text);
+  font-family: var(--cp-font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: var(--cp-font-weight-bold);
+  line-height: 1.06;
+  letter-spacing: var(--cp-letter-spacing-display);
+  text-wrap: balance;
+}
+
+.showcaseText {
+  margin: 0;
+  max-width: 30rem;
+  color: var(--cp-color-flight-text-secondary);
+  font-size: var(--cp-font-size-sm);
+  line-height: var(--cp-line-height-relaxed);
+}
+
+.showcaseList {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.showcaseList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--cp-color-flight-text-secondary);
+  font-size: var(--cp-font-size-sm);
+  line-height: var(--cp-line-height-snug);
+}
+
+.showcaseCheck {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--cp-color-flight-border-strong);
+  border-radius: var(--cp-radius-full);
+  background: var(--cp-color-flight-chip);
+  color: var(--cp-color-flight-code-string);
+}
+
+.showcaseSnippet {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: var(--cp-space-1);
+  padding: var(--cp-space-3) var(--cp-space-4);
+  overflow-x: auto;
+  border: 1px solid var(--cp-color-flight-border);
+  border-radius: var(--cp-radius-lg);
+  background: var(--cp-color-flight-bg-deep);
+  color: var(--cp-color-flight-text-secondary);
+  font-family: var(--cp-font-mono);
+  font-size: 0.72rem;
+  line-height: 1.65;
+  box-shadow: inset 0 1px 0 var(--cp-color-flight-glass-strong);
+}
+
+.snippetLine {
+  white-space: nowrap;
+}
+
+.tokKeyword {
+  color: var(--cp-color-flight-code-keyword);
+}
+
+.tokString {
+  color: var(--cp-color-flight-code-string);
+}
+
+.tokNumber {
+  color: var(--cp-color-flight-code-number);
+}
+
+.tokFunction {
+  color: var(--cp-color-flight-code-fn);
+}
+
+/* Form bits ----------------------------------------------------------- */
 
 .form {
   display: grid;
@@ -93,8 +283,43 @@
   min-width: 0;
 }
 
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 34rem;
+  }
+
+  .showcase {
+    border-inline-start: 0;
+    border-top: 1px solid var(--cp-color-flight-border);
+  }
+
+  .showcaseTitle {
+    max-width: 18ch;
+  }
+
+  .showcaseOrbit {
+    right: -12rem;
+    bottom: -14rem;
+  }
+}
+
 @media (max-width: 480px) {
   .card {
     padding: var(--cp-space-5);
+  }
+
+  .showcase {
+    padding: var(--cp-space-5);
+  }
+
+  .showcaseSnippet {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcaseSnippet {
+    box-shadow: none;
   }
 }

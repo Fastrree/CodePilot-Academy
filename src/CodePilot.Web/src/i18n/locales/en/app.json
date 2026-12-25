@@ -48,6 +48,10 @@
       "bilingual": {
         "title": "English and Turkish",
         "body": "Switch language at any time. Lessons and interface are available in both languages."
+      },
+      "progress": {
+        "title": "Progress that follows you",
+        "body": "Every completed lesson is saved to your account, so the path always knows exactly where to pick up."
       }
     },
     "stepsEyebrow": "How a lesson works",
@@ -70,7 +74,48 @@
     "stepsNote": "Exercises are checked statically for structure; they do not compile or run C# yet.",
     "ctaEyebrow": "Pre-flight complete",
     "ctaTitle": "Ready for takeoff?",
-    "ctaBody": "Create a free account, open the first lesson and write your first lines of C# today."
+    "ctaBody": "Create a free account, open the first lesson and write your first lines of C# today.",
+    "scrollCue": "Scroll to explore",
+    "marquee": {
+      "variables": "Variables",
+      "dataTypes": "Data types",
+      "operators": "Operators",
+      "expressions": "Expressions",
+      "conditionals": "Conditionals",
+      "loops": "Loops",
+      "console": "Console",
+      "foundations": "C# Foundations",
+      "languages": "EN + TR"
+    },
+    "deck": {
+      "tabsLabel": "Interactive product preview",
+      "tabPlan": "Flight plan",
+      "tabEditor": "Editor",
+      "tabCheck": "Check",
+      "editorLabel": "Editor preview",
+      "editorFile": "Program.cs",
+      "hintHighlighting": "Syntax highlighting",
+      "hintTemplate": "Starter template",
+      "hintSuggestions": "C# suggestions",
+      "checkLabel": "Static check preview",
+      "checkItem1": "Declares both variables with the right types",
+      "checkItem2": "Uses Console.WriteLine for output",
+      "checkItem3": "Reads clearly and matches the task",
+      "checkPass": "Structure looks good",
+      "checkNote": "Static check only — nothing runs on a server yet.",
+      "floatingBadge": "EN + TR",
+      "floatingProgress": "Progress saved",
+      "pauseRotation": "Pause preview rotation",
+      "playRotation": "Play preview rotation"
+    },
+    "bento": {
+      "checksPassed": "3 static checks passed",
+      "savedToAccount": "Saved to your account",
+      "progressCaption": "Course completion",
+      "languagePair": "Variables · Değişkenler",
+      "pathLabel": "Published route"
+    },
+    "bandEyebrow": "The CodePilot approach"
   },
   "dashboard": {
     "title": "Dashboard",

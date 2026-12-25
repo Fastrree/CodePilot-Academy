@@ -166,7 +166,16 @@ export function DashboardPage() {
               <Heading level={2} size="lg" id="dashboard-progress-title">
                 {t("dashboard.progressTitle")}
               </Heading>
-              <Progress value={progress.percentComplete} label={t("dashboard.progressLabel")} />
+              <div className={styles.progressTop}>
+                <span className={styles.percentValue} aria-hidden="true">
+                  {progress.percentComplete}%
+                </span>
+                <Progress
+                  value={progress.percentComplete}
+                  label={t("dashboard.progressLabel")}
+                  className={styles.progressBar}
+                />
+              </div>
               <Text weight="semibold">
                 {t("dashboard.progressSummary", {
                   completed: progress.completedLessons,

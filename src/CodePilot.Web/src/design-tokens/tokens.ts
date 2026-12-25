@@ -32,7 +32,8 @@ export const globalTokens: TokenRecord = {
   "font-size-3xl": "1.875rem",
   "font-size-4xl": "2.25rem",
   "font-size-5xl": "3rem",
-  "font-size-hero": "clamp(2.35rem, 4.6vw, 4rem)",
+  "font-size-hero": "clamp(2.6rem, 5.6vw, 5rem)",
+  "font-size-mega": "clamp(2.75rem, 9vw, 7rem)",
 
   // Typography — weights
   "font-weight-regular": "400",
@@ -146,6 +147,10 @@ export const globalTokens: TokenRecord = {
   "color-flight-chip": "rgba(140, 200, 255, 0.12)",
   "color-flight-grid": "rgba(140, 200, 255, 0.07)",
   "color-flight-glow": "rgba(57, 135, 246, 0.32)",
+  "color-flight-glow-soft": "rgba(140, 200, 255, 0.22)",
+  "color-flight-glass": "rgba(243, 247, 253, 0.06)",
+  "color-flight-glass-strong": "rgba(243, 247, 253, 0.11)",
+  "color-flight-grid-strong": "rgba(140, 200, 255, 0.14)",
   "color-flight-code-keyword": "#8cc8ff",
   "color-flight-code-string": "#a7e8c5",
   "color-flight-code-number": "#fcd38d",

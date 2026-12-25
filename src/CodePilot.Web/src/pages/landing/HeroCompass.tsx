@@ -1,15 +1,39 @@
 import { useEffect, useRef } from "react";
+import type * as Three from "three";
+import { globalTokens } from "../../design-tokens";
 import styles from "./HeroCompass.module.css";
 
+const token = (name: string) => Number.parseInt(globalTokens[name].replace("#", ""), 16);
+
+function tokenRgba(name: string, alpha: number): string {
+  const hex = globalTokens[name].replace("#", "");
+  const value = Number.parseInt(hex, 16);
+  const r = (value >> 16) & 255;
+  const g = (value >> 8) & 255;
+  const b = value & 255;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+interface Orbit {
+  spinner: Three.Group;
+  speed: number;
+}
+
+interface Arc {
+  material: Three.LineBasicMaterial;
+  phase: number;
+}
+
 /**
- * Signature hero visual: a slowly rotating wireframe compass core (Three.js)
- * rendered as a decorative backdrop behind the flight plan card.
+ * Signature hero visual: a slowly turning wireframe globe with orbiting
+ * satellites, pulsing data arcs, a starfield and a soft core glow (Three.js).
  *
  * Progressive enhancement only:
  * - skipped entirely when the user prefers reduced motion (CSS rings remain);
  * - skipped when `matchMedia` is unavailable (e.g. jsdom tests);
  * - Three.js is loaded with a dynamic import so it never blocks the first paint;
- * - WebGL failures fall back silently to the CSS rings;
+ * - the canvas is appended only after the renderer exists, so WebGL failures
+ *   leave no DOM residue and the CSS rings stay visible;
  * - pauses when off-screen or the tab is hidden and disposes every GPU resource.
  */
 export function HeroCompass() {
@@ -43,91 +67,251 @@ export function HeroCompass() {
         renderer.setClearColor(0x000000, 0);
         container.appendChild(canvas);
 
+        const disposables: Array<{ dispose: () => void }> = [];
+        const track = <T extends { dispose: () => void }>(item: T): T => {
+          disposables.push(item);
+          return item;
+        };
+
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
-        camera.position.set(0, 0, 8.2);
+        const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 90);
+        camera.position.set(0, 0, 10.2);
 
         const root = new THREE.Group();
         scene.add(root);
 
-        const shellGeometry = new THREE.IcosahedronGeometry(1.95, 1);
-        const shellMaterial = new THREE.MeshBasicMaterial({
-          color: 0x3987f6,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.34,
-        });
-        const shell = new THREE.Mesh(shellGeometry, shellMaterial);
-        root.add(shell);
+        const world = new THREE.Group();
+        root.add(world);
 
-        const coreGeometry = new THREE.IcosahedronGeometry(1.05, 0);
-        const coreMaterial = new THREE.MeshBasicMaterial({
-          color: 0x8cc8ff,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.5,
-        });
+        // --- Wireframe globe lattice (latitudes + longitudes in one draw call)
+        const radius = 2.02;
+        const gridPositions: number[] = [];
+        const latitudeRings = 6;
+        for (let index = 1; index <= latitudeRings; index += 1) {
+          const phi = -Math.PI / 2 + (Math.PI * index) / (latitudeRings + 1);
+          const y = Math.sin(phi) * radius;
+          const ringRadius = Math.cos(phi) * radius;
+          const segments = 72;
+          for (let step = 0; step < segments; step += 1) {
+            const a0 = (step / segments) * Math.PI * 2;
+            const a1 = ((step + 1) / segments) * Math.PI * 2;
+            gridPositions.push(
+              Math.cos(a0) * ringRadius,
+              y,
+              Math.sin(a0) * ringRadius,
+              Math.cos(a1) * ringRadius,
+              y,
+              Math.sin(a1) * ringRadius,
+            );
+          }
+        }
+        const longitudeArcs = 12;
+        for (let index = 0; index < longitudeArcs; index += 1) {
+          const theta = (index / longitudeArcs) * Math.PI;
+          const segments = 48;
+          for (let step = 0; step < segments; step += 1) {
+            const p0 = -Math.PI / 2 + (step / segments) * Math.PI;
+            const p1 = -Math.PI / 2 + ((step + 1) / segments) * Math.PI;
+            gridPositions.push(
+              Math.cos(p0) * Math.cos(theta) * radius,
+              Math.sin(p0) * radius,
+              Math.cos(p0) * Math.sin(theta) * radius,
+              Math.cos(p1) * Math.cos(theta) * radius,
+              Math.sin(p1) * radius,
+              Math.cos(p1) * Math.sin(theta) * radius,
+            );
+          }
+        }
+        const gridGeometry = track(new THREE.BufferGeometry());
+        gridGeometry.setAttribute("position", new THREE.Float32BufferAttribute(gridPositions, 3));
+        const gridMaterial = track(
+          new THREE.LineBasicMaterial({
+            color: token("color-brand-blue"),
+            transparent: true,
+            opacity: 0.4,
+          }),
+        );
+        world.add(new THREE.LineSegments(gridGeometry, gridMaterial));
+
+        // --- Vertex dots on a Fibonacci sphere
+        const dotCount = 140;
+        const dotPositions = new Float32Array(dotCount * 3);
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        for (let index = 0; index < dotCount; index += 1) {
+          const y = 1 - (index / (dotCount - 1)) * 2;
+          const dotRadius = Math.sqrt(Math.max(0, 1 - y * y));
+          const angle = goldenAngle * index;
+          const shell = radius + 0.03;
+          dotPositions[index * 3] = Math.cos(angle) * dotRadius * shell;
+          dotPositions[index * 3 + 1] = y * shell;
+          dotPositions[index * 3 + 2] = Math.sin(angle) * dotRadius * shell;
+        }
+        const dotsGeometry = track(new THREE.BufferGeometry());
+        dotsGeometry.setAttribute("position", new THREE.BufferAttribute(dotPositions, 3));
+        const dotsMaterial = track(
+          new THREE.PointsMaterial({
+            color: token("color-brand-sky"),
+            size: 0.052,
+            sizeAttenuation: true,
+            transparent: true,
+            opacity: 0.9,
+          }),
+        );
+        world.add(new THREE.Points(dotsGeometry, dotsMaterial));
+
+        // --- Inner faceted core
+        const innerGeometry = track(new THREE.IcosahedronGeometry(1.08, 1));
+        const innerMaterial = track(
+          new THREE.MeshBasicMaterial({
+            color: token("color-brand-sky"),
+            wireframe: true,
+            transparent: true,
+            opacity: 0.16,
+          }),
+        );
+        const inner = new THREE.Mesh(innerGeometry, innerMaterial);
+        world.add(inner);
+
+        const coreGeometry = track(new THREE.OctahedronGeometry(0.46, 0));
+        const coreMaterial = track(
+          new THREE.MeshBasicMaterial({
+            color: token("color-flight-accent"),
+            wireframe: true,
+            transparent: true,
+            opacity: 0.55,
+          }),
+        );
         const core = new THREE.Mesh(coreGeometry, coreMaterial);
         root.add(core);
 
-        const ringGeometry = new THREE.TorusGeometry(2.62, 0.008, 6, 144);
-        const ringMaterialA = new THREE.MeshBasicMaterial({
-          color: 0x8cc8ff,
-          transparent: true,
-          opacity: 0.55,
-        });
-        const ringA = new THREE.Mesh(ringGeometry, ringMaterialA);
-        ringA.rotation.set(Math.PI / 2.15, 0.35, 0);
-        root.add(ringA);
+        // --- Soft glow sprite behind the globe (generated radial texture)
+        const glowCanvas = document.createElement("canvas");
+        glowCanvas.width = 128;
+        glowCanvas.height = 128;
+        const context = glowCanvas.getContext("2d");
+        if (context) {
+          const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
+          gradient.addColorStop(0, tokenRgba("color-flight-accent", 0.5));
+          gradient.addColorStop(0.38, tokenRgba("color-brand-blue", 0.28));
+          gradient.addColorStop(1, tokenRgba("color-flight-bg-deep", 0));
+          context.fillStyle = gradient;
+          context.fillRect(0, 0, 128, 128);
+          const glowTexture = track(new THREE.CanvasTexture(glowCanvas));
+          const glowMaterial = track(
+            new THREE.SpriteMaterial({
+              map: glowTexture,
+              transparent: true,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false,
+              opacity: 0.9,
+            }),
+          );
+          const glow = new THREE.Sprite(glowMaterial);
+          glow.scale.set(7.6, 7.6, 1);
+          glow.position.z = -1.4;
+          root.add(glow);
+        }
 
-        const ringMaterialB = new THREE.MeshBasicMaterial({
-          color: 0x3987f6,
-          transparent: true,
-          opacity: 0.62,
-        });
-        const ringB = new THREE.Mesh(ringGeometry, ringMaterialB);
-        ringB.rotation.set(Math.PI / 3.2, -0.5, 0);
-        ringB.scale.setScalar(0.82);
-        root.add(ringB);
+        // --- Orbit rings with moving satellites
+        const orbits: Orbit[] = [];
+        const addOrbit = (
+          orbitRadius: number,
+          colorToken: string,
+          opacity: number,
+          tiltX: number,
+          tiltY: number,
+          speed: number,
+          startAngle: number,
+        ) => {
+          const orbitGroup = new THREE.Group();
+          orbitGroup.rotation.set(tiltX, tiltY, 0);
 
-        // Deterministic waypoint cloud so the composition is stable across loads.
-        const pointCount = 46;
-        const pointPositions = new Float32Array(pointCount * 3);
-        let seed = 9;
+          const ringGeometry = track(new THREE.TorusGeometry(orbitRadius, 0.008, 6, 200));
+          const ringMaterial = track(
+            new THREE.MeshBasicMaterial({ color: token(colorToken), transparent: true, opacity }),
+          );
+          orbitGroup.add(new THREE.Mesh(ringGeometry, ringMaterial));
+
+          const spinner = new THREE.Group();
+          const satelliteGeometry = track(new THREE.SphereGeometry(0.064, 14, 14));
+          const satelliteMaterial = track(
+            new THREE.MeshBasicMaterial({ color: token("color-flight-text") }),
+          );
+          const satellite = new THREE.Mesh(satelliteGeometry, satelliteMaterial);
+          satellite.position.x = orbitRadius;
+          spinner.add(satellite);
+          spinner.rotation.z = startAngle;
+          orbitGroup.add(spinner);
+          world.add(orbitGroup);
+          orbits.push({ spinner, speed });
+        };
+        addOrbit(2.62, "color-brand-sky", 0.5, Math.PI / 2.35, 0.28, 0.34, 0.4);
+        addOrbit(2.95, "color-brand-blue", 0.52, Math.PI / 2.9, -0.62, -0.24, 2.1);
+        addOrbit(3.3, "color-brand-sky", 0.28, Math.PI / 2.05, 0.95, 0.16, 4.2);
+
+        // --- Pulsing data arcs above the surface
+        const arcs: Arc[] = [];
+        const arcPairs: Array<[[number, number, number], [number, number, number]]> = [
+          [[0.55, 0.45, 0.7], [-0.6, 0.3, 0.74]],
+          [[-0.7, 0.55, -0.45], [0.5, -0.2, -0.84]],
+          [[0.15, 0.8, -0.58], [0.75, -0.5, 0.43]],
+          [[-0.35, -0.75, 0.56], [0.8, 0.35, -0.48]],
+        ];
+        arcPairs.forEach(([startTuple, endTuple], index) => {
+          const start = new THREE.Vector3(...startTuple).normalize().multiplyScalar(radius + 0.04);
+          const end = new THREE.Vector3(...endTuple).normalize().multiplyScalar(radius + 0.04);
+          const lift = radius + 0.75 + (index % 2) * 0.5;
+          const control = start
+            .clone()
+            .add(end)
+            .multiplyScalar(0.5)
+            .normalize()
+            .multiplyScalar(lift);
+          const curve = new THREE.QuadraticBezierCurve3(start, control, end);
+          const arcGeometry = track(new THREE.BufferGeometry().setFromPoints(curve.getPoints(36)));
+          const arcMaterial = track(
+            new THREE.LineBasicMaterial({
+              color: token(index % 2 === 0 ? "color-brand-sky" : "color-brand-blue"),
+              transparent: true,
+              opacity: 0.45,
+            }),
+          );
+          world.add(new THREE.Line(arcGeometry, arcMaterial));
+          arcs.push({ material: arcMaterial, phase: index * 1.37 });
+        });
+
+        // --- Deterministic starfield
+        const starCount = 260;
+        const starPositions = new Float32Array(starCount * 3);
+        let seed = 23;
         const random = () => {
           seed = (seed * 16807) % 2147483647;
           return (seed - 1) / 2147483646;
         };
-        for (let index = 0; index < pointCount; index += 1) {
+        for (let index = 0; index < starCount; index += 1) {
           const vertical = random() * 2 - 1;
           const angle = random() * Math.PI * 2;
-          const ringRadius = Math.sqrt(1 - vertical * vertical);
-          const radius = 2.2 + random() * 0.75;
-          pointPositions[index * 3] = Math.cos(angle) * ringRadius * radius;
-          pointPositions[index * 3 + 1] = vertical * radius;
-          pointPositions[index * 3 + 2] = Math.sin(angle) * ringRadius * radius;
+          const ring = Math.sqrt(Math.max(0, 1 - vertical * vertical));
+          const distance = 7.5 + random() * 6.5;
+          starPositions[index * 3] = Math.cos(angle) * ring * distance;
+          starPositions[index * 3 + 1] = vertical * distance;
+          starPositions[index * 3 + 2] = Math.sin(angle) * ring * distance;
         }
-        const pointsGeometry = new THREE.BufferGeometry();
-        pointsGeometry.setAttribute("position", new THREE.BufferAttribute(pointPositions, 3));
-        const pointsMaterial = new THREE.PointsMaterial({
-          color: 0x8cc8ff,
-          size: 0.055,
-          sizeAttenuation: true,
-          transparent: true,
-          opacity: 0.85,
-        });
-        const points = new THREE.Points(pointsGeometry, pointsMaterial);
-        root.add(points);
+        const starsGeometry = track(new THREE.BufferGeometry());
+        starsGeometry.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+        const starsMaterial = track(
+          new THREE.PointsMaterial({
+            color: token("color-brand-sky"),
+            size: 0.045,
+            sizeAttenuation: true,
+            transparent: true,
+            opacity: 0.55,
+          }),
+        );
+        const stars = new THREE.Points(starsGeometry, starsMaterial);
+        scene.add(stars);
 
-        const beaconGeometry = new THREE.SphereGeometry(0.09, 18, 18);
-        const beaconMaterial = new THREE.MeshBasicMaterial({
-          color: 0xffffff,
-          transparent: true,
-          opacity: 0.92,
-        });
-        const beacon = new THREE.Mesh(beaconGeometry, beaconMaterial);
-        root.add(beacon);
-
+        // --- Sizing
         const resize = () => {
           const rect = container.getBoundingClientRect();
           const width = Math.max(1, Math.round(rect.width));
@@ -140,14 +324,13 @@ export function HeroCompass() {
         resize();
 
         const resizeObserver =
-          typeof ResizeObserver !== "undefined"
-            ? new ResizeObserver(resize)
-            : undefined;
+          typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : undefined;
         resizeObserver?.observe(container);
         if (!resizeObserver) {
           window.addEventListener("resize", resize);
         }
 
+        // --- Visibility gating
         let inView = true;
         const intersectionObserver =
           typeof IntersectionObserver !== "undefined"
@@ -160,6 +343,7 @@ export function HeroCompass() {
             : undefined;
         intersectionObserver?.observe(container);
 
+        // --- Pointer parallax
         const target = { x: 0, y: 0 };
         const pointer = { x: 0, y: 0 };
         const handlePointerMove = (event: PointerEvent) => {
@@ -168,8 +352,10 @@ export function HeroCompass() {
         };
         window.addEventListener("pointermove", handlePointerMove, { passive: true });
 
+        // --- Render loop
         let frame = 0;
         let last = performance.now();
+        let elapsed = 0;
         const tick = (now: number) => {
           frame = requestAnimationFrame(tick);
           if (!inView || document.hidden) {
@@ -178,20 +364,26 @@ export function HeroCompass() {
           }
           const delta = Math.min(0.05, Math.max(0, (now - last) / 1000));
           last = now;
+          elapsed += delta;
 
-          pointer.x += (target.x - pointer.x) * 0.04;
-          pointer.y += (target.y - pointer.y) * 0.04;
+          pointer.x += (target.x - pointer.x) * 0.045;
+          pointer.y += (target.y - pointer.y) * 0.045;
 
-          shell.rotation.y += delta * 0.16;
-          shell.rotation.x = Math.sin(now * 0.00025) * 0.16;
-          core.rotation.y -= delta * 0.24;
-          core.rotation.x += delta * 0.06;
-          ringA.rotation.z += delta * 0.1;
-          ringB.rotation.z -= delta * 0.14;
-          points.rotation.y += delta * 0.055;
-          root.rotation.y = pointer.x * 0.2;
-          root.rotation.x = pointer.y * 0.14;
-          root.position.y = Math.sin(now * 0.0006) * 0.14;
+          world.rotation.y += delta * 0.085;
+          inner.rotation.y -= delta * 0.22;
+          inner.rotation.x += delta * 0.08;
+          core.rotation.y += delta * 0.4;
+          core.rotation.x -= delta * 0.22;
+          for (const orbit of orbits) {
+            orbit.spinner.rotation.z += delta * orbit.speed;
+          }
+          for (const arc of arcs) {
+            arc.material.opacity = 0.3 + 0.24 * Math.sin(elapsed * 0.9 + arc.phase);
+          }
+          stars.rotation.y -= delta * 0.012;
+          root.rotation.y = pointer.x * 0.26 + Math.sin(elapsed * 0.13) * 0.07;
+          root.rotation.x = pointer.y * 0.18;
+          root.position.y = Math.sin(elapsed * 0.55) * 0.1;
 
           renderer.render(scene, camera);
           if (canvas.dataset.ready !== "true") {
@@ -211,17 +403,9 @@ export function HeroCompass() {
             window.removeEventListener("resize", resize);
           }
           window.removeEventListener("pointermove", handlePointerMove);
-          shellGeometry.dispose();
-          shellMaterial.dispose();
-          coreGeometry.dispose();
-          coreMaterial.dispose();
-          ringGeometry.dispose();
-          ringMaterialA.dispose();
-          ringMaterialB.dispose();
-          pointsGeometry.dispose();
-          pointsMaterial.dispose();
-          beaconGeometry.dispose();
-          beaconMaterial.dispose();
+          for (const item of disposables) {
+            item.dispose();
+          }
           renderer.dispose();
           renderer.forceContextLoss();
           canvas.remove();
@@ -242,6 +426,7 @@ export function HeroCompass() {
   return (
     <div ref={stageRef} className={styles.stage} aria-hidden="true">
       <span className={styles.ringOuter} />
+      <span className={styles.ringMid} />
       <span className={styles.ringInner} />
     </div>
   );

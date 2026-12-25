@@ -1,9 +1,9 @@
 .stage {
   position: absolute;
   top: 50%;
-  right: max(-7rem, -4vw);
+  right: max(-8rem, -4vw);
   z-index: 0;
-  width: min(48rem, 58vw);
+  width: min(54rem, 64vw);
   aspect-ratio: 1;
   transform: translateY(-50%);
   pointer-events: none;
@@ -16,7 +16,7 @@
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity var(--cp-duration-slow) var(--cp-ease-out);
+  transition: opacity 0.6s var(--cp-ease-out);
 }
 
 .canvas[data-ready="true"] {
@@ -24,6 +24,7 @@
 }
 
 .ringOuter,
+.ringMid,
 .ringInner {
   position: absolute;
   border-radius: 50%;
@@ -31,13 +32,19 @@
 }
 
 .ringOuter {
-  inset: 7%;
+  inset: 4%;
   border: 1px solid var(--cp-color-flight-border);
-  background: radial-gradient(circle, var(--cp-color-flight-glow), transparent 64%);
+  background: radial-gradient(circle, var(--cp-color-flight-glow), transparent 62%);
+}
+
+.ringMid {
+  inset: 14%;
+  border: 1px dashed var(--cp-color-flight-border);
+  animation: hero-compass-spin 110s linear infinite reverse;
 }
 
 .ringInner {
-  inset: 23%;
+  inset: 27%;
   border: 1px dashed var(--cp-color-flight-border-strong);
   animation: hero-compass-spin 70s linear infinite;
 }
@@ -49,7 +56,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ringInner {
+  .ringInner,
+  .ringMid {
     animation: none;
   }
 
@@ -60,9 +68,9 @@
 
 @media (max-width: 960px) {
   .stage {
-    top: 20%;
+    top: 16%;
     right: 50%;
-    width: min(30rem, 115vw);
+    width: min(34rem, 125vw);
     transform: translate(50%, -50%);
     opacity: 0.55;
   }

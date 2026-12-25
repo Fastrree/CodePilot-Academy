@@ -9,10 +9,10 @@
 - **Current phase:** Phase 1 foundation + first learner slice (early Phase 2/3
   capabilities)
 - **Current milestone:** **M3.10 — First learner experience (vertical slice)** +
-  **M3.11 — Flight Deck UI redesign** — implemented, tested and committed on
-  `main` (see `git log -1`)
+  **M3.11 — Flight Deck UI redesign** + **M3.12 — Flight Deck v2 interactive
+  upgrade** — implemented, tested and committed on `main` (see `git log -1`)
 - **Last updated:** 2026-12-25
-- **HEAD / origin/main:** M3.10 commit on `main` (verify with `git log -1`)
+- **HEAD / origin/main:** M3.12 commit on `main` (verify with `git log -1`)
 
 ---
 
@@ -25,6 +25,46 @@
 | M3.9 | i18n (EN + TR) architecture + M39-4F visual/a11y audit + 4G docs | Done (`f4a0b84`) |
 | M3.10 | First learner experience: public/auth screens, learner shell, dashboard, learning path, lessons, static exercises, persistent progress | Done (see `git log`) |
 | M3.11 | Flight Deck UI redesign: self-hosted type roles, landing/hero redesign, GSAP motion, Three.js hero compass, refreshed shell/auth/learner screens | Done (see `git log`) |
+| M3.12 | Flight Deck v2 interactive upgrade: interactive hero deck (tabbed cockpit preview + pause/play rotation), upgraded Three.js globe scene, bento features with vignettes, scroll-driven lesson console, kinetic band, split-screen auth, dashboard polish | Done (see `git log`) |
+
+### M3.12 — Flight Deck v2 interactive upgrade
+
+Canonical decision: [`ADR-0014`](docs/engineering/adr/ADR-0014-interactive-flight-deck-v2.md)
+(extends [`ADR-0013`](docs/engineering/adr/ADR-0013-visual-identity-motion-graphics.md), which remains in force),
+[`docs/architecture/frontend-design-system.md`](docs/architecture/frontend-design-system.md).
+Verification record:
+[`docs/audit/2026-12-25-ui-redesign-v2-verification.md`](docs/audit/2026-12-25-ui-redesign-v2-verification.md).
+
+- **Why:** the owner reviewed the shipped v1 Flight Deck redesign and rejected it
+  as not advanced enough; v2 raises interactivity and craft without loosening
+  the v1 accessibility/motion/token constraints.
+- **Landing:** `HeroDeck` tabbed cockpit preview (Flight plan / Editor / Check,
+  WAI-ARIA tabs + arrow/Home/End keys, auto-rotation only when motion is allowed,
+  paused on hover/focus, explicit 44×44 px pause/play toggle, stops on manual
+  selection, pointer tilt skipped for reduced motion/coarse pointers); upgraded
+  `HeroCompass` wireframe globe (vertices, inner icosahedron/octahedron, glow,
+  three orbit rings + satellites, pulsing arcs, starfield, pointer parallax);
+  asymmetric bento features with decorative `aria-hidden` vignettes; static token
+  strip replaces the moving marquee; `StepsShowcase` sticky lesson console driven
+  by a 1px pixel-scan-line `IntersectionObserver`; oversized "Learn. Build.
+  Master." band with GSAP scrub drift/rotation; closing CTA rings + horizon grid.
+- **Auth/dashboard:** `AuthCard` now a split-screen shell (form left, dark
+  "Inside the cockpit" showcase right, stacks ≤900 px) with unchanged single
+  `h1` and form labels; dashboard gains orbit motif, status dot, large percent
+  readout beside the unchanged `Progress` bar/label, sunken stats and hoverable
+  path rows.
+- **Tokens/i18n:** +5 tokens (207 total: `font-size-hero` widened, new
+  `font-size-mega`, `color-flight-glow-soft`, `color-flight-glass(-strong)`,
+  `color-flight-grid-strong`); new deck/bento/scroll-cue/auth-showcase strings in
+  EN and TR (`i18n:check` OK); copy avoids glyphs missing from the latin font
+  subsets (e.g. `→`).
+- **Tests/verification:** frontend **248 tests / 34 files** (+3: 2 `HeroDeck`
+  interaction tests, 1 auth showcase test; additive bento/scroll-cue assertions);
+  real Chromium **18 steps**, 40 overflow checks 0 failures, 11 axe runs 0
+  violations, 0 page errors; hero canvas ready 864×864; 19 reveal elements 0
+  hidden before/after scroll; steps scroll activates the practice layer; reduced
+  motion creates no canvas and keeps rotation paused. No new dependencies;
+  headers remain non-sticky (M39-4F-009 unchanged).
 
 ### M3.11 — Flight Deck UI redesign
 
@@ -140,16 +180,16 @@ Verification record:
 | `dotnet ef database update` | `AddLessonProgress` applied on PostgreSQL (2026-12-25) |
 | `npm run typecheck` (frontend, strict) | clean |
 | `npm run lint` | clean |
-| `npm run tokens:check` | in sync (**202 tokens**; was 176 before M3.11) |
+| `npm run tokens:check` | in sync (**207 tokens**; was 202 after M3.11, 176 before M3.11) |
 | `npm run i18n:check` | OK — 2 locales × 6 namespaces = 12 files |
-| `npm test` (frontend) | **245 passed, 34 files** (238 before M3.11 + 2 flight contrast + 5 landing experience) — verified 2026-12-25 |
-| `npm run build` | success; Three.js/GSAP emitted as lazy chunks; no showcase code in production bundle |
-| Real-browser Chromium verification (local API + Vite) | first slice: 25 steps, 75 overflow checks 0 failures, 10 axe runs 0 violations; editor follow-up: 14 steps, 12 overflow checks 0 failures, 4 axe runs 0 violations; redesign: 15 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations, 0 page errors, reduced-motion no-canvas — all 0 page errors |
+| `npm test` (frontend) | **248 passed, 34 files** (245 after M3.11 + 2 `HeroDeck` interaction + 1 auth showcase) — verified 2026-12-25 |
+| `npm run build` | success; entry 415.02 kB (123.68 kB gzip), CSS 123.41 kB (23.76 kB gzip); Three.js (753.95 kB) / GSAP (70.35 kB) / ScrollTrigger (42.83 kB) emitted as lazy chunks; no showcase code in production bundle |
+| Real-browser Chromium verification (local API + Vite) | first slice: 25 steps, 75 overflow checks 0 failures, 10 axe runs 0 violations; editor follow-up: 14 steps, 12 overflow checks 0 failures, 4 axe runs 0 violations; redesign v1: 15 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations; redesign v2: 18 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations, 0 page errors, reduced-motion no-canvas and rotation paused — all 0 page errors |
 | repo checks (links / checklist / config / architecture) | all OK |
 
-> Scope rule: frontend counts (245 tests / 34 files) and backend counts (101
+> Scope rule: frontend counts (248 tests / 34 files) and backend counts (101
 > tests) are separate suites and are never combined. Backend code was not
-> changed for M3.11; the backend figures above remain from the M3.10
+> changed for M3.11 or M3.12; the backend figures above remain from the M3.10
 > verification on 2026-12-25.
 >
 > Environment note (2026-12-25): this machine's installed .NET SDKs did not
@@ -162,7 +202,8 @@ Verification record:
 1. Read `AGENTS.md`, then `docs/README.md`.
 2. Read `docs/architecture/learning.md`, `ADR-0012`,
    `docs/audit/2026-12-25-learner-experience-verification.md`,
-   `ADR-0013`, `docs/audit/2026-12-25-ui-redesign-verification.md`,
+   `ADR-0013`, `docs/audit/2026-12-25-ui-redesign-verification.md`, `ADR-0014`,
+   `docs/audit/2026-12-25-ui-redesign-v2-verification.md`,
    `docs/architecture/frontend-design-system.md`, `ADR-0011`, and the
    auth/authorization docs.
 3. Run the gates: frontend `npm run tokens:check && npm run typecheck && npm run
