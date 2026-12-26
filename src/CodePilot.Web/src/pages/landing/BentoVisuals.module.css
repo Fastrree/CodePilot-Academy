@@ -1,31 +1,46 @@
+/*
+ * Feature-diagram vignettes for the landing "manual plates". Each plate sets
+ * the --plate-* custom properties (paper, cobalt, highlighter or ink surface);
+ * these styles only consume those variables, so every diagram adapts to the
+ * sheet it is printed on. Purely decorative and hidden from assistive tech.
+ */
+
 .visual {
   position: relative;
   min-width: 0;
   margin-top: auto;
-  padding-top: var(--cp-space-2);
+  color: var(--plate-ink);
 }
 
 .visualLabel {
-  margin: 0 0 var(--cp-space-2);
-  color: var(--cp-color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cp-space-2);
+  margin: 0 0 var(--cp-space-3);
+  color: var(--plate-muted);
   font-family: var(--cp-font-mono);
   font-size: 0.68rem;
-  font-weight: var(--cp-font-weight-medium);
+  font-weight: var(--cp-font-weight-semibold);
   letter-spacing: var(--cp-letter-spacing-caps);
   text-transform: uppercase;
+}
+
+.visualLabel::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--plate-ink);
 }
 
 /* Practice console ---------------------------------------------------- */
 
 .console {
   overflow: hidden;
-  border: 1px solid var(--cp-color-flight-border);
-  border-radius: var(--cp-radius-lg);
-  background:
-    radial-gradient(20rem 10rem at 100% 0%, var(--cp-color-flight-glow), transparent 70%),
-    linear-gradient(160deg, var(--cp-color-flight-surface) 0%, var(--cp-color-flight-bg-deep) 100%);
-  color: var(--cp-color-flight-text);
-  box-shadow: 0 22px 40px -26px var(--cp-color-flight-shadow);
+  border: var(--cp-border-width-strong) solid var(--plate-ink);
+  border-radius: var(--cp-radius-sm);
+  background: var(--plate-code-bg);
+  color: var(--plate-code-ink);
+  box-shadow: 6px 6px 0 var(--plate-accent);
 }
 
 .consoleBar {
@@ -33,11 +48,11 @@
   align-items: center;
   gap: var(--cp-space-3);
   padding: var(--cp-space-2) var(--cp-space-3);
-  border-bottom: 1px solid var(--cp-color-flight-border);
-  background: var(--cp-color-flight-glass);
+  border-bottom: var(--cp-border-width-strong) solid var(--plate-accent);
+  background: var(--plate-code-bg);
   font-family: var(--cp-font-mono);
   font-size: 0.7rem;
-  color: var(--cp-color-flight-text-muted);
+  color: var(--plate-code-muted);
 }
 
 .dots {
@@ -46,18 +61,22 @@
 }
 
 .dots span {
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-flight-border-strong);
+  width: 0.48rem;
+  height: 0.48rem;
+  border: 1px solid var(--plate-code-muted);
+  background: transparent;
 }
 
 .dots span:first-child {
-  background: var(--cp-color-flight-accent);
+  border-color: var(--plate-accent);
+  background: var(--plate-accent);
 }
 
 .consoleFile {
   overflow: hidden;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--plate-code-muted);
+  color: var(--plate-code-ink);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -69,7 +88,7 @@
   font-family: var(--cp-font-mono);
   font-size: 0.76rem;
   line-height: 1.7;
-  color: var(--cp-color-flight-text-secondary);
+  color: var(--plate-code-muted);
 }
 
 .consoleCode code {
@@ -77,19 +96,19 @@
 }
 
 .tokKeyword {
-  color: var(--cp-color-flight-code-keyword);
+  color: var(--plate-code-keyword);
 }
 
 .tokString {
-  color: var(--cp-color-flight-code-string);
+  color: var(--plate-code-string);
 }
 
 .tokNumber {
-  color: var(--cp-color-flight-code-number);
+  color: var(--plate-code-number);
 }
 
 .tokFunction {
-  color: var(--cp-color-flight-code-fn);
+  color: var(--plate-code-fn);
 }
 
 .consoleResult {
@@ -97,7 +116,8 @@
   align-items: center;
   gap: var(--cp-space-2);
   padding: var(--cp-space-2) var(--cp-space-4) var(--cp-space-3);
-  color: var(--cp-color-flight-code-string);
+  border-top: 1px dashed var(--plate-code-muted);
+  color: var(--plate-code-string);
   font-size: var(--cp-font-size-sm);
   font-weight: var(--cp-font-weight-semibold);
 }
@@ -105,11 +125,13 @@
 .resultIcon {
   display: inline-grid;
   place-items: center;
-  width: 1.45rem;
-  height: 1.45rem;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-flight-chip);
-  border: 1px solid var(--cp-color-flight-border-strong);
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--plate-code-ink);
+  border-radius: var(--cp-radius-sm);
+  background: var(--plate-accent);
+  color: var(--plate-accent-ink);
 }
 
 /* Path route ---------------------------------------------------------- */
@@ -125,9 +147,10 @@
   margin: 0;
   padding: var(--cp-space-4);
   list-style: none;
-  border: 1px solid var(--cp-color-border);
-  border-radius: var(--cp-radius-lg);
-  background: var(--cp-color-surface-sunken);
+  border: var(--cp-border-width-strong) solid var(--plate-ink);
+  border-radius: var(--cp-radius-sm);
+  background: transparent;
+  box-shadow: 5px 5px 0 var(--plate-accent);
 }
 
 .routeStep {
@@ -142,10 +165,10 @@
   content: "";
   position: absolute;
   top: calc(-1 * var(--cp-space-3));
-  left: 1.05rem;
+  left: 1rem;
   width: 1px;
   height: var(--cp-space-3);
-  background: var(--cp-color-border-strong);
+  background: var(--plate-line);
 }
 
 .routeNode {
@@ -153,10 +176,10 @@
   place-items: center;
   width: 2.1rem;
   height: 2.1rem;
-  border: 1px solid var(--cp-color-border-strong);
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-surface);
-  color: var(--cp-color-primary);
+  border: var(--cp-border-width-strong) solid var(--plate-ink);
+  border-radius: var(--cp-radius-sm);
+  background: var(--plate-accent);
+  color: var(--plate-accent-ink);
   font-family: var(--cp-font-mono);
   font-size: 0.68rem;
   font-weight: var(--cp-font-weight-bold);
@@ -169,10 +192,9 @@
 
 .routeBar {
   display: block;
-  height: 0.45rem;
-  border-radius: var(--cp-radius-full);
-  background: linear-gradient(90deg, var(--cp-color-primary), var(--cp-color-accent));
-  opacity: 0.85;
+  height: 0.55rem;
+  border-radius: var(--cp-radius-sm);
+  background: var(--plate-ink);
 }
 
 .routeReady {
@@ -180,16 +202,17 @@
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-primary-subtle);
-  color: var(--cp-color-primary);
+  border: 1px solid var(--plate-ink);
+  border-radius: var(--cp-radius-sm);
+  background: var(--plate-accent);
+  color: var(--plate-accent-ink);
 }
 
 .routeSoon {
   width: 1.5rem;
   height: 1.5rem;
-  border: 1px dashed var(--cp-color-border-strong);
-  border-radius: var(--cp-radius-full);
+  border: 1px dashed var(--plate-muted);
+  border-radius: var(--cp-radius-sm);
 }
 
 /* Progress ring ------------------------------------------------------- */
@@ -210,14 +233,6 @@
   height: 7rem;
 }
 
-.ring::before {
-  content: "";
-  position: absolute;
-  inset: 0.35rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--cp-color-primary-subtle), transparent 70%);
-}
-
 .ring svg {
   position: relative;
   display: block;
@@ -226,16 +241,16 @@
 }
 
 .ringTrack {
-  stroke: var(--cp-color-border);
+  stroke: var(--plate-line);
 }
 
 .ringValue {
-  stroke: var(--cp-color-primary);
+  stroke: var(--plate-ink);
 }
 
 .ringLabel {
   position: absolute;
-  color: var(--cp-color-text);
+  color: var(--plate-ink);
   font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-xl);
   font-weight: var(--cp-font-weight-bold);
@@ -253,18 +268,22 @@
   align-items: center;
   gap: 0.35rem;
   justify-self: start;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid var(--cp-color-primary);
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-primary-subtle);
-  color: var(--cp-color-primary);
-  font-size: var(--cp-font-size-xs);
+  padding: 0.3rem 0.55rem;
+  border: var(--cp-border-width-strong) solid var(--plate-ink);
+  border-radius: var(--cp-radius-sm);
+  background: var(--plate-accent);
+  color: var(--plate-accent-ink);
+  font-family: var(--cp-font-mono);
+  font-size: 0.68rem;
   font-weight: var(--cp-font-weight-semibold);
+  letter-spacing: var(--cp-letter-spacing-wide);
+  text-transform: uppercase;
 }
 
 .progressNote {
-  color: var(--cp-color-text-secondary);
+  color: var(--plate-muted);
   font-size: var(--cp-font-size-sm);
+  line-height: var(--cp-line-height-normal);
 }
 
 /* Language ------------------------------------------------------------ */
@@ -278,11 +297,11 @@
   display: flex;
   align-items: center;
   gap: var(--cp-space-3);
-  padding: var(--cp-space-3);
-  border: 1px solid var(--cp-color-border);
-  border-radius: var(--cp-radius-lg);
-  background: var(--cp-color-surface-sunken);
   min-width: 0;
+  padding: var(--cp-space-3);
+  border: var(--cp-border-width-strong) solid var(--plate-ink);
+  border-radius: var(--cp-radius-sm);
+  background: transparent;
 }
 
 .langTag,
@@ -290,9 +309,10 @@
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  min-width: 2.4rem;
-  padding: 0.25rem 0.5rem;
-  border-radius: var(--cp-radius-md);
+  min-width: 2.5rem;
+  padding: 0.3rem 0.5rem;
+  border: var(--cp-border-width-strong) solid var(--plate-ink);
+  border-radius: var(--cp-radius-sm);
   font-family: var(--cp-font-mono);
   font-size: 0.7rem;
   font-weight: var(--cp-font-weight-bold);
@@ -300,38 +320,36 @@
 }
 
 .langTag {
-  border: 1px solid var(--cp-color-border-strong);
-  background: var(--cp-color-surface);
-  color: var(--cp-color-text);
+  background: var(--plate-accent);
+  color: var(--plate-accent-ink);
 }
 
 .langTagAccent {
-  background: var(--cp-color-primary);
-  color: var(--cp-color-primary-contrast);
+  background: var(--plate-ink);
+  color: var(--plate-bg);
 }
 
 .langTrack {
   flex: 1;
   min-width: 0;
-  height: 0.45rem;
+  height: 0.55rem;
   overflow: hidden;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-border);
+  border: 1px solid var(--plate-ink);
+  background: transparent;
 }
 
 .langFill {
   display: block;
   height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--cp-color-primary), var(--cp-color-accent));
+  background: var(--plate-ink);
 }
 
 .langPair {
   min-width: 0;
-  color: var(--cp-color-text);
+  color: var(--plate-ink);
   font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
-  font-weight: var(--cp-font-weight-semibold);
+  font-weight: var(--cp-font-weight-bold);
   overflow-wrap: anywhere;
 }
 
@@ -341,12 +359,11 @@
   justify-self: center;
   width: 2rem;
   height: 2rem;
-  margin-block: -0.35rem;
-  border: 1px solid var(--cp-color-border);
+  margin-block: -0.45rem;
+  border: var(--cp-border-width-strong) solid var(--plate-ink);
   border-radius: var(--cp-radius-full);
-  background: var(--cp-color-surface);
-  color: var(--cp-color-primary);
-  box-shadow: var(--cp-shadow-xs);
+  background: var(--plate-accent);
+  color: var(--plate-accent-ink);
 }
 
 @media (max-width: 560px) {
@@ -357,5 +374,10 @@
   .ring {
     width: 6rem;
     height: 6rem;
+  }
+
+  .console,
+  .route {
+    box-shadow: 4px 4px 0 var(--plate-accent);
   }
 }

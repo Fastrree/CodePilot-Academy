@@ -8,6 +8,11 @@
  * Brand values (fixed): midnight navy #101827, blue #3987F6, accent #8CC8FF,
  * light background #F7F9FC. Accessible shades are derived from the brand hue for
  * text-bearing surfaces (see `color-primary`); the raw brand blue stays the accent.
+ *
+ * Visual world (ADR-0015, "Blueprint Flight Manual"): saturated cobalt blueprint
+ * sheets, drafting paper, highlighter yellow annotation and ink-navy manual
+ * pages. Blueprint/highlight/ink groups are fixed constants that stay the same
+ * in both themes; their contrast is asserted in `tokens.contrast.test.ts`.
  */
 
 export type TokenRecord = Readonly<Record<string, string>>;
@@ -32,8 +37,8 @@ export const globalTokens: TokenRecord = {
   "font-size-3xl": "1.875rem",
   "font-size-4xl": "2.25rem",
   "font-size-5xl": "3rem",
-  "font-size-hero": "clamp(2.6rem, 5.6vw, 5rem)",
-  "font-size-mega": "clamp(2.75rem, 9vw, 7rem)",
+  "font-size-hero": "clamp(2.6rem, 5.4vw, 5.25rem)",
+  "font-size-mega": "clamp(2.75rem, 8vw, 6rem)",
 
   // Typography — weights
   "font-weight-regular": "400",
@@ -42,7 +47,7 @@ export const globalTokens: TokenRecord = {
   "font-weight-bold": "700",
 
   // Typography — line heights
-  "line-height-tight": "1.2",
+  "line-height-tight": "1.1",
   "line-height-snug": "1.35",
   "line-height-normal": "1.5",
   "line-height-relaxed": "1.7",
@@ -50,19 +55,20 @@ export const globalTokens: TokenRecord = {
   // Typography — letter spacing
   "letter-spacing-tight": "-0.01em",
   "letter-spacing-display": "-0.03em",
+  "letter-spacing-poster": "-0.04em",
   "letter-spacing-normal": "0",
   "letter-spacing-wide": "0.02em",
   "letter-spacing-caps": "0.08em",
 
   // Typography — heading scale
   "heading-1-size": "2.25rem",
-  "heading-1-line-height": "1.15",
+  "heading-1-line-height": "1.12",
   "heading-1-weight": "700",
-  "heading-1-letter-spacing": "-0.02em",
+  "heading-1-letter-spacing": "-0.025em",
   "heading-2-size": "1.875rem",
-  "heading-2-line-height": "1.2",
+  "heading-2-line-height": "1.15",
   "heading-2-weight": "700",
-  "heading-2-letter-spacing": "-0.015em",
+  "heading-2-letter-spacing": "-0.02em",
   "heading-3-size": "1.5rem",
   "heading-3-line-height": "1.25",
   "heading-3-weight": "600",
@@ -96,20 +102,20 @@ export const globalTokens: TokenRecord = {
   "space-20": "5rem",
   "space-24": "6rem",
 
-  // Radius
+  // Radius — sharpen the product geometry toward drafted, cut-paper corners.
   "radius-none": "0",
-  "radius-sm": "0.25rem",
-  "radius-md": "0.5rem",
-  "radius-lg": "0.75rem",
-  "radius-xl": "1rem",
-  "radius-2xl": "1.5rem",
+  "radius-sm": "0.125rem",
+  "radius-md": "0.25rem",
+  "radius-lg": "0.5rem",
+  "radius-xl": "0.75rem",
+  "radius-2xl": "1rem",
   "radius-full": "9999px",
 
   // Shadows (minimum useful elevation levels)
   "shadow-xs": "0 1px 2px rgba(16, 24, 39, 0.06)",
-  "shadow-sm": "0 1px 3px rgba(16, 24, 39, 0.1), 0 1px 2px rgba(16, 24, 39, 0.06)",
-  "shadow-md": "0 4px 12px rgba(16, 24, 39, 0.1), 0 2px 4px rgba(16, 24, 39, 0.06)",
-  "shadow-lg": "0 12px 32px rgba(16, 24, 39, 0.16), 0 4px 8px rgba(16, 24, 39, 0.08)",
+  "shadow-sm": "0 2px 4px rgba(16, 24, 39, 0.08), 0 1px 2px rgba(16, 24, 39, 0.06)",
+  "shadow-md": "0 6px 16px -4px rgba(16, 24, 39, 0.14), 0 2px 4px rgba(16, 24, 39, 0.06)",
+  "shadow-lg": "0 18px 44px -16px rgba(16, 24, 39, 0.28), 0 6px 14px -6px rgba(16, 24, 39, 0.12)",
 
   // Motion
   "duration-instant": "0ms",
@@ -122,40 +128,65 @@ export const globalTokens: TokenRecord = {
   "transition-fast": "120ms cubic-bezier(0.2, 0, 0, 1)",
   "transition-normal": "200ms cubic-bezier(0.2, 0, 0, 1)",
 
-  // Brand constants (theme-independent brand values; the four fixed brand colors).
+  // Brand constants (theme-independent brand values; the fixed brand colors).
   "color-brand-navy": "#101827",
   "color-brand-blue": "#3987f6",
   "color-brand-sky": "#8cc8ff",
 
-  // Flight-deck surfaces — fixed deep-navy instrument panels used for dramatic
-  // brand moments (hero, CTA band, app banners, code blocks). They stay dark in
-  // BOTH themes, so every color used inside them must come from this constant
-  // group (never from theme-dependent semantic tokens). Contrast is asserted in
-  // `tokens.contrast.test.ts`.
-  "color-flight-bg": "#0a1222",
-  "color-flight-bg-deep": "#060b16",
-  "color-flight-surface": "#101c31",
-  "color-flight-surface-raised": "#14233d",
-  "color-flight-border": "rgba(140, 200, 255, 0.2)",
-  "color-flight-border-strong": "rgba(140, 200, 255, 0.44)",
-  "color-flight-text": "#f3f7fd",
-  "color-flight-text-secondary": "#c2d1e6",
-  "color-flight-text-muted": "#93a8c6",
-  "color-flight-accent": "#8cc8ff",
-  "color-flight-accent-strong": "#3987f6",
-  "color-flight-on-accent": "#06101f",
-  "color-flight-chip": "rgba(140, 200, 255, 0.12)",
-  "color-flight-grid": "rgba(140, 200, 255, 0.07)",
-  "color-flight-glow": "rgba(57, 135, 246, 0.32)",
-  "color-flight-glow-soft": "rgba(140, 200, 255, 0.22)",
-  "color-flight-glass": "rgba(243, 247, 253, 0.06)",
-  "color-flight-glass-strong": "rgba(243, 247, 253, 0.11)",
-  "color-flight-grid-strong": "rgba(140, 200, 255, 0.14)",
-  "color-flight-code-keyword": "#8cc8ff",
-  "color-flight-code-string": "#a7e8c5",
-  "color-flight-code-number": "#fcd38d",
-  "color-flight-code-fn": "#d5e4ff",
-  "color-flight-shadow": "rgba(0, 0, 0, 0.55)",
+  // Blueprint sheets — saturated cobalt fields fixed in BOTH themes (hero, auth
+  // showcase, closing CTA). Every color used inside them must come from this
+  // group or the highlight group, never from theme-dependent semantic tokens.
+  "color-blueprint-bg": "#1b3fd1",
+  "color-blueprint-bg-deep": "#102c9c",
+  "color-blueprint-bg-bright": "#2a4fe0",
+  "color-blueprint-grid": "rgba(247, 244, 234, 0.12)",
+  "color-blueprint-grid-strong": "rgba(247, 244, 234, 0.26)",
+  "color-blueprint-border": "rgba(247, 244, 234, 0.34)",
+  "color-blueprint-border-strong": "rgba(247, 244, 234, 0.72)",
+  "color-blueprint-text": "#faf7ee",
+  "color-blueprint-text-secondary": "#d6ddff",
+  "color-blueprint-text-muted": "#b9c5fb",
+  "color-blueprint-chip": "rgba(247, 244, 234, 0.14)",
+  "color-blueprint-shadow": "rgba(4, 10, 36, 0.45)",
+  "color-blueprint-code-keyword": "#ffd43b",
+  "color-blueprint-code-string": "#c8f5d8",
+  "color-blueprint-code-number": "#ffd0b8",
+  "color-blueprint-code-fn": "#ffffff",
+
+  // Highlighter yellow — annotation marks and full poster bands, fixed in both themes.
+  "color-highlight": "#ffd43b",
+  "color-highlight-strong": "#ffc21f",
+  "color-on-highlight": "#101827",
+  "color-highlight-text-secondary": "#3f3413",
+
+  // Drafting paper — fixed light sheets placed on blueprint/ink panels (hero
+  // preview sheet, lesson draft sheet). Always light in both themes so content
+  // on top of a cobalt or ink field stays readable regardless of theme.
+  "color-paper-bg": "#fbf9f3",
+  "color-paper-sunken": "#ece7da",
+  "color-paper-text": "#101827",
+  "color-paper-text-secondary": "#3c475c",
+  "color-paper-text-muted": "#5a6579",
+  "color-paper-border": "#cfc8b8",
+
+  // Ink manual pages — deep navy pages fixed in BOTH themes (steps section,
+  // footer, code blocks, dashboard continue card).
+  "color-ink-bg": "#0b1226",
+  "color-ink-bg-deep": "#070c1a",
+  "color-ink-surface": "#111b36",
+  "color-ink-border": "rgba(247, 244, 234, 0.18)",
+  "color-ink-border-strong": "rgba(247, 244, 234, 0.4)",
+  "color-ink-text": "#f7f4ea",
+  "color-ink-text-secondary": "#c7cee2",
+  "color-ink-text-muted": "#a0aac4",
+  "color-ink-accent": "#ffd43b",
+  "color-ink-accent-blue": "#8cc8ff",
+  "color-ink-chip": "rgba(247, 244, 234, 0.12)",
+  "color-ink-shadow": "rgba(0, 0, 0, 0.45)",
+  "color-ink-code-keyword": "#ffd43b",
+  "color-ink-code-string": "#a7e8c5",
+  "color-ink-code-number": "#ffb59e",
+  "color-ink-code-fn": "#e6ebf5",
 
   // Z-index scale
   "z-base": "0",
@@ -190,25 +221,26 @@ export const globalTokens: TokenRecord = {
  * semantic token keeps its meaning in both themes (only shades change, never roles).
  */
 export const lightTokens: TokenRecord = {
-  "color-bg": "#f7f9fc",
-  "color-surface": "#ffffff",
+  // Drafting paper: warm off-white sheets with ink-navy type (ADR-0015).
+  "color-bg": "#f3f0e7",
+  "color-surface": "#fbf9f3",
   "color-surface-elevated": "#ffffff",
-  "color-surface-sunken": "#eef2f7",
+  "color-surface-sunken": "#e8e3d6",
   "color-text": "#101827",
-  "color-text-secondary": "#475569",
-  "color-text-muted": "#64748b",
+  "color-text-secondary": "#3c475c",
+  "color-text-muted": "#5a6579",
   "color-text-inverse": "#ffffff",
-  "color-border": "#e2e8f0",
-  "color-border-strong": "#cbd5e1",
+  "color-border": "#d6d0c2",
+  "color-border-strong": "#b5ae9c",
   // Form-control boundary (WCAG 2.2 AA 1.4.11). Purpose-built for the weighted
   // control edge; NOT decorative. Use `color-border`/`color-border-strong` for
   // cards, dividers and soft control chrome.
-  "color-control-border": "#7d8899",
-  "color-primary": "#2661b8",
-  "color-primary-hover": "#1f52a0",
-  "color-primary-active": "#1a4587",
+  "color-control-border": "#7a7566",
+  "color-primary": "#1b3fd1",
+  "color-primary-hover": "#1534b3",
+  "color-primary-active": "#102a96",
   "color-primary-contrast": "#ffffff",
-  "color-primary-subtle": "#eef5ff",
+  "color-primary-subtle": "#e6eaff",
   "color-accent": "#3987f6",
   "color-accent-soft": "#8cc8ff",
   "color-success": "#047857",
@@ -224,32 +256,33 @@ export const lightTokens: TokenRecord = {
   "color-info": "#0369a1",
   "color-info-bg": "#f0f9ff",
   "color-info-border": "#bae6fd",
-  "color-focus": "#3987f6",
+  "color-focus": "#1b3fd1",
   "color-overlay": "rgba(16, 24, 39, 0.55)",
-  "color-selection-bg": "#8cc8ff",
-  "color-skeleton": "#e2e8f0",
-  "color-skeleton-highlight": "#eef2f7",
+  "color-selection-bg": "#ffd43b",
+  "color-selection-text": "#101827",
+  "color-skeleton": "#e3ddcf",
+  "color-skeleton-highlight": "#efebe0",
 };
 
 /** Semantic colors — dark theme (same keys as `lightTokens`). */
 export const darkTokens: TokenRecord = {
-  "color-bg": "#0b1120",
-  "color-surface": "#101827",
-  "color-surface-elevated": "#16203a",
-  "color-surface-sunken": "#0b1120",
-  "color-text": "#eef2f7",
-  "color-text-secondary": "#c3cede",
-  "color-text-muted": "#9fb0c7",
+  "color-bg": "#080e1f",
+  "color-surface": "#0e1730",
+  "color-surface-elevated": "#14203f",
+  "color-surface-sunken": "#0a1226",
+  "color-text": "#f4f1e8",
+  "color-text-secondary": "#c4cce0",
+  "color-text-muted": "#96a3c2",
   "color-text-inverse": "#101827",
-  "color-border": "rgba(255, 255, 255, 0.14)",
-  "color-border-strong": "rgba(255, 255, 255, 0.26)",
+  "color-border": "rgba(244, 241, 232, 0.14)",
+  "color-border-strong": "rgba(244, 241, 232, 0.3)",
   // Form-control boundary (WCAG 2.2 AA 1.4.11) — see `lightTokens`.
-  "color-control-border": "#636d7c",
-  "color-primary": "#7db0fa",
-  "color-primary-hover": "#9cc4fb",
-  "color-primary-active": "#b9d6fd",
-  "color-primary-contrast": "#06101f",
-  "color-primary-subtle": "#13233d",
+  "color-control-border": "#74809b",
+  "color-primary": "#8cb4ff",
+  "color-primary-hover": "#a9c8ff",
+  "color-primary-active": "#c4d9ff",
+  "color-primary-contrast": "#07102a",
+  "color-primary-subtle": "#15254d",
   "color-accent": "#3987f6",
   "color-accent-soft": "#8cc8ff",
   "color-success": "#6ee7b7",
@@ -265,9 +298,10 @@ export const darkTokens: TokenRecord = {
   "color-info": "#7dd3fc",
   "color-info-bg": "#0e2a3a",
   "color-info-border": "#1e5675",
-  "color-focus": "#8cc8ff",
+  "color-focus": "#ffd43b",
   "color-overlay": "rgba(3, 7, 18, 0.68)",
-  "color-selection-bg": "#1e3a5f",
+  "color-selection-bg": "#2a49c9",
+  "color-selection-text": "#ffffff",
   "color-skeleton": "#1e293b",
   "color-skeleton-highlight": "#334155",
 };

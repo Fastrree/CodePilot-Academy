@@ -81,42 +81,82 @@ function assertControlBorderContrast(tokens: Record<string, string>, label: stri
 }
 
 /**
- * Flight-deck panels stay dark in both themes. Their colors are fixed tokens, so
- * they are verified once here against every flight surface they can appear on.
+ * Blueprint, highlighter and ink panels keep their own fixed palette in both
+ * themes (ADR-0015). They are verified once here against every surface they can
+ * appear on, independent of the active theme.
  */
-describe("flight-deck panel contrast (constant tokens, WCAG 2.2 AA)", () => {
-  const flightSurfaces = ["color-flight-bg", "color-flight-bg-deep", "color-flight-surface", "color-flight-surface-raised"];
-  const flightText = [
-    "color-flight-text",
-    "color-flight-text-secondary",
-    "color-flight-text-muted",
-    "color-flight-accent",
-    "color-flight-code-keyword",
-    "color-flight-code-string",
-    "color-flight-code-number",
-    "color-flight-code-fn",
-  ];
-
-  it("text and code tokens reach 4.5:1 on every flight surface", () => {
-    for (const surface of flightSurfaces) {
-      for (const foreground of flightText) {
+describe("blueprint, highlighter and ink panels (constant tokens, WCAG 2.2 AA)", () => {
+  it("blueprint text and code tokens reach 4.5:1 on blueprint sheets", () => {
+    const surfaces = ["color-blueprint-bg", "color-blueprint-bg-deep"];
+    const foregrounds = [
+      "color-blueprint-text",
+      "color-blueprint-text-secondary",
+      "color-blueprint-text-muted",
+      "color-highlight",
+      "color-blueprint-code-keyword",
+      "color-blueprint-code-string",
+      "color-blueprint-code-number",
+      "color-blueprint-code-fn",
+    ];
+    for (const surface of surfaces) {
+      for (const foreground of foregrounds) {
         const ratio = contrast(globalTokens[foreground], globalTokens[surface]);
-        expect(
-          ratio,
-          `${foreground} on ${surface} = ${ratio.toFixed(2)}:1`,
-        ).toBeGreaterThanOrEqual(4.5);
+        expect(ratio, `${foreground} on ${surface} = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
       }
     }
   });
 
-  it("button text on the flight accent colors reaches 4.5:1", () => {
-    for (const accent of ["color-flight-accent", "color-flight-accent-strong"]) {
-      const ratio = contrast(globalTokens["color-flight-on-accent"], globalTokens[accent]);
-      expect(
-        ratio,
-        `color-flight-on-accent on ${accent} = ${ratio.toFixed(2)}:1`,
-      ).toBeGreaterThanOrEqual(4.5);
+  it("highlighter yellow carries ink text at 4.5:1", () => {
+    for (const [key, minimum] of [
+      ["color-on-highlight", 4.5],
+      ["color-highlight-text-secondary", 4.5],
+      ["color-blueprint-bg", 4.5],
+    ] as const) {
+      const ratio = contrast(globalTokens[key], globalTokens["color-highlight"]);
+      expect(ratio, `${key} on color-highlight = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(minimum);
     }
+  });
+
+  it("ink manual pages carry text and code tokens at 4.5:1", () => {
+    const surfaces = ["color-ink-bg", "color-ink-bg-deep", "color-ink-surface"];
+    const foregrounds = [
+      "color-ink-text",
+      "color-ink-text-secondary",
+      "color-ink-text-muted",
+      "color-ink-accent",
+      "color-ink-accent-blue",
+      "color-ink-code-keyword",
+      "color-ink-code-string",
+      "color-ink-code-number",
+      "color-ink-code-fn",
+    ];
+    for (const surface of surfaces) {
+      for (const foreground of foregrounds) {
+        const ratio = contrast(globalTokens[foreground], globalTokens[surface]);
+        expect(ratio, `${foreground} on ${surface} = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("paper sheets keep ink text readable on both paper grounds", () => {
+    for (const ground of ["color-paper-bg", "color-paper-sunken"]) {
+      for (const foreground of [
+        "color-paper-text",
+        "color-paper-text-secondary",
+        "color-paper-text-muted",
+      ]) {
+        const ratio = contrast(globalTokens[foreground], globalTokens[ground]);
+        expect(ratio, `${foreground} on ${ground} = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    expect(
+      contrast(globalTokens["color-blueprint-bg"], globalTokens["color-paper-bg"]),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("selection pairs stay readable in both themes", () => {
+    expect(contrast(lightTokens["color-selection-text"], lightTokens["color-selection-bg"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(darkTokens["color-selection-text"], darkTokens["color-selection-bg"])).toBeGreaterThanOrEqual(4.5);
   });
 });
 

@@ -1,18 +1,24 @@
+/*
+ * Split-screen auth shell: a drafting-paper form sheet beside a fixed cobalt
+ * blueprint panel. The showcase only uses fixed blueprint / highlight / ink
+ * tokens, so it looks identical and stays readable in both themes.
+ */
+
 .wrap {
-  padding-block: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 3.5rem);
 }
 
 .shell {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   width: 100%;
   max-width: 68rem;
   margin-inline: auto;
   overflow: hidden;
-  border: var(--cp-border-width) solid var(--cp-color-border);
-  border-radius: var(--cp-radius-2xl);
+  border: var(--cp-border-width-strong) solid var(--cp-color-text);
+  border-radius: var(--cp-radius-sm);
   background: var(--cp-color-surface);
-  box-shadow: var(--cp-shadow-lg);
+  box-shadow: 10px 10px 0 var(--cp-color-blueprint-bg);
 }
 
 .card {
@@ -22,7 +28,7 @@
   justify-content: center;
   width: 100%;
   min-width: 0;
-  padding: clamp(1.5rem, 4vw, var(--cp-space-8));
+  padding: clamp(1.75rem, 4vw, 3rem);
 }
 
 .card > * {
@@ -33,11 +39,12 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, var(--cp-color-brand-blue), var(--cp-color-brand-sky));
+  height: 6px;
+  border-bottom: 1px solid var(--cp-color-on-highlight);
+  background: var(--cp-color-highlight);
 }
 
-/* Cockpit showcase panel ---------------------------------------------- */
+/* Cobalt blueprint showcase panel ------------------------------------- */
 
 .showcase {
   position: relative;
@@ -49,41 +56,76 @@
   min-width: 0;
   overflow: hidden;
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-inline-start: 1px solid var(--cp-color-flight-border);
-  background:
-    radial-gradient(28rem 20rem at 100% 0%, var(--cp-color-flight-glow), transparent 66%),
-    radial-gradient(24rem 18rem at 0% 100%, var(--cp-color-flight-glow-soft), transparent 70%),
-    linear-gradient(165deg, var(--cp-color-flight-surface) 0%, var(--cp-color-flight-bg-deep) 100%);
-  color: var(--cp-color-flight-text);
+  border-inline-start: 4px solid var(--cp-color-highlight);
+  background-color: var(--cp-color-blueprint-bg);
+  background-image:
+    linear-gradient(var(--cp-color-blueprint-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-color-blueprint-grid) 1px, transparent 1px),
+    linear-gradient(var(--cp-color-blueprint-grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-color-blueprint-grid-strong) 1px, transparent 1px);
+  background-size:
+    32px 32px,
+    32px 32px,
+    128px 128px,
+    128px 128px;
+  color: var(--cp-color-blueprint-text);
 }
 
 .showcaseGrid {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(var(--cp-color-flight-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--cp-color-flight-grid) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse at 75% 30%, black 10%, transparent 76%);
-  -webkit-mask-image: radial-gradient(ellipse at 75% 30%, black 10%, transparent 76%);
+  inset: auto 0 0;
+  z-index: 0;
+  height: 12px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--cp-color-blueprint-border) 0 1px,
+    transparent 1px 20px
+  );
   pointer-events: none;
 }
 
 .showcaseOrbit {
   position: absolute;
-  right: -9rem;
-  bottom: -11rem;
-  z-index: -1;
-  width: 26rem;
-  height: 26rem;
-  border: 1px solid var(--cp-color-flight-border);
+  right: -8rem;
+  bottom: -9rem;
+  z-index: 0;
+  width: 24rem;
+  height: 24rem;
+  border: var(--cp-border-width-strong) solid var(--cp-color-blueprint-border);
   border-radius: 50%;
-  box-shadow:
-    0 0 0 3.5rem var(--cp-color-flight-grid),
-    0 0 0 3.6rem var(--cp-color-flight-border),
-    inset 0 0 7rem var(--cp-color-flight-glow);
   pointer-events: none;
+}
+
+.showcaseOrbit::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border: 1px dashed var(--cp-color-blueprint-border-strong);
+  border-radius: 50%;
+}
+
+.showcaseOrbit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+        var(--cp-color-blueprint-border-strong),
+        var(--cp-color-blueprint-border-strong)
+      )
+      center / 100% 1px no-repeat,
+    linear-gradient(
+        var(--cp-color-blueprint-border-strong),
+        var(--cp-color-blueprint-border-strong)
+      )
+      center / 1px 100% no-repeat;
+}
+
+.showcaseTop,
+.showcaseBody {
+  position: relative;
+  z-index: 1;
 }
 
 .showcaseTop {
@@ -99,19 +141,19 @@
   align-items: center;
   gap: 0.6rem;
   min-width: 0;
-  color: var(--cp-color-flight-text);
+  color: var(--cp-color-blueprint-text);
   font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
-  font-weight: var(--cp-font-weight-semibold);
+  font-weight: var(--cp-font-weight-bold);
   letter-spacing: var(--cp-letter-spacing-tight);
 }
 
 .showcaseEyebrow {
-  padding: 0.3rem 0.65rem;
-  border: 1px solid var(--cp-color-flight-border-strong);
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-flight-chip);
-  color: var(--cp-color-flight-accent);
+  padding: 0.3rem 0.6rem;
+  border: var(--cp-border-width-strong) solid var(--cp-color-on-highlight);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
   font-family: var(--cp-font-mono);
   font-size: 0.66rem;
   font-weight: var(--cp-font-weight-semibold);
@@ -120,20 +162,18 @@
 }
 
 .showcaseBody {
-  position: relative;
-  z-index: 1;
   display: grid;
   gap: var(--cp-space-4);
 }
 
 .showcaseTitle {
   margin: 0;
-  max-width: 14ch;
-  color: var(--cp-color-flight-text);
+  max-width: 15ch;
+  color: var(--cp-color-blueprint-text);
   font-family: var(--cp-font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
   font-weight: var(--cp-font-weight-bold);
-  line-height: 1.06;
+  line-height: 1.04;
   letter-spacing: var(--cp-letter-spacing-display);
   text-wrap: balance;
 }
@@ -141,7 +181,7 @@
 .showcaseText {
   margin: 0;
   max-width: 30rem;
-  color: var(--cp-color-flight-text-secondary);
+  color: var(--cp-color-blueprint-text-secondary);
   font-size: var(--cp-font-size-sm);
   line-height: var(--cp-line-height-relaxed);
 }
@@ -158,7 +198,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
-  color: var(--cp-color-flight-text-secondary);
+  color: var(--cp-color-blueprint-text);
   font-size: var(--cp-font-size-sm);
   line-height: var(--cp-line-height-snug);
 }
@@ -169,10 +209,10 @@
   flex-shrink: 0;
   width: 1.5rem;
   height: 1.5rem;
-  border: 1px solid var(--cp-color-flight-border-strong);
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-flight-chip);
-  color: var(--cp-color-flight-code-string);
+  border: var(--cp-border-width-strong) solid var(--cp-color-on-highlight);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
 }
 
 .showcaseSnippet {
@@ -181,14 +221,14 @@
   margin-top: var(--cp-space-1);
   padding: var(--cp-space-3) var(--cp-space-4);
   overflow-x: auto;
-  border: 1px solid var(--cp-color-flight-border);
-  border-radius: var(--cp-radius-lg);
-  background: var(--cp-color-flight-bg-deep);
-  color: var(--cp-color-flight-text-secondary);
+  border: var(--cp-border-width-strong) solid var(--cp-color-ink-bg);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-ink-bg-deep);
+  color: var(--cp-color-ink-text-secondary);
   font-family: var(--cp-font-mono);
   font-size: 0.72rem;
   line-height: 1.65;
-  box-shadow: inset 0 1px 0 var(--cp-color-flight-glass-strong);
+  box-shadow: 5px 5px 0 var(--cp-color-highlight);
 }
 
 .snippetLine {
@@ -196,19 +236,19 @@
 }
 
 .tokKeyword {
-  color: var(--cp-color-flight-code-keyword);
+  color: var(--cp-color-ink-code-keyword);
 }
 
 .tokString {
-  color: var(--cp-color-flight-code-string);
+  color: var(--cp-color-ink-code-string);
 }
 
 .tokNumber {
-  color: var(--cp-color-flight-code-number);
+  color: var(--cp-color-ink-code-number);
 }
 
 .tokFunction {
-  color: var(--cp-color-flight-code-fn);
+  color: var(--cp-color-ink-code-fn);
 }
 
 /* Form bits ----------------------------------------------------------- */
@@ -254,16 +294,25 @@
   justify-content: center;
   min-height: 44px;
   padding: var(--cp-space-2) var(--cp-space-5);
-  border-radius: var(--cp-radius-md);
-  background: var(--cp-color-primary);
-  color: var(--cp-color-primary-contrast);
+  border: var(--cp-border-width-strong) solid var(--cp-color-on-highlight);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
+  font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
-  font-weight: var(--cp-font-weight-semibold);
+  font-weight: var(--cp-font-weight-bold);
   text-decoration: none;
+  box-shadow: 3px 3px 0 var(--cp-color-blueprint-bg);
+  transition:
+    background-color var(--cp-transition-fast),
+    transform var(--cp-transition-fast),
+    box-shadow var(--cp-transition-fast);
 }
 
 .primaryLink:hover {
-  background: var(--cp-color-primary-hover);
+  background: var(--cp-color-highlight-strong);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--cp-color-blueprint-bg);
 }
 
 .paragraph {
@@ -287,11 +336,12 @@
   .shell {
     grid-template-columns: minmax(0, 1fr);
     max-width: 34rem;
+    box-shadow: 7px 7px 0 var(--cp-color-blueprint-bg);
   }
 
   .showcase {
     border-inline-start: 0;
-    border-top: 1px solid var(--cp-color-flight-border);
+    border-top: 4px solid var(--cp-color-highlight);
   }
 
   .showcaseTitle {
@@ -307,6 +357,7 @@
 @media (max-width: 480px) {
   .card {
     padding: var(--cp-space-5);
+    padding-top: calc(var(--cp-space-5) + 0.4rem);
   }
 
   .showcase {
@@ -319,7 +370,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .showcaseSnippet {
-    box-shadow: none;
+  .primaryLink {
+    transition: none;
+  }
+
+  .primaryLink:hover {
+    transform: none;
   }
 }

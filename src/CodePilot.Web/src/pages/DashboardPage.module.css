@@ -46,52 +46,24 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-color: var(--cp-color-flight-border);
-  background:
-    radial-gradient(32rem 16rem at 100% 0%, var(--cp-color-flight-glow), transparent 65%),
-    linear-gradient(160deg, var(--cp-color-flight-surface) 0%, var(--cp-color-flight-bg-deep) 100%);
-  box-shadow: 0 24px 48px -30px var(--cp-color-flight-shadow);
-  color: var(--cp-color-flight-text);
-}
-
-.continueCard::after {
-  content: "";
-  position: absolute;
-  right: -7rem;
-  bottom: -9rem;
-  z-index: -1;
-  width: 22rem;
-  height: 22rem;
-  border: 1px solid var(--cp-color-flight-border);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 3rem var(--cp-color-flight-grid),
-    0 0 0 3.1rem var(--cp-color-flight-border),
-    inset 0 0 6rem var(--cp-color-flight-glow);
-  pointer-events: none;
-}
-
-.continueCard::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  padding-bottom: calc(var(--cp-space-6) + 0.5rem);
+  border: var(--cp-border-width-strong) solid var(--cp-color-ink-bg-deep);
+  border-radius: var(--cp-radius-sm);
+  background-color: var(--cp-color-ink-bg);
   background-image:
-    linear-gradient(var(--cp-color-flight-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--cp-color-flight-grid) 1px, transparent 1px);
-  background-size: 34px 34px;
-  mask-image: radial-gradient(ellipse at 80% 0%, black 10%, transparent 72%);
-  -webkit-mask-image: radial-gradient(ellipse at 80% 0%, black 10%, transparent 72%);
-  pointer-events: none;
+    linear-gradient(var(--cp-color-ink-chip) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-color-ink-chip) 1px, transparent 1px);
+  background-size: 32px 32px;
+  box-shadow: 8px 8px 0 var(--cp-color-highlight);
+  color: var(--cp-color-ink-text);
 }
 
-.continueCard h2,
-.continueCard h3 {
-  color: var(--cp-color-flight-text);
-}
-
+/* Drafted title-block strip inside the ink manual card. */
 .continueCard h2 {
-  color: var(--cp-color-flight-accent);
+  margin: 0;
+  padding-bottom: var(--cp-space-2);
+  border-bottom: 1px solid var(--cp-color-ink-border);
+  color: var(--cp-color-highlight);
   font-family: var(--cp-font-mono);
   font-size: var(--cp-font-size-xs);
   font-weight: var(--cp-font-weight-semibold);
@@ -100,14 +72,21 @@
 }
 
 .continueCard h3 {
+  margin: 0;
+  color: var(--cp-color-ink-text);
   font-family: var(--cp-font-display);
-  font-size: var(--cp-font-size-2xl);
-  line-height: 1.15;
-  letter-spacing: var(--cp-letter-spacing-tight);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: var(--cp-font-weight-bold);
+  line-height: 1.1;
+  letter-spacing: var(--cp-letter-spacing-display);
 }
 
 .continueCard p {
-  color: var(--cp-color-flight-text-secondary);
+  color: var(--cp-color-ink-text-secondary);
+}
+
+.continueCard :focus-visible {
+  outline-color: var(--cp-color-highlight);
 }
 
 /* Alerts keep their own accessible foreground/background pair inside the panel. */
@@ -117,12 +96,14 @@
 }
 
 .continueCard :global(a).primaryLink {
-  background: var(--cp-color-flight-accent);
-  color: var(--cp-color-flight-on-accent);
+  border-color: var(--cp-color-on-highlight);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
 }
 
 .continueCard :global(a).primaryLink:hover {
-  background: var(--cp-color-flight-text);
+  background: var(--cp-color-highlight-strong);
+  color: var(--cp-color-on-highlight);
 }
 
 .primaryLink,
@@ -132,20 +113,28 @@
   justify-content: center;
   min-height: 44px;
   padding: var(--cp-space-2) var(--cp-space-5);
-  border: var(--cp-border-width) solid transparent;
-  border-radius: var(--cp-radius-md);
+  border: var(--cp-border-width-strong) solid transparent;
+  border-radius: var(--cp-radius-sm);
+  font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
-  font-weight: var(--cp-font-weight-semibold);
+  font-weight: var(--cp-font-weight-bold);
+  line-height: 1;
   text-decoration: none;
+  transition:
+    background-color var(--cp-transition-fast),
+    border-color var(--cp-transition-fast),
+    color var(--cp-transition-fast);
 }
 
 .primaryLink {
-  background: var(--cp-color-primary);
-  color: var(--cp-color-primary-contrast);
+  border-color: var(--cp-color-on-highlight);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
+  box-shadow: 3px 3px 0 var(--cp-color-blueprint-bg);
 }
 
 .primaryLink:hover {
-  background: var(--cp-color-primary-hover);
+  background: var(--cp-color-highlight-strong);
 }
 
 .secondaryLink {

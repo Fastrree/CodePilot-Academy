@@ -1,3 +1,9 @@
+/*
+ * Public drafting-paper chrome: non-sticky header framed by an ink rule and a
+ * blueprint/highlighter masthead stripe, and a paper footer that keeps
+ * semantic text tones readable in both themes.
+ */
+
 .page {
   min-height: 100%;
   display: flex;
@@ -11,12 +17,14 @@
   top: var(--cp-space-2);
   z-index: var(--cp-z-tooltip);
   padding: var(--cp-space-2) var(--cp-space-4);
-  border: var(--cp-border-width-strong) solid var(--cp-color-focus);
-  border-radius: var(--cp-radius-md);
-  background: var(--cp-color-surface);
-  color: var(--cp-color-text);
-  font-weight: var(--cp-font-weight-semibold);
+  border: var(--cp-border-width-strong) solid var(--cp-color-on-highlight);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
+  font-family: var(--cp-font-display);
+  font-weight: var(--cp-font-weight-bold);
   text-decoration: none;
+  box-shadow: 4px 4px 0 var(--cp-color-blueprint-bg);
   transform: translateY(-200%);
 }
 
@@ -26,7 +34,7 @@
 
 .header {
   position: relative;
-  border-bottom: var(--cp-border-width) solid var(--cp-color-border);
+  border-bottom: var(--cp-border-width-strong) solid var(--cp-color-text);
   background: var(--cp-color-surface);
 }
 
@@ -34,8 +42,12 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 2px;
-  background: linear-gradient(90deg, var(--cp-color-brand-blue), var(--cp-color-brand-sky));
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--cp-color-blueprint-bg) calc(100% - 5rem),
+    var(--cp-color-highlight) calc(100% - 5rem)
+  );
 }
 
 .headerInner {
@@ -61,25 +73,30 @@
 }
 
 .brand:hover .logo {
-  transform: translateY(-1px) rotate(-3deg);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--cp-color-highlight);
 }
 
+/* Sharp cut-paper brand square: fixed cobalt tile, ink frame, highlighter tab. */
 .logo {
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: var(--cp-radius-lg);
-  background: linear-gradient(135deg, var(--cp-color-accent), var(--cp-color-accent-soft));
-  color: var(--cp-color-brand-navy);
-  box-shadow: 0 8px 18px -10px var(--cp-color-flight-glow);
-  transition: transform var(--cp-transition-normal);
+  width: 2.4rem;
+  height: 2.4rem;
+  border: var(--cp-border-width-strong) solid var(--cp-color-brand-navy);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-blueprint-bg);
+  color: var(--cp-color-blueprint-text);
+  box-shadow: 3px 3px 0 var(--cp-color-highlight);
+  transition:
+    transform var(--cp-transition-fast),
+    box-shadow var(--cp-transition-fast);
 }
 
 .logo svg {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .brandName {
@@ -108,36 +125,49 @@
   justify-content: center;
   min-height: 44px;
   padding: var(--cp-space-2) var(--cp-space-4);
-  border: var(--cp-border-width) solid transparent;
-  border-radius: var(--cp-radius-md);
+  border: var(--cp-border-width-strong) solid transparent;
+  border-radius: var(--cp-radius-sm);
   font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
-  font-weight: var(--cp-font-weight-semibold);
+  font-weight: var(--cp-font-weight-bold);
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   transition:
     background-color var(--cp-transition-fast),
     border-color var(--cp-transition-fast),
-    color var(--cp-transition-fast);
+    color var(--cp-transition-fast),
+    transform var(--cp-transition-fast),
+    box-shadow var(--cp-transition-fast);
 }
 
 .primaryLink {
-  background: var(--cp-color-primary);
-  color: var(--cp-color-primary-contrast);
+  border-color: var(--cp-color-on-highlight);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
+  box-shadow: 3px 3px 0 var(--cp-color-blueprint-bg);
 }
 
 .primaryLink:hover {
-  background: var(--cp-color-primary-hover);
+  background: var(--cp-color-highlight-strong);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--cp-color-blueprint-bg);
+}
+
+.primaryLink:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--cp-color-blueprint-bg);
 }
 
 .secondaryLink {
-  border-color: var(--cp-color-border-strong);
+  border-color: var(--cp-color-text);
   color: var(--cp-color-text);
 }
 
 .secondaryLink:hover {
-  border-color: var(--cp-color-primary);
-  color: var(--cp-color-primary);
+  border-color: var(--cp-color-text);
+  background: var(--cp-color-text);
+  color: var(--cp-color-bg);
 }
 
 .main {
@@ -151,7 +181,7 @@
 }
 
 .footer {
-  border-top: var(--cp-border-width) solid var(--cp-color-border);
+  border-top: var(--cp-border-width-strong) solid var(--cp-color-text);
   padding-block: var(--cp-space-8);
   background: var(--cp-color-surface);
 }
@@ -189,9 +219,16 @@
 }
 
 .footerSlogan {
-  color: var(--cp-color-primary);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--cp-color-on-highlight);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
   font-family: var(--cp-font-mono);
   font-size: var(--cp-font-size-xs);
+  font-weight: var(--cp-font-weight-semibold);
   letter-spacing: var(--cp-letter-spacing-caps);
   text-transform: uppercase;
 }
@@ -207,5 +244,19 @@
 
   .actions {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .primaryLink,
+  .secondaryLink {
+    transition: none;
+  }
+
+  .brand:hover .logo,
+  .primaryLink:hover,
+  .primaryLink:active {
+    transform: none;
   }
 }

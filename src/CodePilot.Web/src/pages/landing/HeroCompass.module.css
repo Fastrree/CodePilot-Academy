@@ -1,77 +1,82 @@
+/*
+ * Cobalt blueprint stage behind the hero copy: Three.js renders the voxel C#
+ * mark here; the CSS drafting frame is the no-WebGL / reduced-motion fallback.
+ */
 .stage {
   position: absolute;
-  top: 50%;
-  right: max(-8rem, -4vw);
+  top: 0;
+  right: 0;
   z-index: 0;
-  width: min(54rem, 64vw);
-  aspect-ratio: 1;
-  transform: translateY(-50%);
+  width: min(56rem, 58vw);
+  height: 100%;
+  overflow: hidden;
   pointer-events: none;
 }
 
 .canvas {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  transition: opacity 0.6s var(--cp-ease-out);
 }
 
-.canvas[data-ready="true"] {
-  opacity: 1;
-}
-
-.ringOuter,
-.ringMid,
-.ringInner {
+.frame {
   position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
+  top: 16%;
+  right: 9%;
+  width: 42%;
+  aspect-ratio: 1.35;
+  border: 1px solid var(--cp-color-blueprint-border);
 }
 
-.ringOuter {
-  inset: 4%;
-  border: 1px solid var(--cp-color-flight-border);
-  background: radial-gradient(circle, var(--cp-color-flight-glow), transparent 62%);
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  background: var(--cp-color-blueprint-border);
 }
 
-.ringMid {
-  inset: 14%;
-  border: 1px dashed var(--cp-color-flight-border);
-  animation: hero-compass-spin 110s linear infinite reverse;
+.frame::before {
+  inset: -12% auto;
+  left: 50%;
+  width: 1px;
 }
 
-.ringInner {
-  inset: 27%;
-  border: 1px dashed var(--cp-color-flight-border-strong);
-  animation: hero-compass-spin 70s linear infinite;
+.frame::after {
+  inset: auto -10%;
+  top: 50%;
+  height: 1px;
 }
 
-@keyframes hero-compass-spin {
-  to {
-    transform: rotate(360deg);
-  }
+.cross {
+  position: absolute;
+  right: 30%;
+  bottom: 18%;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--cp-color-blueprint-border-strong);
+  border-radius: var(--cp-radius-full);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ringInner,
-  .ringMid {
-    animation: none;
-  }
+.block {
+  position: absolute;
+  top: 26%;
+  right: 13%;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: var(--cp-color-highlight);
+  box-shadow: 6px 6px 0 var(--cp-color-ink-bg);
+  transform: rotate(8deg);
+}
 
-  .canvas {
-    transition: none;
-  }
+.stage[data-ready="true"] .frame,
+.stage[data-ready="true"] .cross,
+.stage[data-ready="true"] .block {
+  display: none;
 }
 
 @media (max-width: 960px) {
   .stage {
-    top: 16%;
-    right: 50%;
-    width: min(34rem, 125vw);
-    transform: translate(50%, -50%);
-    opacity: 0.55;
+    display: none;
   }
 }

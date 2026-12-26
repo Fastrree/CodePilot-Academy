@@ -1,7 +1,7 @@
 # ADR-0013 — Flight Deck visual identity, motion and graphics approach
 
 **Date:** 2026-12-25
-**Status:** Accepted
+**Status:** Superseded by ADR-0015 (visual language; motion/graphics constraints remain in force)
 **Deciders:** Product + Engineering
 **Related:** ADR-0005 (brand/theming), ADR-0011 (design system), ADR-0012
 (learner experience); `docs/architecture/frontend-design-system.md`,

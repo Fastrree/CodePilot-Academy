@@ -1,7 +1,7 @@
 # ADR-0014 — Flight Deck v2: interactive cockpit preview, scroll-driven lesson console and split-screen auth
 
 **Date:** 2026-12-25
-**Status:** Accepted
+**Status:** Superseded in part by ADR-0015 (visual language; interactive patterns remain in force)
 **Deciders:** Product + Engineering
 **Related:** ADR-0013 (Flight Deck identity, motion, graphics — retained as the
 foundation), ADR-0011 (design system), ADR-0012 (learner experience);

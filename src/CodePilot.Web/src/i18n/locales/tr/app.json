@@ -10,6 +10,8 @@
   "landing": {
     "eyebrow": "Yaparak C# öğren",
     "title": "C# öğren. Gerçek programlar geliştir. Ustalaş.",
+    "titleLead": "C# öğren. Gerçek programlar geliştir.",
+    "titleAccent": "Ustalaş.",
     "description": "CodePilot Academy ilk değişkeninden güvenle problem çözmeye kadar kısa dersler, uygulamalı alıştırmalar ve net geri bildirimlerle size yol gösterir.",
     "primaryCta": "Öğrenmeye başla",
     "continueCta": "Öğrenmeye devam et",

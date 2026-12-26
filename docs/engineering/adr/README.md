@@ -1,7 +1,7 @@
 # Architecture Decision Records (ADR)
 
 **Canonical location:** `docs/engineering/adr/`
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-26
 
 This directory records CodePilot Academy's expensive-to-reverse architecture
 decisions. The goal is not "what we did" but **"why we did it, which alternative
@@ -36,8 +36,9 @@ we rejected, and what we put at risk"** — answerable six months later.
 | [ADR-0010](ADR-0010-authorization-architecture.md) | Authorization architecture (deny-by-default, central policies, user context) | Accepted | 2026-12-10 |
 | [ADR-0011](ADR-0011-frontend-design-system.md) | Frontend design system (tokens, theming, component library) | Accepted | 2026-12-11 |
 | [ADR-0012](ADR-0012-learning-experience-and-progress.md) | Learning content, learner progress and static exercise checks | Accepted | 2026-12-25 |
-| [ADR-0013](ADR-0013-visual-identity-motion-graphics.md) | Flight Deck visual identity, motion (GSAP) and graphics (Three.js) approach | Accepted | 2026-12-25 |
-| [ADR-0014](ADR-0014-interactive-flight-deck-v2.md) | Flight Deck v2: interactive hero deck, scroll-driven lesson console, split-screen auth | Accepted | 2026-12-25 |
+| [ADR-0013](ADR-0013-visual-identity-motion-graphics.md) | Flight Deck visual identity, motion (GSAP) and graphics (Three.js) approach | Superseded by ADR-0015 (visual language; constraints remain) | 2026-12-25 |
+| [ADR-0014](ADR-0014-interactive-flight-deck-v2.md) | Flight Deck v2: interactive hero deck, scroll-driven lesson console, split-screen auth | Superseded in part by ADR-0015 (visual language; patterns remain) | 2026-12-25 |
+| [ADR-0015](ADR-0015-blueprint-flight-manual.md) | Blueprint Flight Manual: cobalt blueprint sheets, drafting paper, highlighter annotations and ink manual pages | Accepted | 2026-12-26 |
 
 ## When an ADR is written
 

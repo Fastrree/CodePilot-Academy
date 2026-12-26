@@ -46,7 +46,7 @@ here.
 | [`architecture/api.md`](architecture/api.md) | API conventions: versioning, errors, validation, correlation, localization, OpenAPI | Foundation for Identity endpoints |
 | [`architecture/authentication.md`](architecture/authentication.md) | Cookie authentication: endpoints, cookie/CSRF configuration, flows | Realizes ADR-0008 |
 | [`architecture/authorization.md`](architecture/authorization.md) | Deny-by-default policies, role matrix, anonymous inventory, `IUserContext` | Realizes ADR-0010 |
-| [`architecture/frontend-design-system.md`](architecture/frontend-design-system.md) | Design tokens, Flight Deck identity/typography/motion, theming, component library, a11y and responsive results | Realizes ADR-0011, ADR-0013, ADR-0014 |
+| [`architecture/frontend-design-system.md`](architecture/frontend-design-system.md) | Design tokens, Blueprint Flight Manual identity/typography/motion, theming, component library, a11y and responsive results | Realizes ADR-0011, ADR-0015 (constraints from ADR-0013/0014) |
 | [`architecture/learning.md`](architecture/learning.md) | Learner experience: embedded localized curriculum, progress model, static exercises, endpoints and frontend routes | Realizes ADR-0012 |
 
 ## 2b. Architecture decision records (`docs/engineering/adr/`)
@@ -65,8 +65,9 @@ here.
 | [`adr/ADR-0010-authorization-architecture.md`](engineering/adr/ADR-0010-authorization-architecture.md) | Authorization architecture (deny-by-default, policies, user context) | Security-critical |
 | [`adr/ADR-0011-frontend-design-system.md`](engineering/adr/ADR-0011-frontend-design-system.md) | Frontend design system (tokens, theming, component library) | Cross-cutting UI |
 | [`adr/ADR-0012-learning-experience-and-progress.md`](engineering/adr/ADR-0012-learning-experience-and-progress.md) | Learning content, learner progress and static exercise checks | First learner slice; precedes execution sandbox |
-| [`adr/ADR-0013-visual-identity-motion-graphics.md`](engineering/adr/ADR-0013-visual-identity-motion-graphics.md) | Flight Deck visual identity, self-hosted fonts, GSAP motion, Three.js hero scene | Cross-cutting UI; builds on ADR-0011/0012 |
-| [`adr/ADR-0014-interactive-flight-deck-v2.md`](engineering/adr/ADR-0014-interactive-flight-deck-v2.md) | Flight Deck v2: interactive hero deck, upgraded Three.js globe, bento features, scroll-driven lesson console, split-screen auth | Extends ADR-0013; cross-cutting UI |
+| [`adr/ADR-0013-visual-identity-motion-graphics.md`](engineering/adr/ADR-0013-visual-identity-motion-graphics.md) | Flight Deck visual identity, self-hosted fonts, GSAP motion, Three.js hero scene | Superseded by ADR-0015 (visual language; constraints remain) |
+| [`adr/ADR-0014-interactive-flight-deck-v2.md`](engineering/adr/ADR-0014-interactive-flight-deck-v2.md) | Flight Deck v2: interactive hero deck, upgraded Three.js globe, bento features, scroll-driven lesson console, split-screen auth | Superseded in part by ADR-0015 (visual language; patterns remain) |
+| [`adr/ADR-0015-blueprint-flight-manual.md`](engineering/adr/ADR-0015-blueprint-flight-manual.md) | Blueprint Flight Manual: cobalt blueprint sheets, drafting paper, highlighter annotations, ink manual pages | Supersedes the visual language of ADR-0013/0014; cross-cutting UI |
 
 ## 3. Product (`docs/product/`)
 
@@ -108,6 +109,7 @@ here.
 | [`audit/2026-12-25-learner-experience-verification.md`](audit/2026-12-25-learner-experience-verification.md) | First learner experience verification (tests, migration, real-browser flow, responsive, axe, open manual items) | Evidence for M3.10 / ADR-0012; keeps manual a11y validations open |
 | [`audit/2026-12-25-ui-redesign-verification.md`](audit/2026-12-25-ui-redesign-verification.md) | Flight Deck UI redesign verification (gates, bundle, Chromium motion/fallback, overflow, axe, reduced motion) | Evidence for ADR-0013 |
 | [`audit/2026-12-25-ui-redesign-v2-verification.md`](audit/2026-12-25-ui-redesign-v2-verification.md) | Flight Deck v2 verification (interactive deck/rotation controls, steps scroll activation, upgraded hero scene, gates, bundle, overflow, axe, reduced motion) | Evidence for ADR-0014 |
+| [`audit/2026-12-26-ui-redesign-v3-verification.md`](audit/2026-12-26-ui-redesign-v3-verification.md) | Blueprint Flight Manual v3 verification (tokens, tests, voxel hero, plates, steps/auth/dashboard, overflow, axe, reduced motion) | Evidence for ADR-0015 |
 
 ## 8. Templates (`docs/templates/`)
 

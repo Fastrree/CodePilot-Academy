@@ -1,9 +1,20 @@
+/*
+ * "How a lesson works" — an ink manual page with a sticky drafting-paper
+ * preview sheet. Everything inside the section uses the fixed ink / paper /
+ * highlight / blueprint groups so the dark page stays readable in both themes.
+ */
+
 .steps {
-  padding-block: clamp(3.5rem, 7vw, 6rem);
-  border-block: 1px solid var(--cp-color-border);
-  background:
-    radial-gradient(48rem 26rem at 0% 0%, var(--cp-color-primary-subtle), transparent 62%),
-    var(--cp-color-surface-sunken);
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(4.5rem, 9vw, 7rem);
+  border-block: var(--cp-border-width-strong) solid var(--cp-color-ink-bg-deep);
+  background-color: var(--cp-color-ink-bg);
+  background-image:
+    linear-gradient(var(--cp-color-ink-chip) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-color-ink-chip) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--cp-color-ink-text);
 }
 
 .stepsGrid {
@@ -29,8 +40,11 @@
 }
 
 .sectionEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cp-space-2);
   margin: 0;
-  color: var(--cp-color-primary);
+  color: var(--cp-color-highlight);
   font-family: var(--cp-font-mono);
   font-size: var(--cp-font-size-xs);
   font-weight: var(--cp-font-weight-semibold);
@@ -38,21 +52,42 @@
   text-transform: uppercase;
 }
 
+.sectionEyebrow::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--cp-color-highlight);
+}
+
+.stepsIntro h2 {
+  margin: 0;
+  max-width: 18ch;
+  color: var(--cp-color-ink-text);
+  font-family: var(--cp-font-display);
+  font-weight: var(--cp-font-weight-bold);
+  line-height: 1.04;
+  letter-spacing: var(--cp-letter-spacing-display);
+  text-wrap: balance;
+}
+
 .sectionSubtitle {
-  max-width: 40rem;
+  max-width: 38rem;
+  color: var(--cp-color-ink-text-secondary);
   font-size: var(--cp-font-size-lg);
+  line-height: var(--cp-line-height-relaxed);
 }
 
 .stepsNote {
   display: flex;
   align-items: flex-start;
   gap: var(--cp-space-3);
-  margin: var(--cp-space-2) 0 0;
+  margin: var(--cp-space-1) 0 0;
   padding: var(--cp-space-3) var(--cp-space-4);
-  border: 1px solid var(--cp-color-info-border);
-  border-radius: var(--cp-radius-md);
-  background: var(--cp-color-info-bg);
-  color: var(--cp-color-info);
+  border: 1px solid var(--cp-color-ink-border);
+  border-inline-start: 4px solid var(--cp-color-highlight);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-ink-surface);
+  color: var(--cp-color-ink-text);
   font-size: var(--cp-font-size-sm);
   line-height: var(--cp-line-height-normal);
 }
@@ -60,35 +95,19 @@
 .stepsNote svg {
   flex-shrink: 0;
   margin-top: 0.15rem;
+  color: var(--cp-color-highlight);
 }
 
-/* Sticky lesson console ----------------------------------------------- */
+/* Sticky drafting-paper preview sheet -------------------------------- */
 
 .console {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--cp-color-flight-border-strong);
-  border-radius: var(--cp-radius-2xl);
-  background:
-    radial-gradient(24rem 14rem at 100% 0%, var(--cp-color-flight-glow), transparent 66%),
-    linear-gradient(160deg, var(--cp-color-flight-surface) 0%, var(--cp-color-flight-bg-deep) 100%);
-  color: var(--cp-color-flight-text);
-  box-shadow:
-    0 34px 64px -32px var(--cp-color-flight-shadow),
-    inset 0 1px 0 var(--cp-color-flight-glass-strong);
-}
-
-.console::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--cp-color-flight-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--cp-color-flight-grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse at 80% 0%, black 6%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 80% 0%, black 6%, transparent 70%);
-  pointer-events: none;
+  border: var(--cp-border-width-strong) solid var(--cp-color-ink-bg-deep);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-paper-bg);
+  color: var(--cp-color-paper-text);
+  box-shadow: 8px 8px 0 var(--cp-color-highlight);
 }
 
 .consoleBar,
@@ -104,11 +123,12 @@
   align-items: center;
   gap: var(--cp-space-3);
   padding: var(--cp-space-3) var(--cp-space-4);
-  border-bottom: 1px solid var(--cp-color-flight-border);
-  background: var(--cp-color-flight-glass);
+  border-bottom: var(--cp-border-width-strong) solid var(--cp-color-ink-bg-deep);
+  background: var(--cp-color-ink-bg);
+  color: var(--cp-color-ink-text-secondary);
   font-family: var(--cp-font-mono);
   font-size: var(--cp-font-size-xs);
-  color: var(--cp-color-flight-text-muted);
+  letter-spacing: 0.02em;
 }
 
 .dots {
@@ -117,30 +137,34 @@
 }
 
 .dots span {
-  width: 0.46rem;
-  height: 0.46rem;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-flight-border-strong);
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--cp-color-ink-border-strong);
+  background: var(--cp-color-ink-bg-deep);
 }
 
 .dots span:first-child {
-  background: var(--cp-color-flight-accent);
+  border-color: var(--cp-color-blueprint-bright);
+  background: var(--cp-color-blueprint-bg);
 }
 
 .dots span:nth-child(2) {
-  background: var(--cp-color-flight-accent-strong);
+  border-color: var(--cp-color-highlight);
+  background: var(--cp-color-highlight);
 }
 
 .consoleFile {
   overflow: hidden;
+  color: var(--cp-color-ink-text);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .consoleCount {
   margin-inline-start: auto;
-  color: var(--cp-color-flight-accent);
+  color: var(--cp-color-highlight);
   letter-spacing: var(--cp-letter-spacing-caps);
+  white-space: nowrap;
 }
 
 .consoleTitleRow {
@@ -151,18 +175,18 @@
 }
 
 .consoleSignal {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-flight-accent);
-  box-shadow: 0 0 0 3px var(--cp-color-flight-chip);
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--cp-color-paper-text);
+  background: var(--cp-color-highlight);
 }
 
 .consoleTitle {
-  color: var(--cp-color-flight-text);
+  color: var(--cp-color-paper-text);
   font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-md);
-  font-weight: var(--cp-font-weight-semibold);
+  font-weight: var(--cp-font-weight-bold);
+  line-height: 1.2;
 }
 
 .stage {
@@ -200,54 +224,52 @@
 .skeletonSm {
   display: block;
   height: 0.55rem;
-  border-radius: var(--cp-radius-full);
-  background: linear-gradient(
-    90deg,
-    var(--cp-color-flight-border-strong),
-    var(--cp-color-flight-border)
-  );
+  border-radius: var(--cp-radius-sm);
 }
 
 .skeletonLg {
   width: 62%;
-  height: 0.8rem;
+  height: 0.85rem;
+  background: var(--cp-color-paper-text);
 }
 
 .skeletonMd {
   width: 92%;
+  background: var(--cp-color-paper-border);
 }
 
 .skeletonSm {
   width: 74%;
+  background: var(--cp-color-paper-border);
 }
 
 .codeChip {
   margin-top: var(--cp-space-2);
   padding: var(--cp-space-3) var(--cp-space-4);
   overflow-x: auto;
-  border: 1px solid var(--cp-color-flight-border);
-  border-radius: var(--cp-radius-md);
-  background: var(--cp-color-flight-bg-deep);
-  color: var(--cp-color-flight-text-secondary);
+  border: var(--cp-border-width-strong) solid var(--cp-color-paper-text);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-ink-bg-deep);
+  color: var(--cp-color-ink-text-secondary);
   font-family: var(--cp-font-mono);
   font-size: var(--cp-font-size-xs);
   white-space: nowrap;
 }
 
 .tokKeyword {
-  color: var(--cp-color-flight-code-keyword);
+  color: var(--cp-color-ink-code-keyword);
 }
 
 .tokString {
-  color: var(--cp-color-flight-code-string);
+  color: var(--cp-color-ink-code-string);
 }
 
 .tokNumber {
-  color: var(--cp-color-flight-code-number);
+  color: var(--cp-color-ink-code-number);
 }
 
 .tokFunction {
-  color: var(--cp-color-flight-code-fn);
+  color: var(--cp-color-ink-code-fn);
 }
 
 .miniEditor {
@@ -255,10 +277,10 @@
   gap: 0.2rem;
   padding: var(--cp-space-4);
   overflow-x: auto;
-  border: 1px solid var(--cp-color-flight-border);
-  border-radius: var(--cp-radius-lg);
-  background: var(--cp-color-flight-bg-deep);
-  color: var(--cp-color-flight-text-secondary);
+  border: var(--cp-border-width-strong) solid var(--cp-color-paper-text);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-ink-bg-deep);
+  color: var(--cp-color-ink-text-secondary);
   font-family: var(--cp-font-mono);
   font-size: var(--cp-font-size-xs);
   line-height: 1.7;
@@ -273,7 +295,7 @@
   display: inline-block;
   width: 1.4rem;
   margin-inline-end: 0.7rem;
-  color: var(--cp-color-flight-text-muted);
+  color: var(--cp-color-ink-text-muted);
   text-align: right;
   user-select: none;
 }
@@ -284,7 +306,7 @@
   height: 1em;
   margin-inline-start: 0.15rem;
   vertical-align: -0.15em;
-  background: var(--cp-color-flight-accent);
+  background: var(--cp-color-highlight);
   animation: steps-caret 1.1s steps(2, start) 4;
   opacity: 1;
 }
@@ -299,27 +321,28 @@
   align-items: center;
   gap: var(--cp-space-3);
   padding: var(--cp-space-2) var(--cp-space-3);
-  border: 1px solid var(--cp-color-flight-border);
-  border-radius: var(--cp-radius-md);
-  background: var(--cp-color-flight-glass);
+  border: 1px solid var(--cp-color-paper-border);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-paper-sunken);
 }
 
 .checkMark {
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-flight-chip);
-  color: var(--cp-color-flight-code-string);
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--cp-color-paper-text);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
 }
 
 .checkBar {
   display: block;
   height: 0.4rem;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-flight-border-strong);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-paper-text-muted);
 }
 
 .checkResult {
@@ -328,22 +351,25 @@
   gap: var(--cp-space-2);
   margin-top: var(--cp-space-1);
   padding: var(--cp-space-2) var(--cp-space-3);
-  border: 1px solid var(--cp-color-flight-border-strong);
-  border-radius: var(--cp-radius-md);
-  background: var(--cp-color-flight-chip);
-  color: var(--cp-color-flight-text);
+  border: var(--cp-border-width-strong) solid var(--cp-color-paper-text);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
+  font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
-  font-weight: var(--cp-font-weight-semibold);
+  font-weight: var(--cp-font-weight-bold);
 }
 
 .checkResultIcon {
   display: inline-grid;
   place-items: center;
+  flex-shrink: 0;
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-flight-code-string);
-  color: var(--cp-color-flight-on-accent);
+  border: 1px solid var(--cp-color-on-highlight);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-on-highlight);
+  color: var(--cp-color-highlight);
 }
 
 .consoleFoot {
@@ -354,15 +380,15 @@
 
 .footDot,
 .footDotOn {
-  width: 1.4rem;
-  height: 0.25rem;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-flight-border);
+  width: 1.6rem;
+  height: 0.28rem;
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-paper-border);
   transition: background-color var(--cp-transition-normal);
 }
 
 .footDotOn {
-  background: var(--cp-color-flight-accent);
+  background: var(--cp-color-blueprint-bg);
 }
 
 @keyframes steps-caret {
@@ -371,7 +397,7 @@
   }
 }
 
-/* Step list ----------------------------------------------------------- */
+/* Step list — yellow active plate ------------------------------------- */
 
 .stepListWrap {
   position: relative;
@@ -390,11 +416,11 @@
   position: absolute;
   top: 2.6rem;
   bottom: 2.6rem;
-  left: 2.65rem;
+  left: calc(var(--cp-space-6) + 1.375rem);
   z-index: 0;
   width: 2px;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-border);
+  transform: translateX(-1px);
+  background: var(--cp-color-ink-border);
   pointer-events: none;
 }
 
@@ -402,8 +428,7 @@
   display: block;
   width: 100%;
   height: calc(var(--step-fill, 0) * 100%);
-  border-radius: inherit;
-  background: linear-gradient(180deg, var(--cp-color-primary), var(--cp-color-accent));
+  background: var(--cp-color-highlight);
   transition: height var(--cp-duration-slow) var(--cp-ease-out);
 }
 
@@ -414,21 +439,21 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--cp-space-4);
   padding: var(--cp-space-5) var(--cp-space-6);
-  border: 1px solid var(--cp-color-border);
-  border-radius: var(--cp-radius-xl);
-  background: var(--cp-color-surface);
-  box-shadow: var(--cp-shadow-xs);
+  border: 1px solid var(--cp-color-ink-border);
+  border-radius: var(--cp-radius-sm);
+  background: var(--cp-color-ink-surface);
+  color: var(--cp-color-ink-text);
   transition:
     border-color var(--cp-duration-slow) var(--cp-ease-out),
-    box-shadow var(--cp-duration-slow) var(--cp-ease-out),
-    transform var(--cp-duration-slow) var(--cp-ease-out);
+    background-color var(--cp-duration-slow) var(--cp-ease-out),
+    box-shadow var(--cp-duration-slow) var(--cp-ease-out);
 }
 
 .stepItemActive {
-  border-color: var(--cp-color-primary);
-  box-shadow:
-    0 22px 44px -28px var(--cp-color-flight-glow),
-    var(--cp-shadow-sm);
+  border-color: var(--cp-color-highlight);
+  background: var(--cp-color-highlight);
+  color: var(--cp-color-on-highlight);
+  box-shadow: 6px 6px 0 var(--cp-color-blueprint-bg);
 }
 
 .stepNumber {
@@ -436,10 +461,10 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid var(--cp-color-border-strong);
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-surface);
-  color: var(--cp-color-primary);
+  border: var(--cp-border-width-strong) solid var(--cp-color-ink-border-strong);
+  border-radius: var(--cp-radius-sm);
+  background: transparent;
+  color: var(--cp-color-ink-text);
   font-family: var(--cp-font-mono);
   font-size: var(--cp-font-size-sm);
   font-weight: var(--cp-font-weight-bold);
@@ -450,15 +475,37 @@
 }
 
 .stepItemActive .stepNumber {
-  border-color: transparent;
-  background: linear-gradient(140deg, var(--cp-color-brand-blue), var(--cp-color-accent-soft));
-  color: var(--cp-color-brand-navy);
+  border-color: var(--cp-color-on-highlight);
+  background: var(--cp-color-on-highlight);
+  color: var(--cp-color-highlight);
 }
 
 .stepBody {
   display: grid;
   gap: var(--cp-space-2);
   min-width: 0;
+}
+
+.stepItem .stepBody h3 {
+  margin: 0;
+  color: var(--cp-color-ink-text);
+  font-family: var(--cp-font-display);
+  font-weight: var(--cp-font-weight-bold);
+  line-height: 1.15;
+  letter-spacing: var(--cp-letter-spacing-tight);
+}
+
+.stepItem .stepBody p {
+  color: var(--cp-color-ink-text-secondary);
+  line-height: var(--cp-line-height-relaxed);
+}
+
+.stepItemActive .stepBody h3 {
+  color: var(--cp-color-on-highlight);
+}
+
+.stepItemActive .stepBody p {
+  color: var(--cp-color-highlight-text-secondary);
 }
 
 @media (max-width: 960px) {
@@ -482,7 +529,7 @@
   }
 
   .rail {
-    left: 2.15rem;
+    left: calc(var(--cp-space-4) + 1.375rem);
   }
 
   .stage {
@@ -497,6 +544,14 @@
   .consoleFoot {
     padding-inline: var(--cp-space-4);
   }
+
+  .console {
+    box-shadow: 5px 5px 0 var(--cp-color-highlight);
+  }
+
+  .stepItemActive {
+    box-shadow: 4px 4px 0 var(--cp-color-blueprint-bg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -508,7 +563,9 @@
   .layer,
   .railFill,
   .stepItem,
-  .stepNumber {
+  .stepNumber,
+  .footDot,
+  .footDotOn {
     transition: none;
   }
 }

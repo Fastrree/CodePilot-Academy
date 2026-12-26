@@ -10,6 +10,8 @@
   "landing": {
     "eyebrow": "Learn C# by building",
     "title": "Learn C#. Build real programs. Master the craft.",
+    "titleLead": "Learn C#. Build real programs.",
+    "titleAccent": "Master the craft.",
     "description": "CodePilot Academy guides you from your first variable to confident problem solving with short lessons, practical exercises and clear feedback.",
     "primaryCta": "Start learning",
     "continueCta": "Continue learning",

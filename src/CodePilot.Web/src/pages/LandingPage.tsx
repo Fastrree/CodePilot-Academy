@@ -45,6 +45,14 @@ const featureVisuals = {
   },
 } as const;
 
+/** Surface rotation for the manual plates: paper, cobalt, highlighter, ink. */
+const plateSurfaces = [
+  styles.platePaper,
+  styles.plateCobalt,
+  styles.plateYellow,
+  styles.plateInk,
+] as const;
+
 const factKeys = ["path", "language", "feedback"] as const;
 const tokenKeys = [
   "variables",
@@ -88,11 +96,11 @@ export function LandingPage() {
           const heroItems = gsap.utils.toArray<HTMLElement>("[data-hero-reveal]");
           if (heroItems.length > 0) {
             gsap.from(heroItems, {
-              y: 24,
+              y: 20,
               opacity: 0,
-              duration: 0.75,
+              duration: 0.7,
               ease: "power3.out",
-              stagger: 0.085,
+              stagger: 0.08,
               clearProps: "transform,opacity",
             });
           }
@@ -109,13 +117,13 @@ export function LandingPage() {
               onEnter: (batch) => {
                 gsap.fromTo(
                   batch,
-                  { y: 24, opacity: 0 },
+                  { y: 20, opacity: 0 },
                   {
                     y: 0,
                     opacity: 1,
-                    duration: 0.65,
+                    duration: 0.6,
                     ease: "power2.out",
-                    stagger: 0.07,
+                    stagger: 0.06,
                     overwrite: true,
                     clearProps: "transform,opacity",
                   },
@@ -124,19 +132,19 @@ export function LandingPage() {
             });
           }
 
-          // Scroll-linked depth on the dark manifesto band: decorative orbit
-          // drifts while the headline eases upward. Decorative only — the text
-          // is fully readable without the effect.
+          // Scroll-linked drafting motion on the highlighter poster: the giant
+          // words drift a little while the registration mark turns. Decorative
+          // only — the text is fully readable without the effect.
           const band = root.querySelector<HTMLElement>("[data-band]");
           if (band) {
             const title = band.querySelector<HTMLElement>("[data-band-title]");
-            const orbit = band.querySelector<HTMLElement>("[data-band-orbit]");
+            const mark = band.querySelector<HTMLElement>("[data-band-orbit]");
             if (title) {
               gsap.fromTo(
                 title,
-                { yPercent: 10 },
+                { yPercent: 8 },
                 {
-                  yPercent: -8,
+                  yPercent: -6,
                   ease: "none",
                   scrollTrigger: {
                     trigger: band,
@@ -147,12 +155,12 @@ export function LandingPage() {
                 },
               );
             }
-            if (orbit) {
+            if (mark) {
               gsap.fromTo(
-                orbit,
-                { rotate: -18 },
+                mark,
+                { rotate: -14 },
                 {
-                  rotate: 26,
+                  rotate: 20,
                   ease: "none",
                   scrollTrigger: {
                     trigger: band,
@@ -183,13 +191,19 @@ export function LandingPage() {
       <section className={styles.hero} aria-labelledby="landing-title">
         <HeroCompass />
         <Container size="xl" className={styles.heroInner}>
+          <div className={styles.sheetBar} data-hero-reveal>
+            <p className={styles.sheetTag}>
+              <span className={styles.sheetMark} aria-hidden="true" />
+              {t("landing.eyebrow", { ns: "app" })}
+            </p>
+            <p className={styles.sheetMeta} aria-hidden="true">
+              <span>{t("landing.marquee.foundations", { ns: "app" })}</span>
+              <span>01 / 05</span>
+            </p>
+          </div>
+
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
-              <p className={styles.eyebrow} data-hero-reveal>
-                <span className={styles.eyebrowDot} aria-hidden="true" />
-                {t("landing.eyebrow", { ns: "app" })}
-              </p>
-
               <Heading
                 level={1}
                 size="4xl"
@@ -197,7 +211,12 @@ export function LandingPage() {
                 className={styles.heroTitle}
                 data-hero-reveal
               >
-                {t("landing.title", { ns: "app" })}
+                <span className={styles.heroTitleLead}>
+                  {t("landing.titleLead", { ns: "app" })}
+                </span>{" "}
+                <span className={styles.heroTitleAccent}>
+                  {t("landing.titleAccent", { ns: "app" })}
+                </span>
               </Heading>
 
               <Text size="lg" className={styles.heroLead} data-hero-reveal>
@@ -266,39 +285,57 @@ export function LandingPage() {
         aria-labelledby="landing-features-title"
       >
         <Container size="xl">
-          <div className={styles.sectionHeading} data-reveal>
-            <p className={styles.sectionEyebrow}>{t("landing.featuresEyebrow", { ns: "app" })}</p>
-            <Heading level={2} size="2xl" id="landing-features-title">
+          <div className={styles.sectionHead} data-reveal>
+            <Heading
+              level={2}
+              size="2xl"
+              id="landing-features-title"
+              className={styles.sectionTitle}
+            >
               {t("landing.featuresTitle", { ns: "app" })}
             </Heading>
-            <Text tone="secondary" className={styles.sectionSubtitle}>
-              {t("landing.featuresSubtitle", { ns: "app" })}
-            </Text>
+            <div className={styles.sectionMeta}>
+              <span>{t("landing.featuresEyebrow", { ns: "app" })}</span>
+              <span aria-hidden="true">02 / 05</span>
+            </div>
           </div>
+          <Text tone="secondary" className={styles.sectionSubtitle} data-reveal>
+            {t("landing.featuresSubtitle", { ns: "app" })}
+          </Text>
 
-          <div className={styles.bento}>
+          <div className={styles.plates}>
             {featureKeys.map((key, index) => {
               const { icon: Icon, Visual } = featureVisuals[key as FeatureKey];
-              const wide = index % 2 === 0;
+              const surface = plateSurfaces[index % plateSurfaces.length];
+              const flip = index % 2 === 1;
               return (
                 <article
                   key={key}
-                  className={`${styles.featureCard} ${wide ? styles.cardWide : styles.cardNarrow}`}
+                  className={`${styles.plate} ${surface}`}
                   data-reveal
                 >
-                  <div className={styles.featureTop}>
-                    <span className={styles.featureIcon} aria-hidden="true">
-                      <Icon width="22" height="22" />
-                    </span>
-                    <span className={styles.featureIndex} aria-hidden="true">
+                  <div className={styles.plateHead} aria-hidden="true">
+                    <span className={styles.plateIndex}>
                       {String(index + 1).padStart(2, "0")}
                     </span>
+                    <span className={styles.plateCross} />
                   </div>
-                  <Heading level={3} size="md">
-                    {t(`landing.features.${key}.title`, { ns: "app" })}
-                  </Heading>
-                  <Text tone="secondary">{t(`landing.features.${key}.body`, { ns: "app" })}</Text>
-                  <Visual />
+                  <div className={`${styles.plateBody} ${flip ? styles.plateFlip : ""}`}>
+                    <div className={styles.plateCopy}>
+                      <span className={styles.plateBadge} aria-hidden="true">
+                        <Icon width="22" height="22" />
+                      </span>
+                      <Heading level={3} size="md" className={styles.plateTitle}>
+                        {t(`landing.features.${key}.title`, { ns: "app" })}
+                      </Heading>
+                      <Text tone="secondary" className={styles.plateText}>
+                        {t(`landing.features.${key}.body`, { ns: "app" })}
+                      </Text>
+                    </div>
+                    <div className={styles.plateVisual}>
+                      <Visual />
+                    </div>
+                  </div>
                 </article>
               );
             })}
@@ -308,16 +345,12 @@ export function LandingPage() {
 
       <section className={styles.band} aria-labelledby="landing-band-title" data-band>
         <div className={styles.bandBackdrop} aria-hidden="true">
-          <span className={styles.bandOrbit} data-band-orbit>
-            <span className={styles.bandOrbitNode} />
+          <span className={styles.bandRuler} />
+          <span className={styles.bandMark} data-band-orbit>
+            <span className={styles.bandMarkRing} />
           </span>
-          <span className={styles.bandOrbitInner} />
-          <span className={styles.bandGrid} />
         </div>
         <Container size="xl" className={styles.bandInner}>
-          <p className={styles.bandEyebrow} data-reveal>
-            {t("landing.bandEyebrow", { ns: "app" })}
-          </p>
           <Heading
             level={2}
             size="4xl"
@@ -334,9 +367,15 @@ export function LandingPage() {
                 </Fragment>
               ))}
           </Heading>
-          <Text className={styles.bandText} data-reveal>
-            {t("tagline", { ns: "app" })}
-          </Text>
+          <div className={styles.bandFoot} data-reveal>
+            <p className={styles.bandStamp}>
+              {t("landing.bandEyebrow", { ns: "app" })}
+            </p>
+            <Text className={styles.bandText}>{t("tagline", { ns: "app" })}</Text>
+            <span className={styles.bandIndex} aria-hidden="true">
+              03 / 05
+            </span>
+          </div>
         </Container>
       </section>
 
@@ -345,12 +384,12 @@ export function LandingPage() {
       <section className={styles.ctaSection} aria-labelledby="landing-cta-title">
         <Container size="xl">
           <div className={styles.ctaPanel} data-reveal>
-            <span className={styles.ctaRings} aria-hidden="true" />
-            <span className={styles.ctaHorizon} aria-hidden="true" />
-            <p className={styles.ctaEyebrow}>{t("landing.ctaEyebrow", { ns: "app" })}</p>
-            <Heading level={2} size="2xl" id="landing-cta-title" className={styles.ctaTitle}>
-              {t("landing.ctaTitle", { ns: "app" })}
-            </Heading>
+            <div className={styles.ctaHead}>
+              <Heading level={2} size="2xl" id="landing-cta-title" className={styles.ctaTitle}>
+                {t("landing.ctaTitle", { ns: "app" })}
+              </Heading>
+              <p className={styles.ctaEyebrow}>{t("landing.ctaEyebrow", { ns: "app" })}</p>
+            </div>
             <Text className={styles.ctaText}>{t("landing.ctaBody", { ns: "app" })}</Text>
             <div className={styles.ctaActions}>
               {status === "authenticated" ? (
