@@ -12,7 +12,7 @@
     "title": "C# öğren. Gerçek programlar geliştir. Ustalaş.",
     "titleLead": "C# öğren. Gerçek programlar geliştir.",
     "titleAccent": "Ustalaş.",
-    "description": "CodePilot Academy ilk değişkeninden güvenle problem çözmeye kadar kısa dersler, uygulamalı alıştırmalar ve net geri bildirimlerle size yol gösterir.",
+    "description": "CodePilot Academy ilk değişkeninizden güvenle problem çözmeye kadar kısa dersler, uygulamalı C# alıştırmaları ve net, anında geri bildirimle size yol gösterir.",
     "primaryCta": "Öğrenmeye başla",
     "continueCta": "Öğrenmeye devam et",
     "secondaryCta": "Giriş yap",
@@ -25,8 +25,8 @@
       "feedbackValue": "Anında",
       "feedbackLabel": "Yapısal alıştırma geri bildirimi"
     },
-    "pathPreviewLabel": "Uçuş planı",
-    "pathPreviewFile": "flight-plan.cs",
+    "pathPreviewLabel": "Öğrenme yolu",
+    "pathPreviewFile": "ogrenme-yolu.cs",
     "pathPreviewTitle": "C# Temelleri ile başlayın",
     "pathPreviewBody": "İki yayınlanmış ders ve yenileri yolda. İlerlemenizi kaydetmek için ücretsiz hesap oluşturun.",
     "pathPreviewReady": "Hazır",
@@ -56,9 +56,8 @@
         "body": "Tamamlanan her ders hesabınıza kaydedilir; yol her zaman tam olarak nereden devam edeceğinizi bilir."
       }
     },
-    "stepsEyebrow": "Bir ders nasıl işler",
-    "stepsTitle": "Okuyun, yazın, kontrol edin — sonra havalanın.",
-    "stepsBody": "Her ders kısa bir uçuştur: tek kavram, tek alıştırma, net bir sonraki adım.",
+    "stepsTitle": "Okuyun, yazın, kontrol edin — sonra geliştirmeye devam edin.",
+    "stepsBody": "Her ders aynı kısa ritmi izler: tek kavram, tek alıştırma, net bir sonraki adım.",
     "steps": {
       "read": {
         "title": "Kavramı okuyun",
@@ -74,8 +73,8 @@
       }
     },
     "stepsNote": "Alıştırmalar yapı bakımından statik olarak denetlenir; henüz C# derlenmez veya çalıştırılmaz.",
-    "ctaEyebrow": "Kalkış öncesi kontrol tamam",
-    "ctaTitle": "Kalkışa hazır mısınız?",
+    "ctaEyebrow": "Bugün başlayın",
+    "ctaTitle": "İlk C# programınızı yazmaya hazır mısınız?",
     "ctaBody": "Ücretsiz bir hesap oluşturun, ilk dersi açın ve bugün ilk C# satırlarınızı yazın.",
     "scrollCue": "Keşfetmek için kaydırın",
     "marquee": {
@@ -91,7 +90,7 @@
     },
     "deck": {
       "tabsLabel": "Etkileşimli ürün önizlemesi",
-      "tabPlan": "Uçuş planı",
+      "tabPlan": "Yol",
       "tabEditor": "Editör",
       "tabCheck": "Kontrol",
       "editorLabel": "Editör önizlemesi",
@@ -121,7 +120,6 @@
   },
   "dashboard": {
     "title": "Panel",
-    "deckEyebrow": "Kokpit",
     "greeting": "Tekrar hoş geldiniz, {{name}}",
     "subtitle": "Kaldığınız yerden devam edin ve C# becerilerinizi geliştirmeye devam edin.",
     "continueTitle": "Öğrenmeye devam et",

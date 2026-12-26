@@ -16,7 +16,7 @@ const showcasePoints = ["point1", "point2", "point3"] as const;
 
 /**
  * Shared split-screen shell for the authentication screens: the form on the
- * left, a dark "cockpit" brand panel on the right. The panel is decorative
+ * left, a royal-blue studio brand panel on the right. The panel is decorative
  * context (no form controls, no duplicate heading) and stacks below the form
  * on narrow viewports.
  */
@@ -69,16 +69,16 @@ export function AuthCard({ title, subtitle, children }: AuthCardProps) {
 
             <div className={styles.showcaseSnippet} aria-hidden="true">
               <span className={styles.snippetLine}>
-                <span className={styles.tokKeyword}>string</span> pilot ={" "}
+                <span className={styles.tokKeyword}>string</span> name ={" "}
                 <span className={styles.tokString}>&quot;Ada&quot;</span>;
               </span>
               <span className={styles.snippetLine}>
-                <span className={styles.tokKeyword}>int</span> waypoints ={" "}
+                <span className={styles.tokKeyword}>int</span> steps ={" "}
                 <span className={styles.tokNumber}>2</span>;
               </span>
               <span className={styles.snippetLine}>
                 Console.<span className={styles.tokFunction}>WriteLine</span>(
-                <span className={styles.tokString}>&quot;pilot: ready&quot;</span>);
+                <span className={styles.tokString}>&quot;name: ready&quot;</span>);
               </span>
             </div>
           </div>

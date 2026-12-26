@@ -20,50 +20,39 @@
   min-width: 0;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  color: var(--cp-color-primary);
-  font-family: var(--cp-font-mono);
-  font-size: var(--cp-font-size-xs);
-  font-weight: var(--cp-font-weight-semibold);
-  letter-spacing: var(--cp-letter-spacing-caps);
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: var(--cp-radius-full);
-  background: var(--cp-color-primary);
-  box-shadow: 0 0 0 3px var(--cp-color-primary-subtle);
-}
-
+/* Royal-blue studio hero card (fixed ocean tokens in both themes). */
 .continueCard {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding-bottom: calc(var(--cp-space-6) + 0.5rem);
-  border: var(--cp-border-width-strong) solid var(--cp-color-ink-bg-deep);
-  border-radius: var(--cp-radius-sm);
-  background-color: var(--cp-color-ink-bg);
+  border: var(--cp-border-width) solid var(--cp-color-ocean-border);
+  border-radius: var(--cp-radius-2xl);
+  background-color: var(--cp-color-ocean-bg);
   background-image:
-    linear-gradient(var(--cp-color-ink-chip) 1px, transparent 1px),
-    linear-gradient(90deg, var(--cp-color-ink-chip) 1px, transparent 1px);
-  background-size: 32px 32px;
-  box-shadow: 8px 8px 0 var(--cp-color-highlight);
-  color: var(--cp-color-ink-text);
+    radial-gradient(var(--cp-color-ocean-grid-strong) 1.5px, transparent 1.5px),
+    linear-gradient(140deg, transparent 40%, var(--cp-color-ocean-bg-deep));
+  background-size: 26px 26px, cover;
+  box-shadow: var(--cp-shadow-md);
+  color: var(--cp-color-ocean-text);
 }
 
-/* Drafted title-block strip inside the ink manual card. */
+.continueCard::before {
+  content: "";
+  position: absolute;
+  top: -8rem;
+  right: -6rem;
+  z-index: -1;
+  width: 18rem;
+  height: 18rem;
+  border: 1px solid var(--cp-color-ocean-border);
+  border-radius: var(--cp-radius-full);
+  pointer-events: none;
+}
+
 .continueCard h2 {
   margin: 0;
-  padding-bottom: var(--cp-space-2);
-  border-bottom: 1px solid var(--cp-color-ink-border);
-  color: var(--cp-color-highlight);
+  color: var(--cp-color-ocean-accent);
   font-family: var(--cp-font-mono);
   font-size: var(--cp-font-size-xs);
   font-weight: var(--cp-font-weight-semibold);
@@ -73,7 +62,7 @@
 
 .continueCard h3 {
   margin: 0;
-  color: var(--cp-color-ink-text);
+  color: var(--cp-color-ocean-text);
   font-family: var(--cp-font-display);
   font-size: clamp(1.35rem, 2.5vw, 1.85rem);
   font-weight: var(--cp-font-weight-bold);
@@ -82,11 +71,11 @@
 }
 
 .continueCard p {
-  color: var(--cp-color-ink-text-secondary);
+  color: var(--cp-color-ocean-text-secondary);
 }
 
 .continueCard :focus-visible {
-  outline-color: var(--cp-color-highlight);
+  outline-color: var(--cp-color-ocean-accent);
 }
 
 /* Alerts keep their own accessible foreground/background pair inside the panel. */
@@ -96,14 +85,13 @@
 }
 
 .continueCard :global(a).primaryLink {
-  border-color: var(--cp-color-on-highlight);
-  background: var(--cp-color-highlight);
-  color: var(--cp-color-on-highlight);
+  background: var(--cp-color-ocean-accent);
+  color: var(--cp-color-ocean-accent-ink);
 }
 
 .continueCard :global(a).primaryLink:hover {
-  background: var(--cp-color-highlight-strong);
-  color: var(--cp-color-on-highlight);
+  background: var(--cp-color-sky-bg-soft);
+  color: var(--cp-color-sky-text);
 }
 
 .primaryLink,
@@ -113,8 +101,8 @@
   justify-content: center;
   min-height: 44px;
   padding: var(--cp-space-2) var(--cp-space-5);
-  border: var(--cp-border-width-strong) solid transparent;
-  border-radius: var(--cp-radius-sm);
+  border: 1px solid transparent;
+  border-radius: var(--cp-radius-full);
   font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
   font-weight: var(--cp-font-weight-bold);
@@ -123,27 +111,30 @@
   transition:
     background-color var(--cp-transition-fast),
     border-color var(--cp-transition-fast),
-    color var(--cp-transition-fast);
+    color var(--cp-transition-fast),
+    box-shadow var(--cp-transition-fast);
 }
 
 .primaryLink {
-  border-color: var(--cp-color-on-highlight);
-  background: var(--cp-color-highlight);
-  color: var(--cp-color-on-highlight);
-  box-shadow: 3px 3px 0 var(--cp-color-blueprint-bg);
+  background: var(--cp-color-primary);
+  color: var(--cp-color-primary-contrast);
+  box-shadow: var(--cp-shadow-xs);
 }
 
 .primaryLink:hover {
-  background: var(--cp-color-highlight-strong);
+  background: var(--cp-color-primary-hover);
+  box-shadow: var(--cp-shadow-sm);
 }
 
 .secondaryLink {
   border-color: var(--cp-color-border-strong);
+  background: var(--cp-color-surface);
   color: var(--cp-color-text);
 }
 
 .secondaryLink:hover {
   border-color: var(--cp-color-primary);
+  background: var(--cp-color-primary-subtle);
   color: var(--cp-color-primary);
 }
 
@@ -171,7 +162,7 @@
   gap: var(--cp-space-2);
   padding: var(--cp-space-2) var(--cp-space-3);
   border: 1px solid transparent;
-  border-radius: var(--cp-radius-md);
+  border-radius: var(--cp-radius-lg);
   background: var(--cp-color-surface-sunken);
   font-size: var(--cp-font-size-sm);
   transition:
@@ -233,9 +224,9 @@
   display: grid;
   gap: var(--cp-space-1);
   padding: var(--cp-space-3) var(--cp-space-4);
-  border: 1px solid var(--cp-color-border);
+  border: 1px solid var(--cp-color-primary-subtle);
   border-inline-start: 3px solid var(--cp-color-primary);
-  border-radius: var(--cp-radius-md);
+  border-radius: var(--cp-radius-lg);
   background: var(--cp-color-primary-subtle);
 }
 

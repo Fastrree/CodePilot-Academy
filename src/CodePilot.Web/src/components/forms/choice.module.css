@@ -9,6 +9,13 @@
   align-items: center;
   gap: var(--cp-space-2);
   min-height: var(--cp-control-height-sm);
+  padding: var(--cp-space-1) var(--cp-space-2);
+  border-radius: var(--cp-radius-md);
+  transition: background-color var(--cp-transition-fast);
+}
+
+.row:hover {
+  background: var(--cp-color-surface-sunken);
 }
 
 .row input[type="checkbox"],
@@ -54,7 +61,7 @@
   padding: 0;
   color: var(--cp-color-text);
   font-size: var(--cp-font-size-sm);
-  font-weight: var(--cp-font-weight-medium);
+  font-weight: var(--cp-font-weight-semibold);
 }
 
 .requiredMark {
@@ -82,4 +89,10 @@
 
 .groupError {
   margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
 }

@@ -14,7 +14,6 @@ export function DashboardPage() {
 
   const heading = (
     <Stack gap="2">
-      <p className={styles.eyebrow}>{t("dashboard.deckEyebrow")}</p>
       <Heading level={1} size="2xl">
         {t("dashboard.greeting", { name: user?.displayName ?? "" })}
       </Heading>

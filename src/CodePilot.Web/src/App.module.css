@@ -16,20 +16,12 @@
   place-items: center;
   width: 3.5rem;
   height: 3.5rem;
-  border-radius: var(--cp-radius-lg);
-  background: linear-gradient(135deg, var(--cp-color-accent), var(--cp-color-accent-soft));
-  color: var(--cp-color-text-inverse);
+  border-radius: var(--cp-radius-xl);
+  background: var(--cp-color-primary);
+  color: var(--cp-color-primary-contrast);
+  box-shadow: var(--cp-shadow-md);
   font-weight: var(--cp-font-weight-bold);
   letter-spacing: var(--cp-letter-spacing-wide);
-}
-
-/*
- * M39-4F-006: the brand gradient is kept, but the monogram text must stay readable
- * on it. In the light theme the dark navy text token (#101827) is used; the dark
- * theme keeps its original colour (also #101827) via the base rule above.
- */
-:root:not([data-theme="dark"]) .logo {
-  color: var(--cp-color-text);
 }
 
 .titles {

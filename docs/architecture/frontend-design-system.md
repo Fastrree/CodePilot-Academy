@@ -1,9 +1,9 @@
 # Frontend Design System
 
 **Last updated:** 2026-12-26
-**Related:** ADR-0005 (i18n/brand/theming), ADR-0011 (design system), ADR-0015
-(Blueprint Flight Manual identity — supersedes the visual language of ADR-0013
-and ADR-0014, whose motion/interaction constraints remain in force), ADR-0006
+**Related:** ADR-0005 (i18n/brand/theming), ADR-0011 (design system), ADR-0016
+(Cobalt Studio identity — supersedes the visual language of ADR-0013, ADR-0014
+and ADR-0015, whose motion/interaction constraints remain in force), ADR-0006
 (solution layout), `docs/architecture/overview.md`,
 `docs/product/non-functional-requirements.md`
 
@@ -51,17 +51,17 @@ defaults, focus-visible styling and the reduced-motion rule.
 
 Source: `src/design-tokens/tokens.ts`. Generator:
 `scripts/generate-css-tokens.mjs` → `src/design-tokens/tokens.generated.css`
-(228 tokens, ADR-0015). The generated file is deterministic; `npm run tokens:check` fails on
+(243 tokens, ADR-0016). The generated file is deterministic; `npm run tokens:check` fails on
 any drift and runs in CI. **Never edit the generated CSS by hand.**
 
 | Category | Tokens |
 |---|---|
 | Color (semantic, per theme) | `color-bg`, `color-surface`, `color-surface-elevated`, `color-surface-sunken`, `color-text`, `color-text-secondary`, `color-text-muted`, `color-text-inverse`, `color-border`, `color-border-strong`, `color-control-border`, `color-primary(-hover/-active/-contrast/-subtle)`, `color-accent`, `color-accent-soft`, `color-success/-warning/-danger/-info` (+ `-bg`, `-border`), `color-danger-strong`, `color-focus`, `color-overlay`, `color-selection-bg/-text`, `color-skeleton(-highlight)` |
-| Brand + Blueprint/paper/ink/highlight (theme-independent) | `color-brand-navy/blue/sky`; `color-blueprint-bg(-deep/-bright)`, `color-blueprint-grid(-strong)`, `color-blueprint-border(-strong)`, `color-blueprint-text(-secondary/-muted)`, `color-blueprint-chip/-shadow`, `color-blueprint-code-{keyword,string,number,fn}`; `color-highlight(-strong)`, `color-on-highlight`, `color-highlight-text-secondary`; `color-paper-bg/sunken`, `color-paper-text(-secondary/-muted)`, `color-paper-border`; `color-ink-bg(-deep/-surface)`, `color-ink-border(-strong)`, `color-ink-text(-secondary/-muted)`, `color-ink-accent(-blue)`, `color-ink-chip/-shadow`, `color-ink-code-{keyword,string,number,fn}` |
+| Brand + ocean/night/sky/cloud (theme-independent) | `color-brand-navy/blue/sky`; `color-ocean-bg(-deep/-bright)`, `color-ocean-grid(-strong)`, `color-ocean-border(-strong)`, `color-ocean-text(-secondary/-muted)`, `color-ocean-accent(-ink)`, `color-ocean-chip/-shadow`, `color-ocean-code-{keyword,string,number,fn}`; `color-night-bg(-deep/-surface)`, `color-night-border(-strong)`, `color-night-text(-secondary/-muted)`, `color-night-accent(-ink/-blue)`, `color-night-chip/-shadow`, `color-night-code-{keyword,string,number,fn}`; `color-sky-bg(-soft/-deep)`, `color-sky-text(-secondary/-muted)`, `color-sky-border(-strong)`, `color-sky-chip/-shadow`, `color-sky-accent(-ink)`; `color-cloud-bg(-deep)`, `color-cloud-text(-secondary/-muted)`, `color-cloud-border(-strong)`, `color-cloud-chip/-shadow`, `color-cloud-accent(-ink)` |
 | Typography | `font-display`, `font-sans`, `font-mono`, `font-size-xs…5xl`, `font-size-hero` (`clamp(2.6rem, 5.4vw, 5.25rem)`), `font-size-mega` (`clamp(2.75rem, 8vw, 6rem)`), `font-weight-regular…bold`, `line-height-tight…relaxed`, `letter-spacing-tight/display/poster/normal/wide/caps`, `heading-1…6-{size,line-height,weight,letter-spacing}`, `code-size` |
 | Spacing | `space-0,1,2,3,4,5,6,8,10,12,16,20,24` (4px base) |
-| Radius | `radius-none,sm,md,lg,xl,2xl,full` (sharpened: `sm` 0.125rem, `md` 0.25rem, `lg` 0.5rem, `xl` 0.75rem, `2xl` 1rem) |
-| Shadow | `shadow-xs,sm,md,lg` (soft elevation for controls; display surfaces use hard offset shadows instead) |
+| Radius | `radius-none,sm,md,lg,xl,2xl,3xl,full` (rounded studio: `sm` 0.375rem, `md` 0.625rem, `lg` 0.875rem, `xl` 1.25rem, `2xl` 1.75rem, `3xl` 2.25rem, `full` 9999px) |
+| Shadow | `shadow-xs,sm,md,lg` (soft directional elevation; no hard offset display shadows) |
 | Motion | `duration-instant/fast/normal/slow`, `ease-standard/in/out`, `transition-fast/normal` |
 | Z-index | `z-base,dropdown,sticky,overlay,modal,popover,tooltip,toast` |
 | Layout/controls | `container-sm…xl`, `gutter(-md/-lg)`, `control-height-sm/md/lg`, `border-width(-strong)`, `focus-ring-width/offset`, `disabled-opacity` |
@@ -71,7 +71,7 @@ raw brand blue stays as `color-accent` (focus/decorative); text-bearing surfaces
 use an accessible shade of the same hue (`color-primary`) because white on
 `#3987F6` is only 3.5:1.
 
-**Typography (self-hosted, ADR-0013/0015).** Three variable font families are
+**Typography (self-hosted, ADR-0013/0016; retained from ADR-0015).** Three variable font families are
 bundled from `@fontsource-variable/*` packages imported once in `src/main.tsx` —
 no external font CDN: **Space Grotesk Variable** for display headings
 (`font-display`, applied to `Heading`, heavy/tight for poster type),
@@ -79,61 +79,61 @@ no external font CDN: **Space Grotesk Variable** for display headings
 Variable** for code and title-block/metadata labels (`font-mono`). Only latin /
 latin-ext subsets are fetched for EN/TR via `unicode-range`.
 
-**Blueprint Flight Manual identity and fixed surfaces (ADR-0015).** The visual
-language is a drafting table / engineering manual: saturated **cobalt blueprint
-sheets** (`color-blueprint-*`, fixed in both themes) carry grid lines, ruler
-ticks and title-block metadata; warm **drafting paper** (`color-paper-*`,
-fixed) carries sheets, plates and chrome; **ink-navy** (`color-ink-*`, fixed)
-carries manual pages and code; **highlighter yellow** (`color-highlight-*`,
-fixed) marks accents, active steps, CTA buttons and the slogan poster. Because
-these surfaces stay identical in both themes, any text placed inside them must
-use the matching fixed group (never theme-dependent semantic colours); the
-component CSS modules override semantic `Heading`/`Text` colours inside fixed
-surfaces (or pass a `--plate-*` contract to `BentoVisuals`). `tokens.contrast.test.ts`
-asserts blueprint text/code, highlighter/ink, ink manual text/code, paper
-sheets and selection pairs ≥ 4.5:1. Display surfaces use sharp cut-paper radii
-and hard offset shadows (no gradient text, decorative glass/blur or zero-offset
-halos).
+**Cobalt Studio identity and fixed surfaces (ADR-0016).** The visual language is
+a bright **ice-blue studio canvas** (`#eef4fb`) with white surfaces, **royal-blue
+ocean panels** (`color-ocean-*`, fixed in both themes), **deep-navy night
+terminals** (`color-night-*`, fixed), **brand-sky sheets** (`color-sky-*`,
+fixed) and a fixed **cloud** sheet (`color-cloud-*`). Geometry is rounded
+(studio `radius-*`, pill CTAs/tabs) with soft directional shadows. Because these
+surfaces stay identical in both themes, any text placed inside them must use the
+matching fixed group (never theme-dependent semantic colours); component CSS
+modules override semantic `Heading`/`Text` colours inside fixed surfaces (or
+pass a `--plate-*` contract to `BentoVisuals`). `tokens.contrast.test.ts` asserts
+ocean, night, sky, cloud text/code pairs and light/dark semantic pairs ≥ 4.5:1.
+No gradient text, decorative glass/blur or zero-offset halos.
 
-**Motion and Three.js (ADR-0013/0014, retained under ADR-0015).** Landing
+**Motion and Three.js (ADR-0013/0014, retained under ADR-0016).** Landing
 choreography uses dynamically imported `gsap` + `ScrollTrigger` only when
 reduced motion is not requested; below-the-fold content is visible by default
 and revealed on entry, and all tweens (including the optional scrub drift/
-rotation on the highlighter slogan poster) live in `gsap.context` cleanup. The
+rotation on the night slogan band) live in `gsap.context` cleanup. The
 landing hero includes one decorative Three.js scene
 (`src/pages/landing/HeroCompass.tsx`): a **voxel "C#" block monogram** — instanced
-paper blocks for the C and highlighter blocks for the #, ink edge lines, and a
-drafted registration frame with corner crosshairs. It stays lazy-loaded,
+cloud blocks for the C and royal-blue ocean blocks for the #, navy edge lines,
+and a sky/ocean studio frame. It stays lazy-loaded,
 skipped for reduced motion, paused off-screen/hidden-tab, fully disposed on
-unmount, and silently replaced by a CSS drafting-frame fallback when WebGL is
+unmount, and silently replaced by a CSS studio-frame fallback when WebGL is
 unavailable. The scene never carries content and is hidden from assistive
 technology. Headers remain static (no sticky/fixed product header).
 
-**Interactive patterns and manual surfaces (ADR-0014 patterns, ADR-0015 look).**
+**Interactive patterns and studio surfaces (ADR-0014 patterns, ADR-0016 look).**
 
-- `src/pages/landing/HeroDeck.tsx` — WAI-ARIA tab set (Flight plan / Editor /
+- `src/pages/landing/HeroDeck.tsx` — WAI-ARIA tab set (Path / Editor /
   Check; arrow keys, Home/End; panels stay mounted with `hidden`). Auto-rotation
   starts only when motion is allowed, pauses on hover/focus, has an explicit
   44×44 px pause/play toggle (WCAG 2.2.2) and stops once a tab is chosen.
   Pointer tilt/spotlight is CSS-variable driven and skipped for reduced motion
-  and coarse pointers. Restyled as a paper preview sheet with a title-block
-  header strip; behavior and copy are unchanged.
+  and coarse pointers. Restyled as a night terminal window with sky/navy pills,
+  soft shadow and a floating cloud progress card.
 - `src/pages/landing/BentoVisuals.tsx` — decorative `aria-hidden` vignettes
-  rendered inside four full-width manual feature plates (paper → cobalt →
-  highlight → ink) through the inherited `--plate-*` custom properties; no
-  bento card grid and no auto-moving marquee (static token strip stays).
-- `src/pages/landing/StepsShowcase.tsx` — ink manual page with a sticky paper
-  drafting-sheet preview and highlighter active step, driven by an
-  `IntersectionObserver` on a 1px pixel scan line; all step copy stays visible
-  in the DOM without the observer.
-- `src/pages/auth/AuthCard.tsx` — shared split-screen shell: paper form on the
-  left (single `h1`, unchanged labels/links) and a fixed cobalt blueprint
-  showcase on the right (drafting grid, registration ring, highlighter stamp,
-  ink code snippet), stacking below the form at ≤900 px.
-- Dashboards reuse the ink manual continue card (drafted grid, highlighter
-  offset shadow), mono title-block labels and highlighter active nav; shell
-  headers use a flat cobalt masthead stripe and 2px ink rule instead of the v2
-  navy gradient.
+  rendered inside four rounded feature plates (cloud → ocean → sky → night)
+  through the inherited `--plate-*` custom properties; no auto-moving marquee
+  (static token strip stays).
+- `src/pages/landing/StepsShowcase.tsx` — light studio section with a sticky
+  deep-navy console beside rounded step cards; driven by an `IntersectionObserver`
+  on a 1px pixel scan line; all step copy stays visible in the DOM without the
+  observer.
+- `src/pages/auth/AuthCard.tsx` — shared split-screen shell: white form card on
+  the left (single `h1`, unchanged labels/links) and a fixed royal-blue ocean
+  showcase on the right (studio grid, rounded ring, sky stamp, night code
+  snippet), stacking below the form at ≤900 px.
+- Dashboards reuse the royal-blue ocean continue card and rounded white studio
+  cards; shell headers use a white rounded-pill nav group with a royal-blue
+  brand tile instead of the v3 drafting masthead.
+- Every component-library CSS module (`src/components/**`: buttons/links, forms,
+  alerts/badges/empty-state/indicators, navigation, overlays, typography, layout)
+  was restyled to the rounded studio geometry and the new palettes; no kicker
+  eyebrows sit above headings and no icon+heading+text card grids remain.
 - Copy avoids glyphs missing from the latin font subsets (for example `→`);
   inline SVG icons and `·` are used instead. Landing title uses
   `landing.titleLead` + `landing.titleAccent` (EN/TR).
@@ -205,7 +205,7 @@ Target: **WCAG 2.2 AA**. Verified in this milestone:
   disables animation and transitions; GSAP, the Three.js hero scene and hero
   deck auto-rotation are skipped/off under reduced motion, and the auto-rotating
   hero preview has an explicit pause/play control (WCAG 2.2.2). No new infinite
-  decorative animation was added in v2 or v3.
+  decorative animation was added in v2, v3 or v4.
 - **Semantic HTML first:** `button`, `label`, `fieldset/legend`, `nav`, `ol`, `hr`,
   `role=switch` on a native checkbox — ARIA is used only where needed.
 
@@ -254,14 +254,15 @@ horizontal tab scrolling — M39-4F-007). Earlier screenshots were captured per 
 in Chromium; the M39-4F audit added multi-engine measurements (see
 [`../audit/2026-12-24-m39-4f-a11y-audit.md`](../audit/2026-12-24-m39-4f-a11y-audit.md)).
 
-The Blueprint Flight Manual redesign (v3) was re-checked in real Chromium at
+The Cobalt Studio redesign (v4) was re-checked in real Chromium at
 the same widths: 40 overflow checks across landing (EN/TR), login, dashboard,
 curriculum (EN/TR), lesson and profile with 0 failures, 11 axe runs with 0
-violations, 19 reveal elements with 0 hidden before/after scroll and a
+violations, reveal elements with 0 hidden before/after scroll and a
 reduced-motion pass (no canvas, rotation paused). Evidence:
 [`../audit/2026-12-25-ui-redesign-verification.md`](../audit/2026-12-25-ui-redesign-verification.md),
 [`../audit/2026-12-25-ui-redesign-v2-verification.md`](../audit/2026-12-25-ui-redesign-v2-verification.md),
-[`../audit/2026-12-26-ui-redesign-v3-verification.md`](../audit/2026-12-26-ui-redesign-v3-verification.md).
+[`../audit/2026-12-26-ui-redesign-v3-verification.md`](../audit/2026-12-26-ui-redesign-v3-verification.md),
+[`../audit/2026-12-26-ui-redesign-v4-verification.md`](../audit/2026-12-26-ui-redesign-v4-verification.md).
 
 ## 8. Showcase (development only)
 
@@ -276,7 +277,7 @@ bundle contains **no** showcase code (verified by inspecting `dist/`).
 
 ## 9. Testing
 
-- `npm test` — Vitest + Testing Library; **251 frontend tests across 34 files**
+- `npm test` — Vitest + Testing Library; **254 frontend tests across 34 files**
   (behavior, keyboard, dialog focus, theme, contrast, axe, i18n, landing
   motion/scene fallback, hero deck tabs/rotation controls, auth showcase) —
   verified 2026-12-26.

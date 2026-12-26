@@ -1,7 +1,7 @@
 /*
- * Public drafting-paper chrome: non-sticky header framed by an ink rule and a
- * blueprint/highlighter masthead stripe, and a paper footer that keeps
- * semantic text tones readable in both themes.
+ * Public light studio chrome: a white non-sticky header with a rounded brand
+ * tile and pill controls, and a white footer. Uses semantic tokens so both
+ * themes stay readable.
  */
 
 .page {
@@ -17,14 +17,14 @@
   top: var(--cp-space-2);
   z-index: var(--cp-z-tooltip);
   padding: var(--cp-space-2) var(--cp-space-4);
-  border: var(--cp-border-width-strong) solid var(--cp-color-on-highlight);
-  border-radius: var(--cp-radius-sm);
-  background: var(--cp-color-highlight);
-  color: var(--cp-color-on-highlight);
+  border: 1px solid var(--cp-color-primary);
+  border-radius: var(--cp-radius-full);
+  background: var(--cp-color-primary);
+  color: var(--cp-color-primary-contrast);
   font-family: var(--cp-font-display);
   font-weight: var(--cp-font-weight-bold);
   text-decoration: none;
-  box-shadow: 4px 4px 0 var(--cp-color-blueprint-bg);
+  box-shadow: var(--cp-shadow-md);
   transform: translateY(-200%);
 }
 
@@ -34,20 +34,8 @@
 
 .header {
   position: relative;
-  border-bottom: var(--cp-border-width-strong) solid var(--cp-color-text);
+  border-bottom: var(--cp-border-width) solid var(--cp-color-border);
   background: var(--cp-color-surface);
-}
-
-.header::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--cp-color-blueprint-bg) calc(100% - 5rem),
-    var(--cp-color-highlight) calc(100% - 5rem)
-  );
 }
 
 .headerInner {
@@ -73,22 +61,21 @@
 }
 
 .brand:hover .logo {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--cp-color-highlight);
+  transform: translateY(-1px);
+  box-shadow: var(--cp-shadow-md);
 }
 
-/* Sharp cut-paper brand square: fixed cobalt tile, ink frame, highlighter tab. */
+/* Rounded studio brand tile: royal-blue square with a sky glyph. */
 .logo {
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
   width: 2.4rem;
   height: 2.4rem;
-  border: var(--cp-border-width-strong) solid var(--cp-color-brand-navy);
-  border-radius: var(--cp-radius-sm);
-  background: var(--cp-color-blueprint-bg);
-  color: var(--cp-color-blueprint-text);
-  box-shadow: 3px 3px 0 var(--cp-color-highlight);
+  border-radius: var(--cp-radius-lg);
+  background: var(--cp-color-primary);
+  color: var(--cp-color-primary-contrast);
+  box-shadow: var(--cp-shadow-xs);
   transition:
     transform var(--cp-transition-fast),
     box-shadow var(--cp-transition-fast);
@@ -124,9 +111,9 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: var(--cp-space-2) var(--cp-space-4);
-  border: var(--cp-border-width-strong) solid transparent;
-  border-radius: var(--cp-radius-sm);
+  padding: var(--cp-space-2) var(--cp-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--cp-radius-full);
   font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
   font-weight: var(--cp-font-weight-bold);
@@ -137,37 +124,34 @@
     background-color var(--cp-transition-fast),
     border-color var(--cp-transition-fast),
     color var(--cp-transition-fast),
-    transform var(--cp-transition-fast),
     box-shadow var(--cp-transition-fast);
 }
 
 .primaryLink {
-  border-color: var(--cp-color-on-highlight);
-  background: var(--cp-color-highlight);
-  color: var(--cp-color-on-highlight);
-  box-shadow: 3px 3px 0 var(--cp-color-blueprint-bg);
+  background: var(--cp-color-primary);
+  color: var(--cp-color-primary-contrast);
+  box-shadow: var(--cp-shadow-xs);
 }
 
 .primaryLink:hover {
-  background: var(--cp-color-highlight-strong);
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--cp-color-blueprint-bg);
+  background: var(--cp-color-primary-hover);
+  box-shadow: var(--cp-shadow-sm);
 }
 
 .primaryLink:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 var(--cp-color-blueprint-bg);
+  background: var(--cp-color-primary-active);
 }
 
 .secondaryLink {
-  border-color: var(--cp-color-text);
+  border-color: var(--cp-color-border-strong);
+  background: var(--cp-color-surface);
   color: var(--cp-color-text);
 }
 
 .secondaryLink:hover {
-  border-color: var(--cp-color-text);
-  background: var(--cp-color-text);
-  color: var(--cp-color-bg);
+  border-color: var(--cp-color-primary);
+  background: var(--cp-color-primary-subtle);
+  color: var(--cp-color-primary);
 }
 
 .main {
@@ -181,7 +165,7 @@
 }
 
 .footer {
-  border-top: var(--cp-border-width-strong) solid var(--cp-color-text);
+  border-top: var(--cp-border-width) solid var(--cp-color-border);
   padding-block: var(--cp-space-8);
   background: var(--cp-color-surface);
 }
@@ -221,11 +205,10 @@
 .footerSlogan {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.55rem;
-  border: 1px solid var(--cp-color-on-highlight);
-  border-radius: var(--cp-radius-sm);
-  background: var(--cp-color-highlight);
-  color: var(--cp-color-on-highlight);
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--cp-radius-full);
+  background: var(--cp-color-primary-subtle);
+  color: var(--cp-color-primary);
   font-family: var(--cp-font-mono);
   font-size: var(--cp-font-size-xs);
   font-weight: var(--cp-font-weight-semibold);
@@ -254,9 +237,7 @@
     transition: none;
   }
 
-  .brand:hover .logo,
-  .primaryLink:hover,
-  .primaryLink:active {
+  .brand:hover .logo {
     transform: none;
   }
 }

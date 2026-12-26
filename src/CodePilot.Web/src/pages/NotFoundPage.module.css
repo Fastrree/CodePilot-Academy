@@ -10,9 +10,10 @@
   min-height: 44px;
   padding: var(--cp-space-2) var(--cp-space-5);
   border: var(--cp-border-width) solid transparent;
-  border-radius: var(--cp-radius-md);
+  border-radius: var(--cp-radius-full);
+  font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
-  font-weight: var(--cp-font-weight-semibold);
+  font-weight: var(--cp-font-weight-bold);
   text-decoration: none;
 }
 

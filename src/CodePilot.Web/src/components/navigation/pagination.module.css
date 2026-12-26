@@ -18,17 +18,23 @@
      default). The glyph keeps its size; the box itself is the hit area. */
   min-width: var(--cp-control-height-md);
   height: var(--cp-control-height-md);
-  padding-inline: var(--cp-space-2);
+  padding-inline: var(--cp-space-3);
   border: var(--cp-border-width) solid var(--cp-color-border);
-  border-radius: var(--cp-radius-md);
+  border-radius: var(--cp-radius-full);
   background: var(--cp-color-surface);
   color: var(--cp-color-text-secondary);
   font-size: var(--cp-font-size-sm);
+  font-weight: var(--cp-font-weight-medium);
   cursor: pointer;
+  transition:
+    background-color var(--cp-transition-fast),
+    border-color var(--cp-transition-fast),
+    color var(--cp-transition-fast);
 }
 
 .control:hover:not(:disabled) {
   border-color: var(--cp-color-primary);
+  background: var(--cp-color-primary-subtle);
   color: var(--cp-color-primary);
 }
 
@@ -47,4 +53,10 @@
 .ellipsis {
   padding-inline: var(--cp-space-1);
   color: var(--cp-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
 }

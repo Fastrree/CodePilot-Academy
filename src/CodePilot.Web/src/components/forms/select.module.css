@@ -1,14 +1,14 @@
 .select {
   width: 100%;
   height: var(--cp-control-height-md);
-  padding-inline: var(--cp-space-3);
+  padding-inline: var(--cp-space-4);
   /*
    * Alternative B (M39-4F-001): soft top/side borders are preserved and the 2px
    * bottom edge carries the >=3:1 identifying contrast (WCAG 2.2 AA 1.4.11).
    */
   border: var(--cp-border-width) solid var(--cp-color-border-strong);
   border-bottom: var(--cp-border-width-strong) solid var(--cp-color-control-border);
-  border-radius: var(--cp-radius-md);
+  border-radius: var(--cp-radius-lg);
   background: var(--cp-color-surface);
   color: var(--cp-color-text);
   font-size: var(--cp-font-size-sm);

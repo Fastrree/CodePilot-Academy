@@ -45,12 +45,12 @@ const featureVisuals = {
   },
 } as const;
 
-/** Surface rotation for the manual plates: paper, cobalt, highlighter, ink. */
+/** Rounded studio surface rotation: cloud, ocean, sky, night. */
 const plateSurfaces = [
-  styles.platePaper,
-  styles.plateCobalt,
-  styles.plateYellow,
-  styles.plateInk,
+  styles.plateCloud,
+  styles.plateOcean,
+  styles.plateSky,
+  styles.plateNight,
 ] as const;
 
 const factKeys = ["path", "language", "feedback"] as const;
@@ -132,9 +132,9 @@ export function LandingPage() {
             });
           }
 
-          // Scroll-linked drafting motion on the highlighter poster: the giant
-          // words drift a little while the registration mark turns. Decorative
-          // only — the text is fully readable without the effect.
+          // Scroll-linked motion on the slogan band: the giant words drift a
+          // little while the ring turns. Decorative only — the text is fully
+          // readable without the effect.
           const band = root.querySelector<HTMLElement>("[data-band]");
           if (band) {
             const title = band.querySelector<HTMLElement>("[data-band-title]");
@@ -191,17 +191,6 @@ export function LandingPage() {
       <section className={styles.hero} aria-labelledby="landing-title">
         <HeroCompass />
         <Container size="xl" className={styles.heroInner}>
-          <div className={styles.sheetBar} data-hero-reveal>
-            <p className={styles.sheetTag}>
-              <span className={styles.sheetMark} aria-hidden="true" />
-              {t("landing.eyebrow", { ns: "app" })}
-            </p>
-            <p className={styles.sheetMeta} aria-hidden="true">
-              <span>{t("landing.marquee.foundations", { ns: "app" })}</span>
-              <span>01 / 05</span>
-            </p>
-          </div>
-
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <Heading
@@ -266,15 +255,28 @@ export function LandingPage() {
           </div>
 
           <div className={styles.heroFoot} data-hero-reveal>
-            <a href="#landing-features" className={styles.scrollCue}>
-              {t("landing.scrollCue", { ns: "app" })}
-              <ArrowDownIcon width="16" height="16" />
-            </a>
-            <ul className={styles.tokenStrip} aria-hidden="true">
-              {tokenKeys.map((key) => (
-                <li key={key}>{t(`landing.marquee.${key}`, { ns: "app" })}</li>
-              ))}
-            </ul>
+            <div className={styles.footRow}>
+              <a href="#landing-features" className={styles.scrollCue}>
+                {t("landing.scrollCue", { ns: "app" })}
+                <ArrowDownIcon width="16" height="16" />
+              </a>
+              <ul className={styles.tokenStrip} aria-hidden="true">
+                {tokenKeys.map((key) => (
+                  <li key={key}>{t(`landing.marquee.${key}`, { ns: "app" })}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.sheetBar}>
+              <p className={styles.sheetTag}>
+                <span className={styles.sheetMark} aria-hidden="true" />
+                {t("landing.eyebrow", { ns: "app" })}
+              </p>
+              <p className={styles.sheetMeta} aria-hidden="true">
+                <span>{t("landing.marquee.foundations", { ns: "app" })}</span>
+                <span>01 / 05</span>
+              </p>
+            </div>
           </div>
         </Container>
       </section>
@@ -307,7 +309,6 @@ export function LandingPage() {
             {featureKeys.map((key, index) => {
               const { icon: Icon, Visual } = featureVisuals[key as FeatureKey];
               const surface = plateSurfaces[index % plateSurfaces.length];
-              const flip = index % 2 === 1;
               return (
                 <article
                   key={key}
@@ -320,7 +321,7 @@ export function LandingPage() {
                     </span>
                     <span className={styles.plateCross} />
                   </div>
-                  <div className={`${styles.plateBody} ${flip ? styles.plateFlip : ""}`}>
+                  <div className={styles.plateBody}>
                     <div className={styles.plateCopy}>
                       <span className={styles.plateBadge} aria-hidden="true">
                         <Icon width="22" height="22" />
@@ -360,10 +361,16 @@ export function LandingPage() {
           >
             {t("slogan", { ns: "app" })
               .split(" ")
-              .map((word, index) => (
+              .map((word, index, words) => (
                 <Fragment key={`${word}-${index}`}>
                   {index > 0 ? " " : null}
-                  <span className={styles.bandWord}>{word}</span>
+                  <span
+                    className={
+                      index === words.length - 1 ? styles.bandWordLast : styles.bandWord
+                    }
+                  >
+                    {word}
+                  </span>
                 </Fragment>
               ))}
           </Heading>

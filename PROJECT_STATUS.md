@@ -10,10 +10,11 @@
   capabilities)
 - **Current milestone:** **M3.10 — First learner experience (vertical slice)** +
   **M3.11 — Flight Deck UI redesign** + **M3.12 — Flight Deck v2 interactive
-  upgrade** + **M3.13 — Blueprint Flight Manual redesign (v3)** — implemented,
-  tested and committed on `main` (see `git log -1`)
+  upgrade** + **M3.13 — Blueprint Flight Manual redesign (v3)** + **M3.14 —
+  Cobalt Studio redesign (v4)** — implemented, tested and committed on `main`
+  (see `git log -1`)
 - **Last updated:** 2026-12-26
-- **HEAD / origin/main:** M3.13 commit on `main` (verify with `git log -1`)
+- **HEAD / origin/main:** M3.14 commit on `main` (verify with `git log -1`)
 
 ---
 
@@ -27,7 +28,63 @@
 | M3.10 | First learner experience: public/auth screens, learner shell, dashboard, learning path, lessons, static exercises, persistent progress | Done (see `git log`) |
 | M3.11 | Flight Deck UI redesign: self-hosted type roles, landing/hero redesign, GSAP motion, Three.js hero compass, refreshed shell/auth/learner screens | Done (see `git log`) |
 | M3.12 | Flight Deck v2 interactive upgrade: interactive hero deck (tabbed cockpit preview + pause/play rotation), upgraded Three.js globe scene, bento features with vignettes, scroll-driven lesson console, kinetic band, split-screen auth, dashboard polish | Done (see `git log`; superseded visually by M3.13) |
-| M3.13 | Blueprint Flight Manual redesign (v3): cobalt blueprint sheets, drafting paper, highlighter review marks, ink manual pages; new fixed token groups; voxel "C#" Three.js hero; paper hero deck sheet; four manual feature plates; highlighter slogan poster; ink lesson-manual `StepsShowcase`; restyled shells/auth/dashboard | Done (see `git log`) |
+| M3.13 | Blueprint Flight Manual redesign (v3): cobalt blueprint sheets, drafting paper, highlighter review marks, ink manual pages; new fixed token groups; voxel "C#" Three.js hero; paper hero deck sheet; four manual feature plates; highlighter slogan poster; ink lesson-manual `StepsShowcase`; restyled shells/auth/dashboard | Done (see `git log`; visually superseded by M3.14) |
+| M3.14 | Cobalt Studio redesign (v4): ice-blue studio canvas, white rounded surfaces, royal-blue ocean panels, deep-navy night terminals, sky/cloud fixed groups; all 19 component-library CSS modules plus every shell/page/auth surface renewed; hero leads with oversized headline + product window; flight wording removed from EN/TR copy | Done (see `git log`) |
+
+### M3.14 — Cobalt Studio redesign (v4)
+
+Canonical decision: [`ADR-0016`](docs/engineering/adr/ADR-0016-cobalt-studio-redesign.md)
+(supersedes the visual language of [`ADR-0015`](docs/engineering/adr/ADR-0015-blueprint-flight-manual.md),
+[`ADR-0014`](docs/engineering/adr/ADR-0014-interactive-flight-deck-v2.md) and
+[`ADR-0013`](docs/engineering/adr/ADR-0013-visual-identity-motion-graphics.md), whose
+motion/interaction/accessibility constraints remain in force),
+[`docs/architecture/frontend-design-system.md`](docs/architecture/frontend-design-system.md).
+Verification record:
+[`docs/audit/2026-12-26-ui-redesign-v4-verification.md`](docs/audit/2026-12-26-ui-redesign-v4-verification.md).
+
+- **Why:** the owner rejected v3 (`78feb1f`) and asked for two things: the
+  opening must present/sell the site much better, and the redesign must renew
+  the components generally, not only the landing page. v4 replaces the
+  blueprint/paper/highlighter world with **Cobalt Studio**.
+- **Tokens:** `color-blueprint-*`, `color-highlight-*`, `color-paper-*` and
+  `color-ink-*` replaced by fixed theme-independent groups `color-ocean-*`,
+  `color-night-*`, `color-sky-*` and `color-cloud-*`; semantic light/dark
+  palettes retuned (ice-blue light canvas, white surfaces; navy night dark);
+  rounded radius scale with new `3xl`, pill actions, soft shadows. **243 tokens**
+  (was 228); contrast suite rewritten (14 tests) for every fixed group and
+  semantic pair.
+- **Components:** all 19 CSS modules under `src/components/**` rewritten
+  (buttons/links, forms, feedback, layout, navigation, overlays, typography)
+  to the Cobalt Studio geometry and palettes; API, roles, keyboard behavior and
+  i18n isolation unchanged.
+- **Landing:** hero leads with the oversized Space Grotesk `h1`
+  (`landing.titleLead` + sky-highlighted `titleAccent`), honest pitch, pill CTAs
+  and facts row; `sheetBar`/`sheetTag` moved to the hero footer (no eyebrow
+  above the heading). `HeroCompass` rewritten as a rounded voxel "C#" studio
+  scene (cloud/ocean blocks, navy edges; lazy, reduced-motion skip, visibility
+  pause, disposal, CSS fallback, hidden below 1120 px). `HeroDeck` restyled as a
+  deep-navy night terminal with sky/navy pills and cloud progress card
+  (behavior and honesty copy unchanged; sample code no longer uses flight
+  wording). Four rounded plates rotate cloud → ocean → sky → night via
+  `--plate-*`; night slogan band with sky "Master."; light `StepsShowcase` with
+  sticky night console and rounded step cards; ocean closing CTA.
+- **Shell/auth/pages:** non-sticky white header with rounded royal-blue brand
+  tile and pill nav; auth split-screen keeps single `h1`/labels with an ocean
+  showcase; dashboard/curriculum/lesson/profile/not-found/editor surfaces
+  restyled; dashboard and curriculum eyebrow kickers removed; English and
+  Turkish copy refreshed to remove flight/aviation wording while keeping
+  static-check honesty notes.
+- **Constraints held:** no new dependencies; headers remain non-sticky
+  (M39-4F-009); all copy via i18n (EN + TR); tabs/keyboard/pause-play rotation,
+  skip link, theme group and language combobox unchanged; exercises remain
+  static structural checks and the UI states C# is not compiled or run.
+- **Verification:** tokens:check OK (243); i18n:check OK; typecheck/lint clean;
+  frontend **254 tests / 34 files** (was 251 / 34); build success — entry JS
+  414.79 kB (123.34 kB gzip), CSS 126.77 kB (24.41 kB gzip), Three.js 753.95 kB
+  lazy; real Chromium **18 steps, 40 overflow checks 0 failures, 11 axe runs 0
+  violations, 0 page errors**; hero canvas ready at 1440, 18 reveals 0 hidden,
+  steps scroll activates practice layer, reduced motion no canvas / rotation
+  paused 6 s.
 
 ### M3.13 — Blueprint Flight Manual redesign (v3)
 
@@ -235,16 +292,16 @@ Verification record:
 | `dotnet ef database update` | `AddLessonProgress` applied on PostgreSQL (2026-12-25) |
 | `npm run typecheck` (frontend, strict) | clean |
 | `npm run lint` | clean |
-| `npm run tokens:check` | in sync (**228 tokens**; 207 after M3.12, 202 after M3.11, 176 before M3.11) — verified 2026-12-26 |
+| `npm run tokens:check` | in sync (**243 tokens**; 228 after M3.13, 207 after M3.12, 202 after M3.11, 176 before M3.11) — verified 2026-12-26 |
 | `npm run i18n:check` | OK — 2 locales × 6 namespaces = 12 files (incl. `landing.titleLead`/`titleAccent` EN/TR) — verified 2026-12-26 |
-| `npm test` (frontend) | **251 passed, 34 files** (was 248 after M3.12; M3.13 rewrote the token contrast suite) — verified 2026-12-26 |
-| `npm run build` | success (`✓ built in 972ms`, 2026-12-26); entry 414.60 kB (123.30 kB gzip), CSS 129.57 kB (24.55 kB gzip); Three.js (753.95 kB) / GSAP (70.35 kB) / ScrollTrigger (42.83 kB) emitted as lazy chunks; no showcase code in production bundle |
-| Real-browser Chromium verification (local API + Vite) | first slice: 25 steps, 75 overflow checks 0 failures, 10 axe runs 0 violations; editor follow-up: 14 steps, 12 overflow checks 0 failures, 4 axe runs 0 violations; redesign v1: 15 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations; redesign v2: 18 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations; redesign v3 (2026-12-26): 18 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations, 0 page errors, canvas ready 835×880, 19 reveals 0 hidden, steps practice layer activated, reduced-motion no canvas and rotation paused — all 0 page errors |
+| `npm test` (frontend) | **254 passed, 34 files** (was 251 after M3.13; M3.14 rewrote the contrast suite for ocean/night/sky/cloud) — verified 2026-12-26 |
+| `npm run build` | success (2026-12-26); entry 414.79 kB (123.34 kB gzip), CSS 126.77 kB (24.41 kB gzip); Three.js (753.95 kB) / GSAP (70.35 kB) / ScrollTrigger (42.83 kB) emitted as lazy chunks; no showcase code in production bundle |
+| Real-browser Chromium verification (local API + Vite) | first slice: 25 steps, 75 overflow checks 0 failures, 10 axe runs 0 violations; editor follow-up: 14 steps, 12 overflow checks 0 failures, 4 axe runs 0 violations; redesign v1: 15 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations; redesign v2: 18 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations; redesign v3 (2026-12-26): 18 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations, 0 page errors, canvas ready 835×880, 19 reveals 0 hidden; redesign v4 (2026-12-26): 18 steps, 40 overflow checks 0 failures, 11 axe runs 0 violations, 0 page errors, canvas ready 835×895, 18 reveals 0 hidden, steps practice layer activated, reduced-motion no canvas and rotation paused — all 0 page errors |
 | repo checks (links / checklist / config / architecture) | all OK |
 
-> Scope rule: frontend counts (251 tests / 34 files) and backend counts (101
+> Scope rule: frontend counts (254 tests / 34 files) and backend counts (101
 > tests) are separate suites and are never combined. Backend code was not
-> changed for M3.11, M3.12 or M3.13; the backend figures above remain from the
+> changed for M3.11, M3.12, M3.13 or M3.14; the backend figures above remain from the
 > M3.10 verification on 2026-12-25.
 >
 > Environment note (2026-12-25): this machine's installed .NET SDKs did not
@@ -256,11 +313,11 @@ Verification record:
 
 1. Read `AGENTS.md`, then `docs/README.md`.
 2. Read `docs/architecture/learning.md`, `ADR-0012`,
-   `docs/audit/2026-12-25-learner-experience-verification.md`, `ADR-0015`,
-   `docs/audit/2026-12-26-ui-redesign-v3-verification.md`,
+   `docs/audit/2026-12-25-learner-experience-verification.md`, `ADR-0016`,
+   `docs/audit/2026-12-26-ui-redesign-v4-verification.md`,
    `docs/architecture/frontend-design-system.md`, `ADR-0011`, the earlier
-   `ADR-0013`/`ADR-0014` records (visual language superseded; motion and
-   interaction constraints retained), and the auth/authorization docs.
+   `ADR-0013`/`ADR-0014`/`ADR-0015` records (visual language superseded; motion
+   and interaction constraints retained), and the auth/authorization docs.
 3. Run the gates: frontend `npm run tokens:check && npm run typecheck && npm run
    lint && npm test && npm run build`; `npm run i18n:check`; backend build/test
    (PostgreSQL `CODEPILOT_TEST_POSTGRES` required for DB tests); `dotnet ef

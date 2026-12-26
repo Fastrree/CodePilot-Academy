@@ -81,22 +81,21 @@ function assertControlBorderContrast(tokens: Record<string, string>, label: stri
 }
 
 /**
- * Blueprint, highlighter and ink panels keep their own fixed palette in both
- * themes (ADR-0015). They are verified once here against every surface they can
+ * Ocean, night, sky and cloud panels keep their own fixed palette in both
+ * themes (ADR-0016). They are verified once here against every surface they can
  * appear on, independent of the active theme.
  */
-describe("blueprint, highlighter and ink panels (constant tokens, WCAG 2.2 AA)", () => {
-  it("blueprint text and code tokens reach 4.5:1 on blueprint sheets", () => {
-    const surfaces = ["color-blueprint-bg", "color-blueprint-bg-deep"];
+describe("ocean, night, sky and cloud panels (constant tokens, WCAG 2.2 AA)", () => {
+  it("ocean text and code tokens reach 4.5:1 on ocean surfaces", () => {
+    const surfaces = ["color-ocean-bg", "color-ocean-bg-deep"];
     const foregrounds = [
-      "color-blueprint-text",
-      "color-blueprint-text-secondary",
-      "color-blueprint-text-muted",
-      "color-highlight",
-      "color-blueprint-code-keyword",
-      "color-blueprint-code-string",
-      "color-blueprint-code-number",
-      "color-blueprint-code-fn",
+      "color-ocean-text",
+      "color-ocean-text-secondary",
+      "color-ocean-text-muted",
+      "color-ocean-code-keyword",
+      "color-ocean-code-string",
+      "color-ocean-code-number",
+      "color-ocean-code-fn",
     ];
     for (const surface of surfaces) {
       for (const foreground of foregrounds) {
@@ -106,29 +105,23 @@ describe("blueprint, highlighter and ink panels (constant tokens, WCAG 2.2 AA)",
     }
   });
 
-  it("highlighter yellow carries ink text at 4.5:1", () => {
-    for (const [key, minimum] of [
-      ["color-on-highlight", 4.5],
-      ["color-highlight-text-secondary", 4.5],
-      ["color-blueprint-bg", 4.5],
-    ] as const) {
-      const ratio = contrast(globalTokens[key], globalTokens["color-highlight"]);
-      expect(ratio, `${key} on color-highlight = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(minimum);
-    }
+  it("ocean accent pills carry ink text at 4.5:1", () => {
+    const ratio = contrast(globalTokens["color-ocean-accent-ink"], globalTokens["color-ocean-accent"]);
+    expect(ratio, `color-ocean-accent-ink on color-ocean-accent = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("ink manual pages carry text and code tokens at 4.5:1", () => {
-    const surfaces = ["color-ink-bg", "color-ink-bg-deep", "color-ink-surface"];
+  it("night windows carry text and code tokens at 4.5:1", () => {
+    const surfaces = ["color-night-bg", "color-night-bg-deep", "color-night-surface"];
     const foregrounds = [
-      "color-ink-text",
-      "color-ink-text-secondary",
-      "color-ink-text-muted",
-      "color-ink-accent",
-      "color-ink-accent-blue",
-      "color-ink-code-keyword",
-      "color-ink-code-string",
-      "color-ink-code-number",
-      "color-ink-code-fn",
+      "color-night-text",
+      "color-night-text-secondary",
+      "color-night-text-muted",
+      "color-night-accent",
+      "color-night-accent-blue",
+      "color-night-code-keyword",
+      "color-night-code-string",
+      "color-night-code-number",
+      "color-night-code-fn",
     ];
     for (const surface of surfaces) {
       for (const foreground of foregrounds) {
@@ -138,20 +131,47 @@ describe("blueprint, highlighter and ink panels (constant tokens, WCAG 2.2 AA)",
     }
   });
 
-  it("paper sheets keep ink text readable on both paper grounds", () => {
-    for (const ground of ["color-paper-bg", "color-paper-sunken"]) {
+  it("night accent pills carry ink text at 4.5:1", () => {
+    const ratio = contrast(globalTokens["color-night-accent-ink"], globalTokens["color-night-accent"]);
+    expect(ratio, `color-night-accent-ink on color-night-accent = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("sky sheets carry navy text at 4.5:1 on every sky ground", () => {
+    for (const ground of ["color-sky-bg", "color-sky-bg-soft", "color-sky-bg-deep"]) {
       for (const foreground of [
-        "color-paper-text",
-        "color-paper-text-secondary",
-        "color-paper-text-muted",
+        "color-sky-text",
+        "color-sky-text-secondary",
+        "color-sky-text-muted",
       ]) {
         const ratio = contrast(globalTokens[foreground], globalTokens[ground]);
         expect(ratio, `${foreground} on ${ground} = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
       }
     }
     expect(
-      contrast(globalTokens["color-blueprint-bg"], globalTokens["color-paper-bg"]),
+      contrast(globalTokens["color-sky-accent-ink"], globalTokens["color-sky-accent"]),
     ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("cloud sheets keep ink text readable on both cloud grounds", () => {
+    for (const ground of ["color-cloud-bg", "color-cloud-bg-deep"]) {
+      for (const foreground of [
+        "color-cloud-text",
+        "color-cloud-text-secondary",
+        "color-cloud-text-muted",
+      ]) {
+        const ratio = contrast(globalTokens[foreground], globalTokens[ground]);
+        expect(ratio, `${foreground} on ${ground} = ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    expect(
+      contrast(globalTokens["color-cloud-accent-ink"], globalTokens["color-cloud-accent"]),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("brand navy reads on the brand sky and brand blue", () => {
+    expect(contrast(globalTokens["color-brand-navy"], globalTokens["color-brand-sky"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(globalTokens["color-brand-navy"], globalTokens["color-brand-blue"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(globalTokens["color-cloud-text"], globalTokens["color-brand-sky"])).toBeGreaterThanOrEqual(4.5);
   });
 
   it("selection pairs stay readable in both themes", () => {

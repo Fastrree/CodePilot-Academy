@@ -23,12 +23,12 @@ export function PracticeVisual() {
         </div>
         <pre className={styles.consoleCode}>
           <code>
-            <span className={styles.tokKeyword}>string</span> pilot ={" "}
+            <span className={styles.tokKeyword}>string</span> name ={" "}
             <span className={styles.tokString}>&quot;Ada&quot;</span>;{"\n"}
-            <span className={styles.tokKeyword}>int</span> waypoints ={" "}
+            <span className={styles.tokKeyword}>int</span> steps ={" "}
             <span className={styles.tokNumber}>2</span>;{"\n"}
             Console.<span className={styles.tokFunction}>WriteLine</span>(
-            <span className={styles.tokString}>&quot;pilot: ready&quot;</span>);
+            <span className={styles.tokString}>&quot;name: ready&quot;</span>);
           </code>
         </pre>
         <div className={styles.consoleResult}>

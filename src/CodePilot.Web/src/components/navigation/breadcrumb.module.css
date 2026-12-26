@@ -16,20 +16,33 @@
 }
 
 .link {
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--cp-radius-full);
   color: var(--cp-color-text-secondary);
   text-decoration: none;
+  transition:
+    background-color var(--cp-transition-fast),
+    color var(--cp-transition-fast);
 }
 
 .link:hover {
+  background: var(--cp-color-surface-sunken);
   color: var(--cp-color-primary);
   text-decoration: underline;
 }
 
 .current {
+  padding: 0.15rem 0.45rem;
   color: var(--cp-color-text);
-  font-weight: var(--cp-font-weight-medium);
+  font-weight: var(--cp-font-weight-semibold);
 }
 
 .separator {
   color: var(--cp-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
 }

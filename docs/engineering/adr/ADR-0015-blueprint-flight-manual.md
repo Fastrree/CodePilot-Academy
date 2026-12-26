@@ -1,7 +1,7 @@
 # ADR-0015 — Blueprint Flight Manual: blueprint sheets, drafting paper and highlighter annotations
 
 **Date:** 2026-12-26
-**Status:** Accepted
+**Status:** Superseded by ADR-0016 (visual language; motion, reduced-motion, pause/play and static-check constraints remain in force)
 **Deciders:** Product + Engineering
 **Related:** supersedes the visual language of ADR-0013 and ADR-0014 (their
 motion, reduced-motion, progressive-enhancement, pause/play and accessibility

@@ -1,8 +1,8 @@
 /*
- * Feature-diagram vignettes for the landing "manual plates". Each plate sets
- * the --plate-* custom properties (paper, cobalt, highlighter or ink surface);
+ * Feature-diagram vignettes for the Cobalt Studio feature plates. Each plate
+ * sets the --plate-* custom properties (cloud, ocean, sky or night surface);
  * these styles only consume those variables, so every diagram adapts to the
- * sheet it is printed on. Purely decorative and hidden from assistive tech.
+ * plate it is printed on. Purely decorative and hidden from assistive tech.
  */
 
 .visual {
@@ -27,20 +27,26 @@
 
 .visualLabel::before {
   content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  background: var(--plate-ink);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--cp-radius-full);
+  background: var(--plate-accent);
 }
 
 /* Practice console ---------------------------------------------------- */
 
+.practiceVisual {
+  display: grid;
+  gap: var(--cp-space-2);
+}
+
 .console {
   overflow: hidden;
-  border: var(--cp-border-width-strong) solid var(--plate-ink);
-  border-radius: var(--cp-radius-sm);
+  border: 1px solid var(--plate-line);
+  border-radius: var(--cp-radius-xl);
   background: var(--plate-code-bg);
   color: var(--plate-code-ink);
-  box-shadow: 6px 6px 0 var(--plate-accent);
+  box-shadow: var(--cp-shadow-md);
 }
 
 .consoleBar {
@@ -48,11 +54,11 @@
   align-items: center;
   gap: var(--cp-space-3);
   padding: var(--cp-space-2) var(--cp-space-3);
-  border-bottom: var(--cp-border-width-strong) solid var(--plate-accent);
+  border-bottom: 1px solid var(--cp-color-night-border);
   background: var(--plate-code-bg);
+  color: var(--plate-code-muted);
   font-family: var(--cp-font-mono);
   font-size: 0.7rem;
-  color: var(--plate-code-muted);
 }
 
 .dots {
@@ -63,19 +69,19 @@
 .dots span {
   width: 0.48rem;
   height: 0.48rem;
-  border: 1px solid var(--plate-code-muted);
-  background: transparent;
+  border-radius: var(--cp-radius-full);
+  background: var(--cp-color-night-border-strong);
 }
 
 .dots span:first-child {
-  border-color: var(--plate-accent);
   background: var(--plate-accent);
 }
 
 .consoleFile {
   overflow: hidden;
-  padding: 0.1rem 0.45rem;
-  border: 1px solid var(--plate-code-muted);
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--cp-color-night-border);
+  border-radius: var(--cp-radius-full);
   color: var(--plate-code-ink);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -85,10 +91,10 @@
   margin: 0;
   padding: var(--cp-space-3) var(--cp-space-4);
   overflow-x: auto;
+  color: var(--plate-code-muted);
   font-family: var(--cp-font-mono);
   font-size: 0.76rem;
   line-height: 1.7;
-  color: var(--plate-code-muted);
 }
 
 .consoleCode code {
@@ -116,7 +122,7 @@
   align-items: center;
   gap: var(--cp-space-2);
   padding: var(--cp-space-2) var(--cp-space-4) var(--cp-space-3);
-  border-top: 1px dashed var(--plate-code-muted);
+  border-top: 1px dashed var(--cp-color-night-border);
   color: var(--plate-code-string);
   font-size: var(--cp-font-size-sm);
   font-weight: var(--cp-font-weight-semibold);
@@ -128,8 +134,7 @@
   flex-shrink: 0;
   width: 1.5rem;
   height: 1.5rem;
-  border: 1px solid var(--plate-code-ink);
-  border-radius: var(--cp-radius-sm);
+  border-radius: var(--cp-radius-full);
   background: var(--plate-accent);
   color: var(--plate-accent-ink);
 }
@@ -147,10 +152,9 @@
   margin: 0;
   padding: var(--cp-space-4);
   list-style: none;
-  border: var(--cp-border-width-strong) solid var(--plate-ink);
-  border-radius: var(--cp-radius-sm);
-  background: transparent;
-  box-shadow: 5px 5px 0 var(--plate-accent);
+  border: 1px solid var(--plate-line);
+  border-radius: var(--cp-radius-xl);
+  background: color-mix(in srgb, var(--plate-bg) 70%, transparent);
 }
 
 .routeStep {
@@ -176,8 +180,7 @@
   place-items: center;
   width: 2.1rem;
   height: 2.1rem;
-  border: var(--cp-border-width-strong) solid var(--plate-ink);
-  border-radius: var(--cp-radius-sm);
+  border-radius: var(--cp-radius-full);
   background: var(--plate-accent);
   color: var(--plate-accent-ink);
   font-family: var(--cp-font-mono);
@@ -192,9 +195,10 @@
 
 .routeBar {
   display: block;
-  height: 0.55rem;
-  border-radius: var(--cp-radius-sm);
+  height: 0.5rem;
+  border-radius: var(--cp-radius-full);
   background: var(--plate-ink);
+  opacity: 0.78;
 }
 
 .routeReady {
@@ -202,8 +206,7 @@
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
-  border: 1px solid var(--plate-ink);
-  border-radius: var(--cp-radius-sm);
+  border-radius: var(--cp-radius-full);
   background: var(--plate-accent);
   color: var(--plate-accent-ink);
 }
@@ -212,7 +215,7 @@
   width: 1.5rem;
   height: 1.5rem;
   border: 1px dashed var(--plate-muted);
-  border-radius: var(--cp-radius-sm);
+  border-radius: var(--cp-radius-full);
 }
 
 /* Progress ring ------------------------------------------------------- */
@@ -268,9 +271,8 @@
   align-items: center;
   gap: 0.35rem;
   justify-self: start;
-  padding: 0.3rem 0.55rem;
-  border: var(--cp-border-width-strong) solid var(--plate-ink);
-  border-radius: var(--cp-radius-sm);
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--cp-radius-full);
   background: var(--plate-accent);
   color: var(--plate-accent-ink);
   font-family: var(--cp-font-mono);
@@ -299,9 +301,9 @@
   gap: var(--cp-space-3);
   min-width: 0;
   padding: var(--cp-space-3);
-  border: var(--cp-border-width-strong) solid var(--plate-ink);
-  border-radius: var(--cp-radius-sm);
-  background: transparent;
+  border: 1px solid var(--plate-line);
+  border-radius: var(--cp-radius-xl);
+  background: color-mix(in srgb, var(--plate-bg) 70%, transparent);
 }
 
 .langTag,
@@ -309,10 +311,9 @@
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  min-width: 2.5rem;
-  padding: 0.3rem 0.5rem;
-  border: var(--cp-border-width-strong) solid var(--plate-ink);
-  border-radius: var(--cp-radius-sm);
+  min-width: 2.6rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: var(--cp-radius-full);
   font-family: var(--cp-font-mono);
   font-size: 0.7rem;
   font-weight: var(--cp-font-weight-bold);
@@ -332,15 +333,16 @@
 .langTrack {
   flex: 1;
   min-width: 0;
-  height: 0.55rem;
+  height: 0.5rem;
   overflow: hidden;
-  border: 1px solid var(--plate-ink);
-  background: transparent;
+  border-radius: var(--cp-radius-full);
+  background: color-mix(in srgb, var(--plate-ink) 16%, transparent);
 }
 
 .langFill {
   display: block;
   height: 100%;
+  border-radius: var(--cp-radius-full);
   background: var(--plate-ink);
 }
 
@@ -357,10 +359,9 @@
   display: inline-grid;
   place-items: center;
   justify-self: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.1rem;
+  height: 2.1rem;
   margin-block: -0.45rem;
-  border: var(--cp-border-width-strong) solid var(--plate-ink);
   border-radius: var(--cp-radius-full);
   background: var(--plate-accent);
   color: var(--plate-accent-ink);
@@ -374,10 +375,5 @@
   .ring {
     width: 6rem;
     height: 6rem;
-  }
-
-  .console,
-  .route {
-    box-shadow: 4px 4px 0 var(--plate-accent);
   }
 }

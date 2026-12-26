@@ -3,15 +3,13 @@
   gap: var(--cp-space-4);
 }
 
-.eyebrow,
 .moduleTag {
   display: inline-flex;
   align-items: center;
   align-self: start;
   gap: var(--cp-space-2);
   margin: 0;
-  padding: 0.2rem 0.65rem;
-  border: 1px solid var(--cp-color-border);
+  padding: 0.24rem 0.7rem;
   border-radius: var(--cp-radius-full);
   background: var(--cp-color-primary-subtle);
   color: var(--cp-color-primary);
@@ -33,17 +31,9 @@
   padding: var(--cp-space-6);
   overflow: hidden;
   border: var(--cp-border-width) solid var(--cp-color-border);
-  border-radius: var(--cp-radius-xl);
+  border-radius: var(--cp-radius-2xl);
   background: var(--cp-color-surface);
   box-shadow: var(--cp-shadow-xs);
-}
-
-.progressCard::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: linear-gradient(90deg, var(--cp-color-brand-blue), var(--cp-color-brand-sky));
 }
 
 .modules {
@@ -69,7 +59,7 @@
 .lessonCard {
   padding: var(--cp-space-5);
   border: var(--cp-border-width) solid var(--cp-color-border);
-  border-radius: var(--cp-radius-lg);
+  border-radius: var(--cp-radius-xl);
   background: var(--cp-color-surface);
   box-shadow: var(--cp-shadow-xs);
   transition:
@@ -119,10 +109,11 @@
   justify-content: center;
   min-height: 44px;
   padding: var(--cp-space-2) var(--cp-space-5);
-  border: var(--cp-border-width) solid transparent;
-  border-radius: var(--cp-radius-md);
+  border: 1px solid transparent;
+  border-radius: var(--cp-radius-full);
   background: var(--cp-color-primary);
   color: var(--cp-color-primary-contrast);
+  font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
   font-weight: var(--cp-font-weight-semibold);
   text-decoration: none;

@@ -10,17 +10,22 @@
   height: var(--cp-control-height-md);
   padding-inline: var(--cp-space-4);
   border: var(--cp-border-width) solid var(--cp-color-border-strong);
-  border-radius: var(--cp-radius-md);
+  border-radius: var(--cp-radius-full);
   background: var(--cp-color-surface);
   color: var(--cp-color-text);
   font-size: var(--cp-font-size-sm);
   font-weight: var(--cp-font-weight-medium);
   cursor: pointer;
+  transition:
+    border-color var(--cp-transition-fast),
+    background-color var(--cp-transition-fast),
+    color var(--cp-transition-fast);
 }
 
 .trigger:hover,
 .triggerOpen {
   border-color: var(--cp-color-primary);
+  color: var(--cp-color-primary);
 }
 
 .caret {
@@ -33,12 +38,12 @@
 
 .menu {
   position: absolute;
-  top: calc(100% + var(--cp-space-1));
+  top: calc(100% + var(--cp-space-2));
   z-index: var(--cp-z-dropdown);
   min-width: 12rem;
-  padding: var(--cp-space-1);
+  padding: var(--cp-space-2);
   border: var(--cp-border-width) solid var(--cp-color-border);
-  border-radius: var(--cp-radius-md);
+  border-radius: var(--cp-radius-xl);
   background: var(--cp-color-surface-elevated);
   box-shadow: var(--cp-shadow-lg);
 }
@@ -56,7 +61,7 @@
   width: 100%;
   padding: var(--cp-space-2) var(--cp-space-3);
   border: 0;
-  border-radius: var(--cp-radius-sm);
+  border-radius: var(--cp-radius-lg);
   background: transparent;
   color: var(--cp-color-text);
   font-size: var(--cp-font-size-sm);
@@ -76,4 +81,10 @@
 
 .destructive {
   color: var(--cp-color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger {
+    transition: none;
+  }
 }

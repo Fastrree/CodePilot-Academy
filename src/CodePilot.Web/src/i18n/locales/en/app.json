@@ -12,7 +12,7 @@
     "title": "Learn C#. Build real programs. Master the craft.",
     "titleLead": "Learn C#. Build real programs.",
     "titleAccent": "Master the craft.",
-    "description": "CodePilot Academy guides you from your first variable to confident problem solving with short lessons, practical exercises and clear feedback.",
+    "description": "CodePilot Academy takes you from your first variable to confident problem solving with short lessons, hands-on C# exercises and clear, instant feedback.",
     "primaryCta": "Start learning",
     "continueCta": "Continue learning",
     "secondaryCta": "Sign in",
@@ -25,8 +25,8 @@
       "feedbackValue": "Instant",
       "feedbackLabel": "Static exercise feedback"
     },
-    "pathPreviewLabel": "Flight plan",
-    "pathPreviewFile": "flight-plan.cs",
+    "pathPreviewLabel": "Learning path",
+    "pathPreviewFile": "learning-path.cs",
     "pathPreviewTitle": "Start with C# Foundations",
     "pathPreviewBody": "Two published lessons, with more on the way. Create a free account to save your progress.",
     "pathPreviewReady": "Ready",
@@ -56,9 +56,8 @@
         "body": "Every completed lesson is saved to your account, so the path always knows exactly where to pick up."
       }
     },
-    "stepsEyebrow": "How a lesson works",
-    "stepsTitle": "Read, type, check — then take off.",
-    "stepsBody": "Every lesson is a short flight: one concept, one practice, one clear next step.",
+    "stepsTitle": "Read, type, check — then keep building.",
+    "stepsBody": "Every lesson follows the same short rhythm: one concept, one practice, one clear next step.",
     "steps": {
       "read": {
         "title": "Read the concept",
@@ -74,8 +73,8 @@
       }
     },
     "stepsNote": "Exercises are checked statically for structure; they do not compile or run C# yet.",
-    "ctaEyebrow": "Pre-flight complete",
-    "ctaTitle": "Ready for takeoff?",
+    "ctaEyebrow": "Start today",
+    "ctaTitle": "Ready to write your first C# program?",
     "ctaBody": "Create a free account, open the first lesson and write your first lines of C# today.",
     "scrollCue": "Scroll to explore",
     "marquee": {
@@ -91,7 +90,7 @@
     },
     "deck": {
       "tabsLabel": "Interactive product preview",
-      "tabPlan": "Flight plan",
+      "tabPlan": "Path",
       "tabEditor": "Editor",
       "tabCheck": "Check",
       "editorLabel": "Editor preview",
@@ -121,7 +120,6 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "deckEyebrow": "Flight deck",
     "greeting": "Welcome back, {{name}}",
     "subtitle": "Pick up where you left off and keep building your C# skills.",
     "continueTitle": "Continue learning",

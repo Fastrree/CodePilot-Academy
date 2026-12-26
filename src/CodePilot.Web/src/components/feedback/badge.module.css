@@ -5,17 +5,18 @@
   border: var(--cp-border-width) solid transparent;
   border-radius: var(--cp-radius-full);
   font-weight: var(--cp-font-weight-semibold);
+  letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;
 }
 
 .sm {
-  padding: 0.2rem 0.5rem;
+  padding: 0.24rem 0.55rem;
   font-size: var(--cp-font-size-xs);
 }
 
 .md {
-  padding: 0.3rem 0.7rem;
+  padding: 0.34rem 0.75rem;
   font-size: var(--cp-font-size-sm);
 }
 
@@ -26,21 +27,26 @@
 }
 .primary {
   background: var(--cp-color-primary-subtle);
+  border-color: color-mix(in srgb, var(--cp-color-primary) 22%, transparent);
   color: var(--cp-color-primary);
 }
 .success {
   background: var(--cp-color-success-bg);
+  border-color: var(--cp-color-success-border);
   color: var(--cp-color-success);
 }
 .warning {
   background: var(--cp-color-warning-bg);
+  border-color: var(--cp-color-warning-border);
   color: var(--cp-color-warning);
 }
 .danger {
   background: var(--cp-color-danger-bg);
+  border-color: var(--cp-color-danger-border);
   color: var(--cp-color-danger);
 }
 .info {
   background: var(--cp-color-info-bg);
+  border-color: var(--cp-color-info-border);
   color: var(--cp-color-info);
 }

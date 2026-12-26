@@ -63,7 +63,6 @@ export function CurriculumPage() {
       <div className={styles.pageHead}>
         {breadcrumb}
         <Stack gap="3">
-          <p className={styles.eyebrow}>{t("curriculum.deckEyebrow")}</p>
           <Heading level={1} size="2xl">
             {course.title}
           </Heading>

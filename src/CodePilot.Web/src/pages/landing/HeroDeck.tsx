@@ -32,10 +32,10 @@ const prefersReducedMotion = () => {
 };
 
 /**
- * Interactive "cockpit" preview shown beside the landing headline.
+ * Interactive product preview shown beside the landing headline.
  *
- * - A WAI-ARIA tab set (arrow keys / Home / End) switching between the flight
- *   plan, a static editor preview and a static check preview. All panels stay
+ * - A WAI-ARIA tab set (arrow keys / Home / End) switching between the
+ *   learning path, a static editor preview and a static check preview. All panels stay
  *   mounted so `aria-controls` always resolves; `hidden` removes inactive ones
  *   from the accessibility tree.
  * - Auto-rotation starts only when motion is allowed. It pauses while hovered
@@ -282,14 +282,14 @@ export function HeroDeck() {
               </figcaption>
               <pre className={styles.snippet} aria-hidden="true">
                 <code>
-                  <span className={styles.tokKeyword}>string</span> pilot ={" "}
+                  <span className={styles.tokKeyword}>string</span> name ={" "}
                   <span className={styles.tokString}>&quot;Ada&quot;</span>;
                   {"\n"}
-                  <span className={styles.tokKeyword}>int</span> waypoints ={" "}
+                  <span className={styles.tokKeyword}>int</span> steps ={" "}
                   <span className={styles.tokNumber}>2</span>;
                   {"\n"}
                   Console.<span className={styles.tokFunction}>WriteLine</span>(
-                  <span className={styles.tokString}>&quot;pilot: ready&quot;</span>);
+                  <span className={styles.tokString}>&quot;name: ready&quot;</span>);
                 </code>
               </pre>
             </figure>
@@ -307,19 +307,19 @@ export function HeroDeck() {
               <code>
                 <span className={styles.codeLine}>
                   <span className={styles.lineNo}>1</span>
-                  <span className={styles.tokComment}>// Flight plan</span>
+                  <span className={styles.tokComment}>// First program</span>
                 </span>
                 <span className={styles.codeLine}>
                   <span className={styles.lineNo}>2</span>
                   <span>
-                    <span className={styles.tokKeyword}>string</span> pilot ={" "}
+                    <span className={styles.tokKeyword}>string</span> name ={" "}
                     <span className={styles.tokString}>&quot;Ada&quot;</span>;
                   </span>
                 </span>
                 <span className={styles.codeLine}>
                   <span className={styles.lineNo}>3</span>
                   <span>
-                    <span className={styles.tokKeyword}>int</span> waypoints ={" "}
+                    <span className={styles.tokKeyword}>int</span> steps ={" "}
                     <span className={styles.tokNumber}>2</span>;
                   </span>
                 </span>
@@ -338,7 +338,7 @@ export function HeroDeck() {
                   <span>
                     {"    "}
                     <span className={styles.tokString}>
-                      $&quot;pilot: &#123;pilot&#125;, waypoints: &#123;waypoints&#125;&quot;
+                      $&quot;name: &#123;name&#125;, steps: &#123;steps&#125;&quot;
                     </span>
                     );<span className={styles.caret} />
                   </span>

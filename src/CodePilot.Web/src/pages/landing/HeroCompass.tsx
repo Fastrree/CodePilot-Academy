@@ -46,8 +46,8 @@ const VOXEL_CELLS: readonly VoxelCell[] = (() => {
 })();
 
 /**
- * Signature hero visual: a floating voxel "C#" block monogram with a drafted
- * registration frame, drawn with Three.js on the cobalt blueprint sheet.
+ * Signature hero visual: a floating voxel "C#" block monogram in a rounded
+ * studio frame, drawn with Three.js on the ice-blue hero canvas.
  *
  * Progressive enhancement only:
  * - skipped entirely when the user prefers reduced motion (the CSS drafting
@@ -102,12 +102,12 @@ export function HeroCompass() {
 
         scene.add(
           new THREE.HemisphereLight(
-            token("color-blueprint-text"),
-            token("color-blueprint-bg-deep"),
+            token("color-brand-sky"),
+            token("color-ocean-bg"),
             1.5,
           ),
         );
-        const keyLight = new THREE.DirectionalLight(token("color-blueprint-text"), 2.4);
+        const keyLight = new THREE.DirectionalLight(token("color-cloud-bg"), 2.4);
         keyLight.position.set(6, 9, 12);
         scene.add(keyLight);
 
@@ -118,7 +118,7 @@ export function HeroCompass() {
         world.position.set(0.4, 0.2, 0);
         root.add(world);
 
-        // Voxel blocks: paper blocks for the C, highlighter blocks for the hash.
+        // Voxel blocks: cloud blocks for the C, royal-blue blocks for the hash.
         const blockGeometry = track(new THREE.BoxGeometry(0.86, 0.86, 0.62));
         const edgesGeometry = track(new THREE.EdgesGeometry(blockGeometry));
         const edgeMaterial = track(
@@ -155,14 +155,14 @@ export function HeroCompass() {
 
         addBlocks(
           VOXEL_CELLS.filter((cell) => !cell.accent),
-          "color-paper-bg",
+          "color-cloud-bg",
         );
         addBlocks(
           VOXEL_CELLS.filter((cell) => cell.accent),
-          "color-highlight",
+          "color-ocean-bg",
         );
 
-        // Drafted registration frame with corner crosshairs.
+        // Studio registration frame with corner crosshairs.
         const frameVertices: number[] = [];
         const halfWidth = 6.05;
         const halfHeight = 4.35;
@@ -189,9 +189,9 @@ export function HeroCompass() {
         );
         const frameMaterial = track(
           new THREE.LineBasicMaterial({
-            color: token("color-highlight"),
+            color: token("color-brand-blue"),
             transparent: true,
-            opacity: 0.5,
+            opacity: 0.6,
           }),
         );
         const frame = new THREE.LineSegments(frameGeometry, frameMaterial);

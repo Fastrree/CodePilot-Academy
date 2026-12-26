@@ -7,7 +7,7 @@
    */
   border: var(--cp-border-width) solid var(--cp-color-border-strong);
   border-bottom: var(--cp-border-width-strong) solid var(--cp-color-control-border);
-  border-radius: var(--cp-radius-md);
+  border-radius: var(--cp-radius-lg);
   background: var(--cp-color-surface);
   color: var(--cp-color-text);
   /* Subtle inset highlight — a lift on the dark surface, a no-op on white. */
@@ -15,7 +15,8 @@
   box-shadow: var(--control-inset);
   transition:
     border-color var(--cp-transition-fast),
-    box-shadow var(--cp-transition-fast);
+    box-shadow var(--cp-transition-fast),
+    background-color var(--cp-transition-fast);
 }
 
 .control::placeholder {
@@ -48,7 +49,7 @@
 
 .md {
   height: var(--cp-control-height-md);
-  padding-inline: var(--cp-space-3);
+  padding-inline: var(--cp-space-4);
   font-size: var(--cp-font-size-sm);
 }
 
@@ -61,7 +62,7 @@
 .textarea {
   height: auto;
   min-height: var(--cp-control-height-lg);
-  padding: var(--cp-space-3);
+  padding: var(--cp-space-3) var(--cp-space-4);
   line-height: var(--cp-line-height-normal);
   resize: vertical;
 }

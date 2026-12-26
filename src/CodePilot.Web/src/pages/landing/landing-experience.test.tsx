@@ -29,7 +29,7 @@ afterEach(() => {
 });
 
 describe("LandingPage sections", () => {
-  it("renders the flight plan preview, facts, features and steps", () => {
+  it("renders the learning path preview, facts, features and steps", () => {
     vi.stubGlobal(
       "fetch",
       createApiMock((request) => {
@@ -50,8 +50,8 @@ describe("LandingPage sections", () => {
     expect(screen.getByText("2 modules · 4 lessons")).not.toBeNull();
     expect(screen.getByRole("heading", { level: 2, name: "Start with C# Foundations" })).not.toBeNull();
     expect(screen.getByRole("heading", { level: 2, name: "Everything you need to start" })).not.toBeNull();
-    expect(screen.getByRole("heading", { level: 2, name: "Read, type, check — then take off." })).not.toBeNull();
-    expect(screen.getByRole("heading", { level: 2, name: "Ready for takeoff?" })).not.toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "Read, type, check — then keep building." })).not.toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "Ready to write your first C# program?" })).not.toBeNull();
     expect(screen.getByText(/do not compile or run C# yet/)).not.toBeNull();
     expect(screen.getAllByRole("link", { name: "Start learning" }).length).toBeGreaterThanOrEqual(2);
 
@@ -60,7 +60,7 @@ describe("LandingPage sections", () => {
     expect(screen.getByRole("heading", { level: 3, name: "Progress that follows you" })).not.toBeNull();
     expect(screen.getByRole("heading", { level: 3, name: "Practice with feedback" })).not.toBeNull();
     expect(screen.getByRole("heading", { level: 3, name: "English and Turkish" })).not.toBeNull();
-    expect(screen.getByRole("tab", { name: /Flight plan/ }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("tab", { name: /Path/ }).getAttribute("aria-selected")).toBe("true");
     expect(screen.getByRole("link", { name: "Scroll to explore" }).getAttribute("href")).toBe(
       "#landing-features",
     );

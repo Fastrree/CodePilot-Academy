@@ -130,7 +130,7 @@
 }
 
 .code {
-  padding: 0.1em 0.35em;
+  padding: 0.12em 0.4em;
   border: var(--cp-border-width) solid var(--cp-color-border);
   border-radius: var(--cp-radius-sm);
   background: var(--cp-color-surface-sunken);
@@ -141,13 +141,14 @@
 
 .codeBlock {
   margin: 0;
-  padding: var(--cp-space-4) var(--cp-space-5);
-  border: var(--cp-border-width-strong) solid var(--cp-color-ink-bg-deep);
-  border-radius: var(--cp-radius-sm);
-  background: var(--cp-color-ink-bg-deep);
-  color: var(--cp-color-ink-text);
+  padding: var(--cp-space-5) var(--cp-space-6);
+  border: var(--cp-border-width) solid var(--cp-color-night-border);
+  border-radius: var(--cp-radius-xl);
+  background: var(--cp-color-night-bg-deep);
+  color: var(--cp-color-night-text);
   font-family: var(--cp-font-mono);
   font-size: var(--cp-font-size-sm);
   line-height: var(--cp-line-height-relaxed);
   overflow-x: auto;
+  box-shadow: var(--cp-shadow-md);
 }

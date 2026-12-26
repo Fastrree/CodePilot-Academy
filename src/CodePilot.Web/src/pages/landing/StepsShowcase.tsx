@@ -66,7 +66,6 @@ export function StepsShowcase() {
         <div className={styles.stepsGrid}>
           <div className={styles.introCol}>
             <div className={styles.stepsIntro} data-reveal>
-              <p className={styles.sectionEyebrow}>{t("landing.stepsEyebrow")}</p>
               <Heading level={2} size="2xl" id="landing-steps-title">
                 {t("landing.stepsTitle")}
               </Heading>
@@ -105,7 +104,7 @@ export function StepsShowcase() {
                   <span className={styles.skeletonMd} />
                   <span className={styles.skeletonSm} />
                   <div className={styles.codeChip}>
-                    <span className={styles.tokKeyword}>int</span> completedLessons ={" "}
+                    <span className={styles.tokKeyword}>int</span> lessonsDone ={" "}
                     <span className={styles.tokNumber}>3</span>;
                   </div>
                 </div>
@@ -115,7 +114,7 @@ export function StepsShowcase() {
                     <span className={styles.codeLine}>
                       <span className={styles.lineNo}>1</span>
                       <span>
-                        <span className={styles.tokKeyword}>string</span> pilot ={" "}
+                        <span className={styles.tokKeyword}>string</span> name ={" "}
                         <span className={styles.tokString}>&quot;Ada&quot;</span>;
                       </span>
                     </span>
@@ -130,7 +129,7 @@ export function StepsShowcase() {
                       <span>
                         {"    "}
                         <span className={styles.tokString}>
-                          $&quot;pilot: &#123;pilot&#125;&quot;
+                          $&quot;name: &#123;name&#125;&quot;
                         </span>
                         );
                         <span className={styles.caret} />

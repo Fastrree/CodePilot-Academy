@@ -15,22 +15,31 @@
    */
   flex-wrap: wrap;
   gap: var(--cp-space-1);
-  border-bottom: var(--cp-border-width) solid var(--cp-color-border);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--cp-space-1);
+  border: var(--cp-border-width) solid var(--cp-color-border);
+  border-radius: var(--cp-radius-full);
+  background: var(--cp-color-surface-sunken);
 }
 
 .tab {
   flex: none;
   /* A single very long label may wrap inside its own tab instead of overflowing. */
   max-width: 100%;
-  padding: var(--cp-space-3) var(--cp-space-4);
+  padding: var(--cp-space-2) var(--cp-space-4);
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-radius: var(--cp-radius-full);
   background: transparent;
   color: var(--cp-color-text-secondary);
+  font-family: var(--cp-font-display);
   font-size: var(--cp-font-size-sm);
   font-weight: var(--cp-font-weight-medium);
   white-space: normal;
   cursor: pointer;
+  transition:
+    background-color var(--cp-transition-fast),
+    color var(--cp-transition-fast);
 }
 
 .tab:hover:not(:disabled) {
@@ -43,11 +52,19 @@
 }
 
 .active {
-  border-bottom-color: var(--cp-color-primary);
+  background: var(--cp-color-surface);
   color: var(--cp-color-primary);
+  font-weight: var(--cp-font-weight-semibold);
+  box-shadow: var(--cp-shadow-sm);
 }
 
 .panel {
   outline: none;
   min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
 }

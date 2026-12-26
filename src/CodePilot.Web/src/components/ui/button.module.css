@@ -4,9 +4,10 @@
   justify-content: center;
   gap: var(--cp-space-2);
   border: var(--cp-border-width) solid transparent;
-  border-radius: var(--cp-radius-md);
-  font-family: var(--cp-font-sans);
+  border-radius: var(--cp-radius-full);
+  font-family: var(--cp-font-display);
   font-weight: var(--cp-font-weight-semibold);
+  letter-spacing: 0.01em;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
@@ -14,7 +15,9 @@
   transition:
     background-color var(--cp-transition-fast),
     border-color var(--cp-transition-fast),
-    color var(--cp-transition-fast);
+    color var(--cp-transition-fast),
+    box-shadow var(--cp-transition-fast),
+    transform var(--cp-transition-fast);
 }
 
 .fullWidth {
@@ -24,12 +27,12 @@
 /* Sizes — md/lg meet the 44px touch-target guideline (CP-A11Y-004). */
 .sm {
   height: var(--cp-control-height-sm);
-  padding-inline: var(--cp-space-3);
+  padding-inline: var(--cp-space-4);
   font-size: var(--cp-font-size-sm);
 }
 .md {
   height: var(--cp-control-height-md);
-  padding-inline: var(--cp-space-4);
+  padding-inline: var(--cp-space-5);
   font-size: var(--cp-font-size-sm);
 }
 .lg {
@@ -42,20 +45,24 @@
 .primary {
   background: var(--cp-color-primary);
   color: var(--cp-color-primary-contrast);
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--cp-color-primary) 70%, transparent);
 }
 .primary:hover:not(:disabled) {
   background: var(--cp-color-primary-hover);
+  transform: translateY(-1px);
 }
 .primary:active:not(:disabled) {
   background: var(--cp-color-primary-active);
+  transform: translateY(0);
 }
 
 .secondary {
-  background: var(--cp-color-surface-sunken);
+  background: var(--cp-color-surface);
   border-color: var(--cp-color-border);
   color: var(--cp-color-text);
 }
 .secondary:hover:not(:disabled) {
+  background: var(--cp-color-surface-sunken);
   border-color: var(--cp-color-border-strong);
 }
 
@@ -83,7 +90,7 @@
   color: var(--cp-color-text-inverse);
 }
 .danger:hover:not(:disabled) {
-  filter: brightness(1.08);
+  filter: brightness(1.06);
 }
 
 .button:disabled {
@@ -116,12 +123,13 @@
   display: inline-grid;
   place-items: center;
   border: var(--cp-border-width) solid transparent;
-  border-radius: var(--cp-radius-md);
+  border-radius: var(--cp-radius-full);
   background: transparent;
   color: var(--cp-color-text-secondary);
   cursor: pointer;
   transition:
     background-color var(--cp-transition-fast),
+    border-color var(--cp-transition-fast),
     color var(--cp-transition-fast);
 }
 
@@ -174,7 +182,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .button,
+  .spinner,
+  .iconButton {
+    transition: none;
+  }
+
   .spinner {
     animation: none;
+  }
+
+  .primary:hover:not(:disabled) {
+    transform: none;
   }
 }
